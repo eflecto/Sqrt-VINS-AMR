@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this research workspace, cite this repository and record the exact commit used."
+type: software
+title: "Sqrt-VINS-AMR: visual-inertial estimation and person-path reconstruction on ARM64"
+authors:
+  - family-names: Rukavishnikov
+    given-names: Vladislav
+    alias: eflecto
+repository-code: "https://github.com/eflecto/Sqrt-VINS-AMR"
+url: "https://github.com/eflecto/Sqrt-VINS-AMR"
+abstract: >-
+  Research workspace for numerical analysis of a square-root visual-inertial
+  correction step, RealSense D435i stereo/IMU processing, guide tracking
+  and trajectory reconstruction on Raspberry Pi 5 with ROS 2.
+keywords:
+  - visual-inertial odometry
+  - square-root filtering
+  - person tracking
+  - ARM64
+  - ROS 2
+references:
+  - type: article
+    title: "sqrtVINS: Robust and Ultrafast Square-Root Filter-based 3D Motion Tracking"
+    authors:
+      - family-names: Peng
+        given-names: Yuxiang
+      - family-names: Chen
+        given-names: Chuchu
+      - family-names: Wu
+        given-names: Kejian
+      - family-names: Huang
+        given-names: Guoquan
+    year: 2025
+    url: "https://arxiv.org/abs/2510.10346"

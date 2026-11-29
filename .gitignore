@@ -36,4 +36,5 @@ id_rsa
 id_ed25519
 
 /LOCAL_ACCESS.md
+/reproduction-output/
 /tests/results/2026-11-18-ssh-access.md
