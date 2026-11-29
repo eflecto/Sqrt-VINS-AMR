@@ -1,0 +1,19 @@
+[WARN] [1795726567.055953097] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795726567.056033450] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+PASS neutral acknowledged and zero wheel packets
+PASS CH6 172 manual full forward
+PASS CH6 992 manual full forward
+PASS CH6 1811 manual full forward
+PASS REC ON on CRSF wire
+PASS CH8 motor service stopped and final UART zero
+PASS invalid link cannot stop recording or release emergency
+PASS CH8 released with throttle held, UART zero
+PASS restarted node receives live RC and requires neutral
+PASS neutral acknowledged after emergency
+PASS manual recovery after neutral
+PASS motor hub reattached with throttle held, UART zero
+PASS reopened UART requires neutral
+PASS neutral acknowledged after hotplug
+PASS manual recovery after hub reconnect, recorder still running
+PASS CH7 confirmed REC SAVED on CRSF wire
+PASS recorder stayed closed after CH7 release; Pi and motor service running

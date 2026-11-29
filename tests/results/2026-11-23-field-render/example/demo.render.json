@@ -1,0 +1,40 @@
+{
+  "output": "tests\\results\\2026-11-23-field-render\\example\\demo.mp4",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "frames": 226,
+  "duration_s": 7.533333333333333,
+  "transition_frames": 45,
+  "wall_s": 2.0257829999900423,
+  "sessions": [
+    {
+      "name": "13:32:34 · архивные кадры, 1 Гц",
+      "frames": 151,
+      "source_range_ns": [
+        1795430013161000000,
+        1795430018161000000
+      ],
+      "tracks": "independent Shi–Tomasi/KLT",
+      "poses": 145,
+      "images_decoded": 6,
+      "images_with_points": 6,
+      "without_fresh_image_frames": 0,
+      "without_fresh_pose_frames": 0
+    },
+    {
+      "name": "15:41:28 · запуск камеры, 1 Гц",
+      "frames": 30,
+      "source_range_ns": [
+        1795437689463000000,
+        1795437690429000000
+      ],
+      "tracks": "independent Shi–Tomasi/KLT",
+      "poses": 0,
+      "images_decoded": 2,
+      "images_with_points": 2,
+      "without_fresh_image_frames": 0,
+      "without_fresh_pose_frames": 30
+    }
+  ]
+}

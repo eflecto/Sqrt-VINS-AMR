@@ -1,0 +1,35 @@
+{
+  "date_local": "2026-11-23",
+  "host": "siriusrobot-desktop",
+  "display": {"session": "GNOME Wayland, local seat0", "xwayland": ":0", "connector": "HDMI-2", "pixels": [1920, 1080], "refresh_hz_reported_by_xrandr": 59.96},
+  "ros_domain_id": 88,
+  "rviz": {
+    "unit": "sirius-first-walk-rviz.service",
+    "active": true,
+    "client_xid": "0xa00106",
+    "client_pixels": [1854, 1011],
+    "render_panel_pixels": [1474, 917],
+    "maximized_horizontal_vertical": true,
+    "saved_top_down_view": {"scale": 18, "center_x_m": 30.74, "center_y_m": -14.30},
+    "cyan_path_pixel_bounds_in_saved_screenshot": [717, 340, 1492, 703],
+    "observed": ["Global Status: Ok", "D435i infrared stereo pair", "complete cyan path", "START and FINISH markers", "yellow playback marker"],
+    "screenshot": "rviz-window.png"
+  },
+  "controls": {
+    "unit": "sirius-first-walk-controls.service",
+    "active": true,
+    "toolkit": "GTK 3.24",
+    "client_xid": "0xc00003",
+    "outer_window_xywh": [52, 872, 588, 196],
+    "above_rviz": true,
+    "observed_time_label": "0:24.0 / 5:56.9",
+    "screenshot": "controls-window.png"
+  },
+  "observed_ros_endpoints": {
+    "/first_walk/path": ["first_walk_player", "rviz"],
+    "/first_walk/markers": ["first_walk_player", "rviz"],
+    "/first_walk/stereo": ["first_walk_player", "rviz"],
+    "/first_walk/player/status": ["first_walk_player", "first_walk_player_controls"],
+    "/first_walk/player/command": ["first_walk_player_controls", "first_walk_player"]
+  }
+}

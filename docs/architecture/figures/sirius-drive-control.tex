@@ -1,0 +1,219 @@
+% Compile with XeLaTeX or Tectonic from this folder, with drive-images/ alongside.
+% Ur (right side) and Ul (left side) are the owner's command convention.
+% The owner's motor-control drawing supplies the timer and model names.
+% ROS evidence: tests/results/2026-11-19-d435i-ros2.md; prospective command path:
+% docs/architecture/ros2-system-proposal.md. The dashed RC-to-command arrow is planned.
+% The photograph is the project owner's actual chassis. The trim below affects display only.
+% Motor and timing drawings are explanatory. Pole count, sensor positions, PWM
+% widths and Hall sequence are not measurements of the photographed chassis.
+% Timer reference: ST AN4013. Hall principle: TI SSZT667.
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage{fontspec,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Как «Сириус» управляет скоростью колёс},pdflang={ru}}
+\usetikzlibrary{arrows.meta}
+\IfFontExistsTF{Calibri}{\setsansfont{Calibri}}{\setsansfont{DejaVu Sans}}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{DejaVu Serif}}
+\definecolor{platform}{HTML}{BBEFFD}
+\definecolor{outline}{HTML}{193B45}
+\definecolor{groupgray}{HTML}{D8DADB}
+\definecolor{setpoint}{HTML}{C6EDED}
+\definecolor{feedback}{HTML}{19665C}
+\definecolor{scopeRed}{HTML}{B72D29}
+\definecolor{northpole}{HTML}{BB524B}
+\definecolor{southpole}{HTML}{457A9C}
+\definecolor{copper}{HTML}{D59654}
+\definecolor{steel}{HTML}{BFCBD0}
+\definecolor{traceblue}{HTML}{245A77}
+\newcommand{\fsize}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\term}[1]{\detokenize{#1}}
+\newcommand{\smalltext}[1]{{\normalfont\sffamily\fsize{9}{10.5}#1}}
+\newcommand{\blocktext}[2]{\textbf{#1}\\[-.25mm]\smalltext{#2}}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1mm,y=1mm,font=\sffamily, every node/.style={inner sep=0pt,outer sep=0pt},
+  boundary/.style={draw=outline,line width=.72pt,rounded corners=2mm},
+  head/.style={font=\sffamily\bfseries\fsize{14}{15},anchor=west},
+  box/.style={draw=outline,line width=.48pt,fill=white,align=center,
+    inner xsep=.8mm,inner ysep=.5mm,minimum height=11mm,font=\sffamily\fsize{10.5}{12}},
+  data/.style={box,fill=setpoint},
+  equipment/.style={box,fill=groupgray},
+  line/.style={draw=outline,line width=.65pt},
+  command/.style={line,-{Triangle[length=1.8mm,width=1.38mm]}},
+  measured/.style={draw=feedback,line width=.72pt},
+  looparrow/.style={measured,-{Triangle[length=1.8mm,width=1.38mm]}},
+  signal/.style={fill=white,inner xsep=.6mm,font=\sffamily\fsize{9.4}{10.1}},
+  sensorlabel/.style={signal,text=feedback}
+]
+\draw[boundary,rounded corners=3.4mm,fill=platform] (0,0) rectangle (230,174);
+\begin{scope}[shift={(0,20)}]
+\node[anchor=west,font=\sffamily\bfseries\fsize{19}{20}] at (6,147.5)
+  {Как «Сириус» управляет скоростью колёс};
+\node[anchor=west,font=\sffamily\fsize{11}{12}] at (6,140.8)
+  {Каждый канал сравнивает заданную скорость с измеренной и корректирует напряжение двигателя.};
+
+% System-level view. The photo is deliberately outside the signal chain.
+\draw[boundary,fill=white] (4,90) rectangle (226,135.5);
+\node[anchor=center] at (32,114.6)
+  {\includegraphics[trim=150bp 117bp 78bp 76bp,clip,width=51mm,height=34.5mm,keepaspectratio]{drive-images/sirius-chassis.png}};
+\node[font=\sffamily\fsize{9.5}{10}] at (32,94.6) {Шестиколёсное шасси «Сириуса»};
+\draw[draw=outline!30,line width=.45pt] (59,93.3) -- (59,132.2);
+\node[head] at (63,129.3) {От пульта к двум каналам привода};
+\node[data,minimum width=30mm] (receiver) at (78,111.5)
+  {\textbf{Пульт и приёмник}\\[-.25mm]\smalltext{ELRS → Raspberry Pi 5}\\[-.25mm]\smalltext{\term{/rc/state} · 50 Гц}};
+\node[box,minimum width=28mm] (upper) at (117,111.5)
+  {\blocktext{Команды бортов}{\term{Ur} / \term{Ul}}};
+\node[equipment,minimum width=31mm] (serial) at (155,111.5)
+  {\blocktext{Контроллер привода}{Приём по USART2}};
+\draw[command,dash pattern=on 1.15mm off .8mm] (receiver.east) -- (upper.west);
+\draw[command] (upper.east) -- node[above=1mm,font=\sffamily\fsize{8.4}{9}] {UART} (serial.west);
+\node[data,minimum width=42mm,minimum height=10mm] (rightdrive) at (200.5,118)
+  {\blocktext{\term{Ur} → правый борт}{\term{rtM_Right}}};
+\node[data,minimum width=42mm,minimum height=10mm] (leftdrive) at (200.5,105)
+  {\blocktext{\term{Ul} → левый борт}{\term{rtM_Left}}};
+\draw[command] (serial.east |- 0,114) -- (174.5,114) |- (rightdrive.west);
+\draw[command] (serial.east |- 0,109) -- (174.5,109) |- (leftdrive.west);
+\draw[line,dash pattern=on 1.15mm off .8mm] (63,95.6) -- (71,95.6);
+\node[anchor=west,font=\sffamily\fsize{9.4}{10}] at (72.5,95.6)
+  {Преобразование данных пульта в команду привода — этап интеграции.};
+\end{scope}
+
+% One motor channel. The drawing shows commands left to right and measurements
+% right to left. The two sets of traces deliberately use separate time axes.
+\draw[boundary,fill=white] (4,4) rectangle (226,106.5);
+\node[head] at (8,100.7) {Как один мотор удерживает заданную скорость};
+\node[anchor=east,font=\sffamily\fsize{10.1}{11}] at (221.6,100.7)
+  {Отдельный экземпляр для L и R};
+\draw[draw=scopeRed,line width=.58pt,rounded corners=1.6mm,
+  dash pattern=on 2.3mm off 1.3mm] (7,7) rectangle (223,94.5);
+\node[signal,anchor=west,font=\sffamily\bfseries\fsize{9.7}{10}] at (10,94.5)
+  {\textcolor{scopeRed}{Режим скорости · \term{SPD_MODE}}};
+
+% Command and voltage regulator.
+\node[data,minimum width=24.5mm] (compare) at (23,66)
+  {\blocktext{Ошибка скорости}{задано − измерено}};
+\node[box,minimum width=17.5mm] (speedpi) at (50,66)
+  {\blocktext{PI controller}{по скорости}};
+\node[box,minimum width=20mm] (foc) at (74,66)
+  {\blocktext{FOC}{задания U, V, W}};
+\draw[command] (23,80.2) -- (compare.north);
+\node[anchor=west,font=\sffamily\fsize{10.1}{11}] at (16,84) {Уставка скорости канала};
+\draw[command] (compare.east) -- (speedpi.west);
+\node[signal] at (39.3,74) {$e_n$};
+\draw[command] (speedpi.east) -- (foc.west);
+\node[signal] at (61,74) {$V_q$};
+
+% Centered rectangular pulses of different lengths, sharing a period across U/V/W.
+% These are logical PWM commands for the three bridge legs, not motor currents.
+\draw[draw=outline,line width=.5pt,fill=white] (89.5,48) rectangle (128.8,88);
+\node[font=\sffamily\bfseries\fsize{11.5}{13}] at (109.2,84.2) {Таймер ШИМ};
+\node[font=\sffamily\fsize{9.2}{10}] at (109.2,79.4) {L — TIM8 · R — TIM1};
+\fill[traceblue!3] (96,54.3) rectangle (126.5,75.4);
+\foreach \xx in {97.1,111.2,125.3}
+  {\draw[traceblue!30,dash pattern=on .6mm off .6mm,line width=.35pt] (\xx,54.3) -- (\xx,75.4);}
+\newcommand{\pwmrow}[3]{%
+  \node[font=\sffamily\bfseries\fsize{9}{10},text=traceblue] at (93.4,{#2+1.45}) {#1};
+  \foreach \xstart in {97.1,111.2}{%
+    \draw[traceblue,line width=.86pt,line join=miter]
+      (\xstart,#2) -- ++({7.05-#3/2},0) -- ++(0,3.25) -- ++(#3,0)
+      -- ++(0,-3.25) -- ++({7.05-#3/2},0);}}
+\pwmrow{U}{70.6}{9.1}
+\pwmrow{V}{64.1}{5.5}
+\pwmrow{W}{57.6}{3.0}
+\draw[traceblue!80,-{Triangle[length=1.1mm,width=.85mm]},line width=.4pt] (97.1,52.9) -- (115.2,52.9);
+\node[anchor=west,font=\sffamily\fsize{8.1}{9},text=traceblue] at (116.5,52.9) {время};
+\draw[command] (foc.east) -- (89.5,66);
+\node[equipment,minimum width=19mm,minimum height=14mm] (inv) at (146,66)
+  {\blocktext{Инвертор}{силовые ключи}};
+\draw[command] (128.8,66) -- (inv.west);
+
+% Outer-rotor cross-section. Magnets sit on the moving rim. Stator teeth,
+% windings and all three Hall chips are inside the air gap and remain stationary.
+\draw[draw=outline,line width=.5pt,fill=white] (165.3,43) rectangle (220.5,88);
+\node[font=\sffamily\bfseries\fsize{11.5}{13}] at (192.9,84.3) {Двигатель BLDC};
+\foreach \yy/\phase in {70/U,66/V,62/W}{
+  \draw[command] (inv.east |- 0,\yy) -- (165.3,\yy);
+  \node[above=.4mm,font=\sffamily\fsize{7.7}{8},text=outline] at (159.6,\yy) {\phase};}
+\begin{scope}[shift={(183.2,62.7)}]
+  \draw[fill=steel,draw=outline,line width=.64pt] (0,0) circle (15.7);
+  \draw[fill=white,draw=outline,line width=.3pt] (0,0) circle (13.2);
+  \foreach \j in {0,...,7}{
+    \pgfmathsetmacro{\a}{45*\j+2.5}
+    \pgfmathsetmacro{\b}{45*\j+42.5}
+    \ifodd\j\def\polecolor{southpole}\else\def\polecolor{northpole}\fi
+    \path[fill=\polecolor,draw=white,line width=.25pt]
+      (\a:15.1) arc[start angle=\a,end angle=\b,radius=15.1]
+      -- (\b:13.5) arc[start angle=\b,end angle=\a,radius=13.5] -- cycle;}
+  \fill[steel!45] (0,0) circle (11.5);
+  \foreach \angle in {0,60,...,300}{\begin{scope}[rotate=\angle]
+    \draw[fill=steel,draw=outline,line width=.4pt] (3.6,-1.55) -- (11.2,-1.55)
+       -- (11.2,-2.25) -- (12.1,-2.25) -- (12.1,2.25) -- (11.2,2.25)
+       -- (11.2,1.55) -- (3.6,1.55) -- cycle;
+    \draw[rounded corners=.4mm,fill=copper,draw=brown!70!black,line width=.38pt]
+      (6,-2.15) rectangle (10.6,2.15);
+    \foreach \xx in {6.8,7.8,8.8,9.8}{\draw[brown!75!black,line width=.29pt] (\xx,-2) -- (\xx,2);}
+  \end{scope}}
+  \draw[fill=steel,draw=outline,line width=.5pt] (0,0) circle (4.9);
+  \draw[fill=white,draw=outline,line width=.5pt] (0,0) circle (2.1);
+  \foreach \ang/\sensor in {90/1,210/2,330/3}{
+    \node[fill=feedback,draw=white,line width=.35pt,rounded corners=.45mm,
+       text=white,minimum width=4.6mm,minimum height=3.15mm,
+       font=\sffamily\bfseries\fsize{7.2}{8}] (chip\sensor) at (\ang:10.25) {H\sensor};}
+  \draw[outline,-{Triangle[length=1.55mm,width=1.25mm]},line width=.6pt]
+    (143:17.3) arc[start angle=143,end angle=64,radius=17.3];
+\end{scope}
+% Matching material swatches keep electronics and magnetic poles distinct.
+\fill[northpole] (201,72) rectangle (203.1,74.2);
+\fill[southpole] (203.1,72) rectangle (205.2,74.2);
+\node[anchor=west,align=left,font=\sffamily\fsize{9}{10}] at (206.2,73.1) {Магниты\\ротора};
+\draw[draw=brown!70!black,fill=copper,line width=.35pt] (201,62.2) rectangle (205.2,64.4);
+\node[anchor=west,align=left,font=\sffamily\fsize{9}{10}] at (206.2,63.3) {Обмотки\\статора};
+\fill[feedback,rounded corners=.35mm] (201,52.3) rectangle (205.2,54.5);
+\node[anchor=west,align=left,font=\sffamily\fsize{9}{10}] at (206.2,53.4) {Датчики\\Холла};
+
+% A Hall sensor changes state as the magnet passes; successive edges inform the
+% speed estimate. At each of the six transitions exactly one channel changes.
+\draw[draw=feedback,line width=.55pt,fill=feedback!2] (165.3,9.6) rectangle (220.5,36.7);
+\node[font=\sffamily\bfseries\fsize{10.4}{11},text=feedback] at (192.9,33)
+  {Сигналы при вращении ротора};
+\draw[looparrow] (192.9,43) -- (192.9,36.7);
+\foreach \xx in {176.2,182.8,189.4,196,202.6,209.2,215.8}
+  {\draw[feedback!23,line width=.3pt,dash pattern=on .6mm off .6mm] (\xx,12.2) -- (\xx,29);}
+\foreach \yy/\h in {25.7/1,19.9/2,14.1/3}
+  {\node[font=\sffamily\bfseries\fsize{8.5}{9},text=feedback] at (170.5,{\yy+1.3}) {H\h};}
+\draw[measured] (176.2,28.3) -| (196,25.7) -- (215.8,25.7);
+\draw[measured] (176.2,19.9) -| (189.4,22.5) -| (209.2,19.9) -- (215.8,19.9);
+\draw[measured] (176.2,16.7) -| (182.8,14.1) -| (202.6,16.7) -- (215.8,16.7);
+\node[anchor=east,font=\sffamily\fsize{7.9}{8.5},text=feedback] at (216,11.1) {время →};
+
+% Current control and mechanical feedback. Only the marked fork connects;
+% the white clearance on the electrical-angle line is a signal crossing.
+\node[box,minimum width=21mm] (currentpi) at (48,36)
+  {\blocktext{PI controller}{по току}};
+\node[box,minimum width=25mm] (currents) at (92,36) {\blocktext{Оценка токов}{фильтрация}};
+\node[box,minimum width=16mm] (adc) at (119,36) {\textbf{АЦП}};
+\node[equipment,minimum width=24mm] (cs) at (146,36) {\blocktext{Датчики тока}{ток фаз}};
+\node[box,minimum width=36mm] (rotor) at (93,18) {\blocktext{Угол и скорость}{оценка по фронтам Холла}};
+\draw[looparrow] (inv.south) -- (cs.north);
+\draw[looparrow] (cs.west) -- (adc.east);
+\draw[looparrow] (adc.west) -- node[above=1mm,sensorlabel] {$I_{\phi}$} (currents.east);
+\draw[looparrow] (currents.west) -- (currentpi.east);
+\draw[looparrow] (currentpi.north) -- (48,50) -- (69,50) -- (69,60.5);
+\node[sensorlabel] at (58,50) {$V_d$};
+\draw[looparrow] (165.3,18) -- node[above=1mm,sensorlabel] {состояния H1, H2, H3} (rotor.east);
+\draw[looparrow] (rotor.west) -- (23,18) -- (compare.south);
+\node[sensorlabel] at (48,18) {измеренная скорость};
+\draw[measured] (93,23.5) -- (93,27.2);
+\draw[looparrow] (93,27.2) -- (93,30.5);
+\draw[measured] (93,27.2) -- (75,27.2) -- (75,33.8);
+\draw[white,line width=2.5pt] (75,34.7) -- (75,37.3);
+\draw[looparrow] (75,33.8) -- (75,60.5);
+\fill[feedback] (93,27.2) circle (.44mm);
+\node[sensorlabel] at (84,27.2) {$\theta_e$};
+\node[anchor=west,font=\rmfamily\fsize{10}{11}] at (1,-4.3)
+  {Рис.~2. \href{https://wiki.st.com/stm32mcu/wiki/STM32MotorControl:Motor_Control_Boards_Description}{Ширина импульсов} задаёт среднее напряжение на фазах. По времени между \href{https://www.ti.com/document-viewer/lit/html/SSZT667/GUID-6111C505-D59E-4F93-BADC-5ABE7021CE1C}{переключениями H1–H3} контроллер оценивает скорость ротора.};
+\node[anchor=west,font=\rmfamily\fsize{9.2}{10.5}] at (1,-9.0)
+  {PI controller — пропорционально-интегральный регулятор. FOC — векторное управление. Разрез двигателя, положения датчиков и сигналы показаны условно.};
+\end{tikzpicture}
+\end{document}

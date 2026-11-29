@@ -1,0 +1,161 @@
+[
+  {
+    "name": "short-1",
+    "returncode": 0,
+    "frames": 35,
+    "wall_seconds_including_load": 14.207019704000004,
+    "processing_seconds": 5.7810999999999995,
+    "video_seconds": 2.268451416,
+    "peak_frame_temperature": 44.1,
+    "sources": {
+      "NONE": 15,
+      "YOLO": 4,
+      "KCF": 16
+    },
+    "states": {
+      "TRACKING": 20,
+      "SEARCHING": 15
+    },
+    "median_ms": {
+      "YOLO": 297.45,
+      "KCF": 29.35
+    },
+    "p95_ms": {
+      "YOLO": 943.8449999999997,
+      "KCF": 100.9
+    }
+  },
+  {
+    "name": "short-2",
+    "returncode": 0,
+    "frames": 35,
+    "wall_seconds_including_load": 8.058664733,
+    "processing_seconds": 5.964600000000001,
+    "video_seconds": 2.268451416,
+    "peak_frame_temperature": 46.3,
+    "sources": {
+      "NONE": 15,
+      "YOLO": 4,
+      "KCF": 16
+    },
+    "states": {
+      "TRACKING": 20,
+      "SEARCHING": 15
+    },
+    "median_ms": {
+      "YOLO": 371.35,
+      "KCF": 26.45
+    },
+    "p95_ms": {
+      "YOLO": 949.6999999999998,
+      "KCF": 60.400000000000006
+    }
+  },
+  {
+    "name": "short-3",
+    "returncode": 0,
+    "frames": 35,
+    "wall_seconds_including_load": 8.246090103,
+    "processing_seconds": 5.9802,
+    "video_seconds": 2.268451416,
+    "peak_frame_temperature": 45.75,
+    "sources": {
+      "NONE": 15,
+      "YOLO": 4,
+      "KCF": 16
+    },
+    "states": {
+      "TRACKING": 20,
+      "SEARCHING": 15
+    },
+    "median_ms": {
+      "YOLO": 330.1,
+      "KCF": 25.75
+    },
+    "p95_ms": {
+      "YOLO": 980.4599999999998,
+      "KCF": 59.725
+    }
+  },
+  {
+    "name": "full-1",
+    "returncode": 0,
+    "frames": 183,
+    "wall_seconds_including_load": 15.599165091999993,
+    "processing_seconds": 13.0992,
+    "video_seconds": 12.209657227,
+    "peak_frame_temperature": 48.5,
+    "sources": {
+      "NONE": 78,
+      "YOLO": 21,
+      "KCF": 84
+    },
+    "states": {
+      "LOST": 63,
+      "TRACKING": 105,
+      "SEARCHING": 15
+    },
+    "median_ms": {
+      "YOLO": 306.7,
+      "KCF": 29.05
+    },
+    "p95_ms": {
+      "YOLO": 339.1,
+      "KCF": 61.76499999999999
+    }
+  },
+  {
+    "name": "full-2",
+    "returncode": 0,
+    "frames": 183,
+    "wall_seconds_including_load": 14.77872394800005,
+    "processing_seconds": 12.3604,
+    "video_seconds": 12.209657227,
+    "peak_frame_temperature": 49.6,
+    "sources": {
+      "NONE": 78,
+      "YOLO": 21,
+      "KCF": 84
+    },
+    "states": {
+      "LOST": 63,
+      "TRACKING": 105,
+      "SEARCHING": 15
+    },
+    "median_ms": {
+      "YOLO": 279.3,
+      "KCF": 26.299999999999997
+    },
+    "p95_ms": {
+      "YOLO": 306.6,
+      "KCF": 60.085
+    }
+  },
+  {
+    "name": "full-3",
+    "returncode": 0,
+    "frames": 183,
+    "wall_seconds_including_load": 13.500963363999972,
+    "processing_seconds": 11.4884,
+    "video_seconds": 12.209657227,
+    "peak_frame_temperature": 50.7,
+    "sources": {
+      "NONE": 78,
+      "YOLO": 21,
+      "KCF": 84
+    },
+    "states": {
+      "LOST": 63,
+      "TRACKING": 105,
+      "SEARCHING": 15
+    },
+    "median_ms": {
+      "YOLO": 269.1,
+      "KCF": 25.450000000000003
+    },
+    "p95_ms": {
+      "YOLO": 297.6,
+      "KCF": 58.4
+    }
+  }
+]

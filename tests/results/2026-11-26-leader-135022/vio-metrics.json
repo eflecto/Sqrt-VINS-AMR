@@ -1,0 +1,24 @@
+{
+  "bag": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-26/pi-d435i-135022-068351/stereo-imu",
+  "origin_s": 1795690227.0384474,
+  "origin_definition": "first recorded left camera header stamp",
+  "pose_count": 20264,
+  "track_frames": 20385,
+  "track_observations": 1202423,
+  "median_tracks": 60,
+  "frames_fed": 20387,
+  "omitted_stereo": 0,
+  "static_trace": "STATIC_SUCCESS n=810 first=1795690227.035487652 last=1795690231.070661068 span=4.035173416 maxgap=0.004989 mean_gyro_norm=0.006976 peak_gyro_norm=0.053164 mean_accel_norm=9.861375 bg=-0.00244592,0.00234259,-0.00099602 ba=-0.00028766,0.05108261,-0.00052334",
+  "start_s": 4.101015329360962,
+  "end_s": 682.5748031139374,
+  "displacement_m": [
+    -1.6621616938209627,
+    -2.015673194968258,
+    -2.3518816238602085
+  ],
+  "path_length_m": 579.2942053216951,
+  "z_min_m": -2.3907924896439,
+  "z_max_m": 0.6347879761497097,
+  "max_speed_m_s": 1.6405559121185638,
+  "max_pose_gap_s": 0.36676716804504395
+}

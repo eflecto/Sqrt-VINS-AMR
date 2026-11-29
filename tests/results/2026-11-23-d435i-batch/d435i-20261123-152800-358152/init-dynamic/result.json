@@ -1,0 +1,31 @@
+{
+  "stem": "d435i-20261123-152800-358152",
+  "clock": {
+    "offset_ms": -2,
+    "basis": "Stereo-PnP angular increments vs gyro, 92 frame intervals, identical optimum at steps 1 and 3"
+  },
+  "source_db3": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-152800-358152.db3",
+  "source_span_s": 42.2362984,
+  "bag": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/results/d435i-20261123-152800-358152/stereo-imu",
+  "n": 995,
+  "profile": "init-dynamic",
+  "logdir": "/home/sirius_robot/sqrtvins_ws/replay-20261123-161245-3Cyr",
+  "finite": true,
+  "monotonic": true,
+  "span_s": 36.176000119,
+  "end_m": [
+    46.844693660736084,
+    3.1758991479873657,
+    0.32330708019435406
+  ],
+  "end_distance_m": 46.95334053115388,
+  "max_abs_xyz_m": [
+    46.844693660736084,
+    6.6081401109695435,
+    0.3525617253035307
+  ],
+  "path_length_m": 50.12424480331942,
+  "max_step_m": 0.4494913071016733,
+  "max_output_gap_s": 0.33399987200000003,
+  "pose_rate_hz": 27.47678009537437
+}

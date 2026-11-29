@@ -1,0 +1,8 @@
+std_msgs/Header header
+bool valid_3d
+float64 latitude_deg
+float64 longitude_deg
+float64 altitude_msl_m
+float32 ground_speed_mps
+float32 heading_motion_deg
+uint8 satellites_used

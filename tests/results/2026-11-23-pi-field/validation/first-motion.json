@@ -1,0 +1,90 @@
+[
+  {
+    "reason": "quarter 2 peak speed",
+    "request": [
+      1795452743.984032,
+      1795452744.484162
+    ],
+    "stamp_s": [
+      1795452743.984032,
+      1795452744.484162
+    ],
+    "pose_time_offset_s": [
+      0.0,
+      0.0
+    ],
+    "vio_distance_m": 1.3826071272141747,
+    "vio_dz_m": 0.025497687284309817,
+    "vio_rotation_deg": 2.1507238241216835,
+    "mean_accel_mss": 9.54465589058537,
+    "accel_rms_residual_mss": 2.057604634684694,
+    "mean_gyro_norm_rad_s": 0.2201728962763815,
+    "gravity_tilt_deg": 2.7475951668476934
+  },
+  {
+    "reason": "quarter 3 peak vertical",
+    "request": [
+      1795452803.2991643,
+      1795452803.7992916
+    ],
+    "stamp_s": [
+      1795452803.2991643,
+      1795452803.7992916
+    ],
+    "pose_time_offset_s": [
+      0.0,
+      0.0
+    ],
+    "vio_distance_m": 1.049339814752289,
+    "vio_dz_m": -0.16129485508222852,
+    "vio_rotation_deg": 7.312542755747361,
+    "mean_accel_mss": 9.60559968313638,
+    "accel_rms_residual_mss": 2.209296778586221,
+    "mean_gyro_norm_rad_s": 0.5302152453136348,
+    "gravity_tilt_deg": 8.38583575290801
+  },
+  {
+    "reason": "quarter 4 peak vertical",
+    "request": [
+      1795452831.7397325,
+      1795452832.2398603
+    ],
+    "stamp_s": [
+      1795452831.7397325,
+      1795452832.2398603
+    ],
+    "pose_time_offset_s": [
+      0.0,
+      0.0
+    ],
+    "vio_distance_m": 1.351796202612251,
+    "vio_dz_m": 0.13353593998086777,
+    "vio_rotation_deg": 1.9818111434525134,
+    "mean_accel_mss": 10.369949302020846,
+    "accel_rms_residual_mss": 2.0156764058935943,
+    "mean_gyro_norm_rad_s": 0.5467465661944352,
+    "gravity_tilt_deg": 11.747048185078249
+  },
+  {
+    "reason": "one second before highest z",
+    "request": [
+      1795452859.9135768,
+      1795452860.880492
+    ],
+    "stamp_s": [
+      1795452859.9135768,
+      1795452860.880492
+    ],
+    "pose_time_offset_s": [
+      0.0,
+      0.0
+    ],
+    "vio_distance_m": 2.507888362749719,
+    "vio_dz_m": 0.04587468399982697,
+    "vio_rotation_deg": 16.150047693533555,
+    "mean_accel_mss": 10.030050582977475,
+    "accel_rms_residual_mss": 2.3549706466230202,
+    "mean_gyro_norm_rad_s": 0.2032673391139283,
+    "gravity_tilt_deg": 12.029802953866211
+  }
+]

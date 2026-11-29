@@ -1,0 +1,17 @@
+{
+  "formula": "IR image stamp = Windows Backend Timestamp + empirical offset",
+  "offset_ms": "-14",
+  "source": "vio-mcap",
+  "output": "vio-mcap-backend-m14",
+  "max_correction_earlier_ms": 112.135254,
+  "counts": {
+    "/camera/camera/imu": 13593,
+    "/camera/camera/infra1/image_rect_raw": 1957,
+    "/camera/camera/infra2/image_rect_raw": 1957
+  },
+  "verified_reopen_order_headers_counts_and_per_topic_sha256": {
+    "/camera/camera/imu": "5a20d88e62beedd30b36e7b87bbb87af2777896a6a46247283f38cc24724db53",
+    "/camera/camera/infra1/image_rect_raw": "a91bee72830f68801fb7fb040d90136c9ba46c7d8085537cb62e8dd39081a7c5",
+    "/camera/camera/infra2/image_rect_raw": "8eb740474c66a8d32e0969994d4ed4ed896f7b1e7c9d0dc97c29c199fce82ab9"
+  }
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "reason": "quarter 2 peak speed",
+    "request": [
+      1795452743.984032,
+      1795452744.484162
+    ],
+    "minimum_stereo_disparity_px": 0.75,
+    "inliers": 213,
+    "distinct_locations": 194,
+    "image_cells": 15,
+    "reprojection_median_px": 0.5313707240968055,
+    "reciprocal_translation_disagreement_m": 0.018890608474650763,
+    "translation_cam_m": [
+      -0.008238402512736557,
+      0.11677390145106928,
+      1.3117745294179115
+    ],
+    "visual_distance_m": 1.316987635236432,
+    "visual_rotation_deg": 2.2092114067562685,
+    "valid": true,
+    "stamp_s": [
+      1795452743.984032,
+      1795452744.484162
+    ],
+    "pose_time_offset_s": [
+      0.0,
+      0.0
+    ],
+    "vio_distance_m": 1.3826071272141747,
+    "vio_dz_m": 0.025497687284309817,
+    "vio_rotation_deg": 2.1507238241216835,
+    "stereo_dz_via_vio_attitude_m": -0.0782325399792763,
+    "delta_disagreement_m": 0.12403268377723298,
+    "mean_accel_mss": 9.54465589058537,
+    "accel_rms_residual_mss": 2.057604634684694,
+    "mean_gyro_norm_rad_s": 0.2201728962763815,
+    "gravity_tilt_deg": 2.7475951668476934,
+    "stereo_dz_via_specific_force_m": -0.031027738669501106
+  },
+  {
+    "reason": "quarter 3 peak vertical",
+    "request": [
+      1795452803.2991643,
+      1795452803.7992916
+    ],
+    "minimum_stereo_disparity_px": 0.75,
+    "inliers": 176,
+    "distinct_locations": 155,
+    "image_cells": 14,
+    "reprojection_median_px": 0.43961908473423345,
+    "reciprocal_translation_disagreement_m": 0.07611690916331426,
+    "translation_cam_m": [
+      0.1635527345983719,
+      -0.08496333747349424,
+      0.7366846231847298
+    ],
+    "visual_distance_m": 0.7593895573064379,
+    "visual_rotation_deg": 7.017264744397469,
+    "valid": true,
+    "stamp_s": [
+      1795452803.2991643,
+      1795452803.7992916
+    ],
+    "pose_time_offset_s": [
+      0.0,
+      0.0
+    ],
+    "vio_distance_m": 1.049339814752289,
+    "vio_dz_m": -0.16129485508222852,
+    "vio_rotation_deg": 7.312542755747361,
+    "stereo_dz_via_vio_attitude_m": 0.10871048535856635,
+    "delta_disagreement_m": 0.399893792682905,
+    "mean_accel_mss": 9.60559968313638,
+    "accel_rms_residual_mss": 2.209296778586221,
+    "mean_gyro_norm_rad_s": 0.5302152453136348,
+    "gravity_tilt_deg": 8.38583575290801,
+    "stereo_dz_via_specific_force_m": 0.013177172759943026
+  },
+  {
+    "reason": "quarter 4 peak vertical",
+    "request": [
+      1795452831.7397325,
+      1795452832.2398603
+    ],
+    "minimum_stereo_disparity_px": 0.75,
+    "inliers": 121,
+    "distinct_locations": 112,
+    "image_cells": 12,
+    "reprojection_median_px": 0.8045017378756854,
+    "reciprocal_translation_disagreement_m": 0.3032153427289494,
+    "translation_cam_m": [
+      -0.0807361997947677,
+      0.10413874217832039,
+      1.3779878240595411
+    ],
+    "visual_distance_m": 1.3842736921707832,
+    "visual_rotation_deg": 2.3208494239686837,
+    "valid": false,
+    "stamp_s": [
+      1795452831.7397325,
+      1795452832.2398603
+    ],
+    "pose_time_offset_s": [
+      0.0,
+      0.0
+    ],
+    "vio_distance_m": 1.351796202612251,
+    "vio_dz_m": 0.13353593998086777,
+    "vio_rotation_deg": 1.9818111434525134,
+    "stereo_dz_via_vio_attitude_m": -0.03851046265937025,
+    "delta_disagreement_m": 0.184850618567469,
+    "mean_accel_mss": 10.369949302020846,
+    "accel_rms_residual_mss": 2.0156764058935943,
+    "mean_gyro_norm_rad_s": 0.5467465661944352,
+    "gravity_tilt_deg": 11.747048185078249,
+    "stereo_dz_via_specific_force_m": 0.24345890264511497
+  },
+  {
+    "reason": "one second before highest z",
+    "request": [
+      1795452859.9135768,
+      1795452860.880492
+    ],
+    "minimum_stereo_disparity_px": 0.75,
+    "inliers": 13,
+    "distinct_locations": 10,
+    "image_cells": 2,
+    "reprojection_median_px": 0.45831083344189605,
+    "reciprocal_translation_disagreement_m": 1.7861954824082515,
+    "translation_cam_m": [
+      -0.740222346526646,
+      0.17173947571705414,
+      0.09590673213678672
+    ],
+    "visual_distance_m": 0.7659123129223997,
+    "visual_rotation_deg": 15.33913635324521,
+    "valid": false,
+    "stamp_s": [
+      1795452859.9135768,
+      1795452860.880492
+    ],
+    "pose_time_offset_s": [
+      0.0,
+      0.0
+    ],
+    "vio_distance_m": 2.507888362749719,
+    "vio_dz_m": 0.04587468399982697,
+    "vio_rotation_deg": 16.150047693533555,
+    "stereo_dz_via_vio_attitude_m": -0.14176197230042048,
+    "delta_disagreement_m": 2.671301554208671,
+    "mean_accel_mss": 10.030050582977475,
+    "accel_rms_residual_mss": 2.3549706466230202,
+    "mean_gyro_norm_rad_s": 0.2032673391139283,
+    "gravity_tilt_deg": 12.029802953866211,
+    "stereo_dz_via_specific_force_m": -0.16550561938414715
+  }
+]

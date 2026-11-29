@@ -1,0 +1,30 @@
+[
+  {
+    "reason": "quarter 2 peak speed",
+    "pair": [
+      1795452743.984032,
+      1795452744.484162
+    ]
+  },
+  {
+    "reason": "quarter 3 peak vertical",
+    "pair": [
+      1795452803.2991643,
+      1795452803.7992916
+    ]
+  },
+  {
+    "reason": "quarter 4 peak vertical",
+    "pair": [
+      1795452831.7397325,
+      1795452832.2398603
+    ]
+  },
+  {
+    "reason": "one second before highest z",
+    "pair": [
+      1795452859.9135768,
+      1795452860.880492
+    ]
+  }
+]

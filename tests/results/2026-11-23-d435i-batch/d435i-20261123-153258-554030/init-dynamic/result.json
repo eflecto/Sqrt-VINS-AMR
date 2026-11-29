@@ -1,0 +1,31 @@
+{
+  "stem": "d435i-20261123-153258-554030",
+  "clock": {
+    "offset_ms": -4,
+    "basis": "Stereo-PnP angular increments vs gyro, 1918 intervals; first and last motion windows both -4 ms"
+  },
+  "source_db3": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-153258-554030.db3",
+  "source_span_s": 356.967144,
+  "bag": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/results/d435i-20261123-153258-554030/stereo-imu",
+  "n": 8600,
+  "profile": "init-dynamic",
+  "logdir": "/home/sirius_robot/sqrtvins_ws/replay-20261123-163935-T5or",
+  "finite": true,
+  "monotonic": true,
+  "span_s": 352.15199995,
+  "end_m": [
+    27539.67609578371,
+    -26145.99326980114,
+    -2389.1581787467003
+  ],
+  "end_distance_m": 38049.37319231737,
+  "max_abs_xyz_m": [
+    27539.67609578371,
+    26145.99326980114,
+    2389.1581787467003
+  ],
+  "path_length_m": 41532.14569965104,
+  "max_step_m": 506.9609058034043,
+  "max_output_gap_s": 0.76699996,
+  "pose_rate_hz": 24.41843295287524
+}

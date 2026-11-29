@@ -1,0 +1,39 @@
+# Local work, dependency caches and build outputs
+/tmp/
+/work/presentation-edit/*
+!/work/presentation-edit/*.py
+!/work/presentation-edit/*.mjs
+node_modules/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.venv/
+ROS2/build/
+ROS2/install/
+ROS2/log/
+
+# Field recordings and derived video stay with the datasets
+/data/recordings/*
+!/data/recordings/*.md
+*.mcap
+*.db3
+*.bag
+*.mp4
+*.avi
+*.raw
+/tests/results/2026-11-23-pi-field/validation/*.zip
+/tests/results/2026-11-23-d435i-batch/window-study/*/*frames.zip
+
+# Local credentials and SSH material
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+/LOCAL_ACCESS.md
+/tests/results/2026-11-18-ssh-access.md

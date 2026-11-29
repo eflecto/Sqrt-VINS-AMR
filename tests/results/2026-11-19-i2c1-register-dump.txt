@@ -1,0 +1,38 @@
+2026-11-19T15:04:07+03:00  siriusrobot-desktop
+Linux /dev/i2c-1, target address 0x0D (QMC5883L)
+
+RP1 pin levels before and after transfers: GPIO2/SDA=1 GPIO3/SCL=0
+GPIO2 STATUS=0x0AAE0000 CTRL=0x00000083
+GPIO3 STATUS=0x04400000 CTRL=0x00000083
+
+QMC5883L register reads (register pointer followed by repeated-start read)
+0x0D          Connection timed out
+0x00..0x05    Connection timed out
+0x06          Connection timed out
+0x07..0x08    Connection timed out
+0x09          Connection timed out
+0x0A          Connection timed out
+0x0B          Connection timed out
+No sensor register bytes returned.
+
+RP1 DesignWare I2C1 at 0x1f00074000, selected registers sampled during transfer
+Offset Register            Value
+0x00   IC_CON              0x00000063
+0x04   IC_TAR              0x0000000D
+0x14   IC_SS_SCL_HCNT      0x000003D4
+0x18   IC_SS_SCL_LCNT      0x000003DB
+0x30   IC_INTR_MASK        0x00000244
+0x34   IC_RAW_INTR_STAT    0x00000010
+0x6C   IC_ENABLE           0x00000001
+0x70   IC_STATUS           0x00000002
+0x74   IC_TXFLR            0x00000002
+0x78   IC_RXFLR            0x00000000
+0x80   IC_TX_ABRT_SOURCE   0x00000000
+0x9C   IC_ENABLE_STATUS    0x00000001
+0xF4   IC_COMP_PARAM_1     0x001F1FEA
+0xF8   IC_COMP_VERSION     0x3230322A
+0xFC   IC_COMP_TYPE        0x44570140
+
+Follow-up: RP1 pad configuration
+GPIO2 PAD=0x0000007A PUE=1 PDE=0
+GPIO3 PAD=0x0000007A PUE=1 PDE=0

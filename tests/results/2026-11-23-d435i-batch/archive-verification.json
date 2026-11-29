@@ -1,0 +1,32 @@
+{
+  "d435i-20261123-133156-993227.db3": {
+    "size": 85725184,
+    "sha256": "6512ab508b5061577c518b604f6d51a728c7a3fa7f053d9f13e621c3f2fe9fab",
+    "remote": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-133156-993227.db3"
+  },
+  "d435i-20261123-133234-608180.db3": {
+    "size": 1218297856,
+    "sha256": "a5779101d27dd3a4b7bfc23fadf4c6e33823c5f606feb9d1ed10efa39a435854",
+    "remote": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-133234-608180.db3"
+  },
+  "d435i-20261123-152800-358152.db3": {
+    "size": 724791296,
+    "sha256": "e925e89557a39498d40dc8d2539f52101f4c8637d55f45aa7cc10af9d7a993a8",
+    "remote": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-152800-358152.db3"
+  },
+  "d435i-20261123-153258-554030.db3": {
+    "size": 5444079616,
+    "sha256": "96b2e591f02f86f0a4384cff2b574139d9666249027a378267dacdfd1387d28f",
+    "remote": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-153258-554030.db3"
+  },
+  "d435i-20261123-154128-020646.db3": {
+    "size": 8235003904,
+    "sha256": "a52704a700f2b327b8558ce8d0ead6fa593f2e67072bd8f6ee4562f019d47829",
+    "remote": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-154128-020646.db3"
+  },
+  "d435i-20261123-133234-608180-stereo.mp4": {
+    "size": 4730451,
+    "sha256": "7b3c0e7e49e928608bdc0a697068d1a7b76dd9a6bca7d2f31d499e61b19c44e3",
+    "remote": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-133234-608180-stereo.mp4"
+  }
+}

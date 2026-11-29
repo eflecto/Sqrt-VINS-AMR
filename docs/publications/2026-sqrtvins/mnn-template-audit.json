@@ -1,0 +1,10 @@
+{
+  "purpose": "Author-populated blank, not a submission manuscript",
+  "scientific_body": "Placeholders only; author must supply own text",
+  "template_sha256": "b3aaf6d81d555b0e9c86af87c01dea42bd845b00e0468d12cacde6ce7d3f6e25",
+  "output_sha256": "26c7794a016394f655cc82783c0d086f24fae404f9f25296179e1ed1999acbcf",
+  "modified_parts": [
+    "word/document.xml",
+    "docProps/core.xml"
+  ]
+}

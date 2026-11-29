@@ -1,0 +1,144 @@
+{
+  "n": 8538,
+  "first_s": 2.0984623432159424,
+  "last_s": 353.94946241378784,
+  "end_xyz_m": [
+    52.94419329613448,
+    -18.945979237556458,
+    -4.3419439792633066
+  ],
+  "median_last_1s_speed_m_s": 0.1609506077589635,
+  "discarded_incomplete_last_row": true,
+  "bins": [
+    {
+      "range_s": [
+        5,
+        17
+      ],
+      "n": 104,
+      "median_local_translation_vector_error_m": 0.011592962008616375,
+      "median_translation_vector_rate_error_m_s": 0.11592959093248516,
+      "median_abs_speed_error_m_s": 0.044779500792072824,
+      "p95_translation_vector_rate_error_m_s": 0.3898248905862142,
+      "median_angle_error_deg": 0.0812360984460241,
+      "p95_angle_error_deg": 0.1864598101909633
+    },
+    {
+      "range_s": [
+        17,
+        25
+      ],
+      "n": 50,
+      "median_local_translation_vector_error_m": 0.006028773313082119,
+      "median_translation_vector_rate_error_m_s": 0.060287790625738705,
+      "median_abs_speed_error_m_s": 0.022740551429083766,
+      "p95_translation_vector_rate_error_m_s": 0.22552801722549665,
+      "median_angle_error_deg": 0.07342351952965681,
+      "p95_angle_error_deg": 0.32942750759943207
+    },
+    {
+      "range_s": [
+        25,
+        40
+      ],
+      "n": 107,
+      "median_local_translation_vector_error_m": 0.01025938878193293,
+      "median_translation_vector_rate_error_m_s": 0.09290094884663341,
+      "median_abs_speed_error_m_s": 0.04596522439765158,
+      "p95_translation_vector_rate_error_m_s": 0.2528828643819319,
+      "median_angle_error_deg": 0.07412065866097964,
+      "p95_angle_error_deg": 0.18576539217593033
+    },
+    {
+      "range_s": [
+        40,
+        42
+      ],
+      "n": 19,
+      "median_local_translation_vector_error_m": 0.010091410279782274,
+      "median_translation_vector_rate_error_m_s": 0.10091419903710253,
+      "median_abs_speed_error_m_s": 0.04237293205053919,
+      "p95_translation_vector_rate_error_m_s": 0.20970876272697336,
+      "median_angle_error_deg": 0.0736831470059457,
+      "p95_angle_error_deg": 0.20917130196438397
+    },
+    {
+      "range_s": [
+        42,
+        47
+      ],
+      "n": 28,
+      "median_local_translation_vector_error_m": 0.02402794848815168,
+      "median_translation_vector_rate_error_m_s": 0.23958370498450282,
+      "median_abs_speed_error_m_s": 0.1332626603386754,
+      "p95_translation_vector_rate_error_m_s": 2.622927465607902,
+      "median_angle_error_deg": 0.4515417625002517,
+      "p95_angle_error_deg": 2.8895847435715996
+    },
+    {
+      "range_s": [
+        47,
+        55
+      ],
+      "n": 79,
+      "median_local_translation_vector_error_m": 0.01237737524334011,
+      "median_translation_vector_rate_error_m_s": 0.12502402126174608,
+      "median_abs_speed_error_m_s": 0.058174517648565294,
+      "p95_translation_vector_rate_error_m_s": 0.3288526250349884,
+      "median_angle_error_deg": 0.062062634228709807,
+      "p95_angle_error_deg": 0.14531143320988757
+    },
+    {
+      "range_s": [
+        55,
+        85
+      ],
+      "n": 217,
+      "median_local_translation_vector_error_m": 0.012493208237808725,
+      "median_translation_vector_rate_error_m_s": 0.11697224867614449,
+      "median_abs_speed_error_m_s": 0.07513163757047515,
+      "p95_translation_vector_rate_error_m_s": 0.4141361985118628,
+      "median_angle_error_deg": 0.052727966328276865,
+      "p95_angle_error_deg": 0.19965118153182132
+    },
+    {
+      "range_s": [
+        85,
+        160
+      ],
+      "n": 353,
+      "median_local_translation_vector_error_m": 0.009108871654947,
+      "median_translation_vector_rate_error_m_s": 0.07923935650110456,
+      "median_abs_speed_error_m_s": 0.04630182084311973,
+      "p95_translation_vector_rate_error_m_s": 0.2981662188887624,
+      "median_angle_error_deg": 0.04221574294690511,
+      "p95_angle_error_deg": 0.19166630397494214
+    },
+    {
+      "range_s": [
+        160,
+        240
+      ],
+      "n": 442,
+      "median_local_translation_vector_error_m": 0.01318369440579048,
+      "median_translation_vector_rate_error_m_s": 0.11992316904066472,
+      "median_abs_speed_error_m_s": 0.06484350696761534,
+      "p95_translation_vector_rate_error_m_s": 0.5435065014320235,
+      "median_angle_error_deg": 0.06232799253314632,
+      "p95_angle_error_deg": 0.22298933009137234
+    },
+    {
+      "range_s": [
+        240,
+        356
+      ],
+      "n": 763,
+      "median_local_translation_vector_error_m": 0.007300279533569952,
+      "median_translation_vector_rate_error_m_s": 0.06903638676238648,
+      "median_abs_speed_error_m_s": 0.039263618056981205,
+      "p95_translation_vector_rate_error_m_s": 0.6576191273011721,
+      "median_angle_error_deg": 0.021358402142336357,
+      "p95_angle_error_deg": 0.1996123069382495
+    }
+  ]
+}

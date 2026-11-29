@@ -1,0 +1,13 @@
+{
+  "stem": "d435i-20261123-133156-993227",
+  "source_db3": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-133156-993227.db3",
+  "bag": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/results/d435i-20261123-133156-993227/stereo-imu",
+  "logdir": "/home/sirius_robot/sqrtvins_ws/replay-20261123-155711-Znxr",
+  "clock": {
+    "offset_ms": -14,
+    "basis": "same-device prior; insufficient rotation in 5-second capture"
+  },
+  "n": 0,
+  "source_span_s": 4.981588,
+  "wall_s": 14.996568113001558
+}

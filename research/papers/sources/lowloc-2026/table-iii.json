@@ -1,0 +1,14 @@
+{
+  "source": "https://people.cs.gmu.edu/~xiao/papers/falling_short.pdf",
+  "title": "Falling Short: How Lower Camera Height Degrades Image-to-OpenStreetMap Localization for Sidewalk Robots",
+  "year": 2026,
+  "table": "III",
+  "provenance": "Published results, transcribed and visually checked against Table III. Not measurements on Sirius Robot.",
+  "task": "Single-frame image-to-OpenStreetMap localization",
+  "metric": "Position Recall@3m (%)",
+  "configuration": "Single-frame baselines, without height augmentation or temporal fusion",
+  "height_m": [0.70, 1.15, 1.60],
+  "OrienterNet": [17.67, 28.57, 36.95],
+  "OSMLoc": [29.76, 44.12, 50.82],
+  "OSMLoc+A+T_context_only": [64.14, 64.05, 64.53]
+}

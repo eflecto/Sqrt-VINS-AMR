@@ -1,0 +1,12 @@
+{
+  "backup": "/home/sirius_robot/sqrtvins_ws/before-stereo-4s-ed61638r",
+  "release": {
+    "profiles/d435i-947122071240/estimator_config.yaml": "64931a049ce125a1a91f172801255f759e090ce5439c658c4928febacdb70a0e",
+    "profiles/d435i-947122071240/kalibr_imu_chain.yaml": "f2e1150173413a39a3b3da8ab9b9de05a39ae462907637a61be8946efbbe0873",
+    "build/ov_srvins/libov_srvins_lib.so": "5fe14503ada001bcc94d60b36c855e09352cc9bd427bf5150828ea34864e1f64",
+    "build/ov_srvins/run_subscribe_msckf": "75f4c4638d2ebdae96a297ed53913ee140f7dcb07e3516f53c6567a97bd14815",
+    "src/sqrtVINS/ov_srvins/src/run_subscribe_msckf.cpp": "69db719fd8d6a1bae0481587565208c9fe7055b8462e7b093dd2b97eec8d1e02",
+    "src/sqrtVINS/ov_srvins/src/ros/ROS2Visualizer.cpp": "2063e09086f56889023fad4a97e6a072c289ec3c7b6c82ec9486470bd6a0a69f",
+    "profiles/d435i-947122071240/kalibr_imucam_chain.yaml": "6de361031a02b48cc05781f540044676adc72876973313d7d3a3f45bd42c14e8"
+  }
+}

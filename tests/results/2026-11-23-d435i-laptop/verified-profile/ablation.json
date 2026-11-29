@@ -1,0 +1,52 @@
+{
+  "finalclockold": {
+    "_input": "raw_all.bin",
+    "track_frequency": 40,
+    "fi_max_cond_number": 300000,
+    "max_slam": 30,
+    "dt_slam_delay": 1,
+    "gyroscope_noise_density": 0.00018,
+    "accelerometer_noise_density": 0.0014,
+    "init_window_time": 4
+  },
+  "finalgeomold": {
+    "_input": "fixed40.bin",
+    "track_frequency": 40,
+    "fi_max_cond_number": 10000,
+    "max_slam": 30,
+    "dt_slam_delay": 1,
+    "gyroscope_noise_density": 0.00018,
+    "accelerometer_noise_density": 0.0014,
+    "init_window_time": 4
+  },
+  "finalnoiseold": {
+    "_input": "fixed40.bin",
+    "track_frequency": 40,
+    "fi_max_cond_number": 300000,
+    "max_slam": 30,
+    "dt_slam_delay": 1,
+    "gyroscope_noise_density": 0.00012105637703041613,
+    "accelerometer_noise_density": 0.0018172297482387074,
+    "init_window_time": 4
+  },
+  "finalnoslam": {
+    "_input": "fixed40.bin",
+    "track_frequency": 40,
+    "fi_max_cond_number": 300000,
+    "max_slam": 0,
+    "dt_slam_delay": 1,
+    "gyroscope_noise_density": 0.00018,
+    "accelerometer_noise_density": 0.0014,
+    "init_window_time": 4
+  },
+  "finalsparse": {
+    "_input": "fixed16.bin",
+    "track_frequency": 16,
+    "fi_max_cond_number": 300000,
+    "max_slam": 30,
+    "dt_slam_delay": 1,
+    "gyroscope_noise_density": 0.00018,
+    "accelerometer_noise_density": 0.0014,
+    "init_window_time": 4
+  }
+}

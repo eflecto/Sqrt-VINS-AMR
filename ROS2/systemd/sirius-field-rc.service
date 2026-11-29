@@ -1,0 +1,14 @@
+[Unit]
+Description=Sirius ELRS receiver (CRSF)
+
+[Service]
+Type=exec
+Environment=SIRIUS_FIELD_SWITCHES=1
+ExecStart=/bin/bash -c 'source /opt/ros/jazzy/setup.bash && source "%h/sirius_ws/install/setup.bash" && exec "%h/sirius_ws/install/sirius_rc/lib/sirius_rc/crsf_reader_node"'
+Restart=always
+RestartSec=3s
+KillSignal=SIGINT
+TimeoutStopSec=10s
+
+[Install]
+WantedBy=default.target

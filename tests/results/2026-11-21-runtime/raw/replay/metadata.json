@@ -1,0 +1,10 @@
+{
+  "tracker": "/home/sirius_robot/sirius_ws/build/sirius_perception/sirius_perception/tracker.py",
+  "tracker_sha256": "80ef8e47bf93dffe11df4011f133fccee30b109226152a39872bfd68d92abc57",
+  "model_sha256": "cda08d9440217e243e075ee839f40383c59b3f973e493f9f6c7452922a69436e",
+  "governor": "performance",
+  "environment": {
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null
+  }
+}

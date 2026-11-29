@@ -1,0 +1,28 @@
+{
+  "bag": "/home/sirius_robot/sqrtvins_ws/results/field-readiness-20261126-232941/stereo-imu",
+  "topic_names": [
+    "/camera/camera/imu",
+    "/camera/camera/infra1/image_rect_raw",
+    "/camera/camera/infra2/image_rect_raw"
+  ],
+  "first_header_ns": [
+    1795690227035487488,
+    1795690227038447266,
+    1795690227038447266
+  ],
+  "last_header_ns": [
+    1795690370033896960,
+    1795690370014833008,
+    1795690370014833008
+  ],
+  "stats": {
+    "/camera/camera/imu": 28596,
+    "/camera/camera/infra1/image_rect_raw": 4205,
+    "/camera/camera/infra2/image_rect_raw": 4206,
+    "unpaired_expired": 1,
+    "imu_fed": 28596,
+    "pairs_fed": 4205,
+    "unpaired_at_end": 0
+  },
+  "omitted_stereo_ns": []
+}

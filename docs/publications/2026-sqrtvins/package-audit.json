@@ -1,0 +1,9 @@
+{
+  "archive": "it-standard-2026-sqrtvins-package.zip",
+  "sha256": "afb26981677fafa0776a09e15983f346e000d18cfe3711d2a63dd501626964e7",
+  "files": 47,
+  "size_bytes": 697972,
+  "all_embedded_checksums_verified": true,
+  "contains_full_flight_dataset": false,
+  "contains_mnn_submission": false
+}

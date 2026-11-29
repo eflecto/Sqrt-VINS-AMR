@@ -1,0 +1,24 @@
+{
+  "bag": "/home/sirius_robot/sqrtvins_ws/results/field-readiness-20261126-232941/stereo-imu",
+  "origin_s": 1795690227.0384474,
+  "origin_definition": "first recorded left camera header stamp",
+  "pose_count": 4082,
+  "track_frames": 4205,
+  "track_observations": 245956,
+  "median_tracks": 60,
+  "frames_fed": 4205,
+  "omitted_stereo": 0,
+  "static_trace": "STATIC_SUCCESS n=810 first=1795690227.035487652 last=1795690231.070661068 span=4.035173416 maxgap=0.004989 mean_gyro_norm=0.006976 peak_gyro_norm=0.053164 mean_accel_norm=9.861375 bg=-0.00244592,0.00234259,-0.00099602 ba=-0.00028766,0.05108261,-0.00052334",
+  "start_s": 4.101015329360962,
+  "end_s": 142.9763855934143,
+  "displacement_m": [
+    -2.302872882137308,
+    11.59605904952332,
+    0.4696300023833828
+  ],
+  "path_length_m": 19.898702895008242,
+  "z_min_m": -0.07738624572357367,
+  "z_max_m": 0.5395611518661099,
+  "max_speed_m_s": 1.2406146523794273,
+  "max_pose_gap_s": 0.36676716804504395
+}

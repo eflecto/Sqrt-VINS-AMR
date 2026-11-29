@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "frames": 5584,
+    "tracked": 1669,
+    "metric": 1643,
+    "waypoints": 518,
+    "coverage_percent": 29.888968481375358,
+    "first_track_s": 129.739503906,
+    "last_track_s": 302.38381542900004,
+    "processing_mean_ms": 55.179002303545744,
+    "processing_p95_ms": 159.3296873500005,
+    "repeat_n": 600,
+    "latency_median_ms": 106.48390399990149,
+    "latency_p95_ms": 2331.0712779998994,
+    "within_100ms": 282
+  },
+  "updated": {
+    "frames": 5584,
+    "tracked": 4087,
+    "metric": 4060,
+    "waypoints": 1200,
+    "coverage_percent": 73.19126074498567,
+    "first_track_s": 129.739503906,
+    "last_track_s": 632.6295004880001,
+    "processing_mean_ms": 44.65163688950548,
+    "processing_p95_ms": 110.37669629989749,
+    "repeat_n": 600,
+    "latency_median_ms": 24.14026099995681,
+    "latency_p95_ms": 99.53367349995688,
+    "within_100ms": 572
+  }
+}

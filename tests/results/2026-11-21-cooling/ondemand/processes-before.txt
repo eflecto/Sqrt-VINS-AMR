@@ -1,0 +1,293 @@
+    PID COMMAND         %CPU %MEM COMMAND
+   2168 unattended-upgr 98.0  1.5 /usr/bin/python3 /usr/bin/unattended-upgrade
+   2222 python          23.6  1.6 /home/sirius_robot/sirius_ws/benchmarks/msmpt-s2/venv/bin/python -u /home/sirius_robot/sirius_ws/benchmarks/cooling-20261121/run_comparison.py
+    263 plymouthd        3.5  0.1 /usr/sbin/plymouthd --mode=boot --attach-to-session --pid-file=/run/plymouth/pid
+   1454 gnome-shell      1.0  2.1 /usr/bin/gnome-shell
+      1 systemd          0.8  0.1 /sbin/init fixrtc splash
+   1921 systemd          0.3  0.1 /usr/lib/systemd/systemd --user
+    994 snapd            0.3  0.5 /usr/lib/snapd/snapd
+   1940 user-session-he  0.3  0.0 /snap/snapd-desktop-integration/396/usr/bin/user-session-helper /snap/snapd-desktop-integration/396/usr/bin/snapd-desktop-integration
+    984 dbus-daemon      0.2  0.0 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   1364 systemd          0.1  0.1 /usr/lib/systemd/systemd --user
+    989 polkitd          0.1  0.1 /usr/lib/polkit-1/polkitd --no-debug
+    368 systemd-journal  0.1  0.2 /usr/lib/systemd/systemd-journald
+   1133 ModemManager     0.1  0.1 /usr/sbin/ModemManager
+     49 kworker/u8:3-fl  0.1  0.0 [kworker/u8:3-flush-179:0]
+     77 kworker/2:1-eve  0.1  0.0 [kworker/2:1-events]
+    435 systemd-udevd    0.1  0.1 /usr/lib/systemd/systemd-udevd
+   1913 sshd             0.1  0.1 sshd: sirius_robot [priv]
+     28 kworker/2:0-eve  0.0  0.0 [kworker/2:0-events]
+   1098 NetworkManager   0.0  0.2 /usr/sbin/NetworkManager --no-daemon
+   1379 wireplumber      0.0  0.2 /usr/bin/wireplumber
+   1501 colord           0.0  0.1 /usr/libexec/colord
+   1944 wireplumber      0.0  0.1 /usr/bin/wireplumber
+   1777 mutter-x11-fram  0.0  1.0 /usr/libexec/mutter-x11-frames
+   1400 gnome-session-b  0.0  0.2 /usr/libexec/gnome-session-binary --autostart /usr/share/gdm/greeter/autostart
+    728 systemd-resolve  0.0  0.1 /usr/lib/systemd/systemd-resolved
+   1633 gsd-power        0.0  0.2 /usr/libexec/gsd-power
+   1594 gsd-media-keys   0.0  0.2 /usr/libexec/gsd-media-keys
+   1004 systemd-logind   0.0  0.1 /usr/lib/systemd/systemd-logind
+   1557 gsd-wacom        0.0  0.2 /usr/libexec/gsd-wacom
+    719 systemd-oomd     0.0  0.0 /usr/lib/systemd/systemd-oomd
+   1495 Xwayland         0.0  1.0 /usr/bin/Xwayland :1024 -rootless -noreset -accessx -core -auth /run/user/120/.mutter-Xwaylandauth.4YZ8Y3 -listenfd 4 -listenfd 5 -displayfd 6 -initfd 7 -byteswappedclients
+   1397 dbus-daemon      0.0  0.0 dbus-daemon --nofork --print-address 4 --session
+    304 kworker/0:2H-mm  0.0  0.0 [kworker/0:2H-mmc_complete]
+   1286 unattended-upgr  0.0  0.2 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+   1565 gsd-keyboard     0.0  0.2 /usr/libexec/gsd-keyboard
+   1559 gsd-color        0.0  0.2 /usr/libexec/gsd-color
+   1539 upowerd          0.0  0.1 /usr/libexec/upowerd
+   1538 gjs              0.0  0.3 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.Shell.Notifications
+   1789 ibus-x11         0.0  0.8 /usr/libexec/ibus-x11 --kill-daemon
+   1779 ibus-daemon      0.0  0.1 ibus-daemon --panel disable -r --xim
+   1023 rsyslogd         0.0  0.0 /usr/sbin/rsyslogd -n -iNONE
+   1006 udisksd          0.0  0.1 /usr/libexec/udisks2/udisksd
+    997 accounts-daemon  0.0  0.0 /usr/libexec/accounts-daemon
+    743 systemd-timesyn  0.0  0.0 /usr/lib/systemd/systemd-timesyncd
+   1826 gjs              0.0  0.3 /usr/bin/gjs -m /usr/share/gnome-shell/org.gnome.ScreenSaver
+    186 kworker/2:1H-kb  0.0  0.0 [kworker/2:1H-kblockd]
+   1620 gsd-housekeepin  0.0  0.0 /usr/libexec/gsd-housekeeping
+    983 bluetoothd       0.0  0.0 /usr/libexec/bluetooth/bluetoothd
+    424 kworker/1:3-cgr  0.0  0.0 [kworker/1:3-cgroup_free]
+    147 kworker/u9:0-br  0.0  0.0 [kworker/u9:0-brcmf_wq/mmc1:0001:1]
+   1536 packagekitd      0.0  0.2 /usr/libexec/packagekitd
+    990 power-profiles-  0.0  0.0 /usr/libexec/power-profiles-daemon
+    987 gnome-remote-de  0.0  0.1 /usr/libexec/gnome-remote-desktop-daemon --system
+    982 avahi-daemon     0.0  0.0 avahi-daemon: running [siriusrobot-desktop.local]
+     17 rcu_preempt      0.0  0.0 [rcu_preempt]
+   1946 pipewire-pulse   0.0  0.1 /usr/bin/pipewire-pulse
+   1938 pipewire         0.0  0.0 /usr/bin/pipewire
+   1939 pipewire         0.0  0.0 /usr/bin/pipewire -c filter-chain.conf
+   1547 gsd-sharing      0.0  0.1 /usr/libexec/gsd-sharing
+   1381 pipewire-pulse   0.0  0.1 /usr/bin/pipewire-pulse
+   1376 pipewire         0.0  0.1 /usr/bin/pipewire
+   1104 wpa_supplicant   0.0  0.1 /usr/sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev
+     60 kworker/0:4-eve  0.0  0.0 [kworker/0:4-events]
+     10 kworker/0:1-eve  0.0  0.0 [kworker/0:1-events]
+     23 kworker/1:0-eve  0.0  0.0 [kworker/1:0-events]
+   1892 cups-browsed     0.0  0.2 /usr/sbin/cups-browsed
+    999 switcheroo-cont  0.0  0.0 /usr/libexec/switcheroo-control
+    988 lttng-sessiond   0.0  0.1 /usr/bin/lttng-sessiond
+    182 kworker/3:1H-kb  0.0  0.0 [kworker/3:1H-kblockd]
+     56 kworker/0:1H-mm  0.0  0.0 [kworker/0:1H-mmc_complete]
+     33 kworker/3:0-eve  0.0  0.0 [kworker/3:0-events]
+   2043 sshd             0.0  0.0 sshd: sirius_robot@notty
+   2027 xdg-document-po  0.0  0.0 /usr/libexec/xdg-document-portal
+   1967 dbus-daemon      0.0  0.0 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   1703 gsd-printer      0.0  0.1 /usr/libexec/gsd-printer
+   1588 gsd-datetime     0.0  0.1 /usr/libexec/gsd-datetime
+   1583 gsd-smartcard    0.0  0.0 /usr/libexec/gsd-smartcard
+   1569 gsd-rfkill       0.0  0.0 /usr/libexec/gsd-rfkill
+   1567 gsd-print-notif  0.0  0.1 /usr/libexec/gsd-print-notifications
+   1395 rtkit-daemon     0.0  0.0 /usr/libexec/rtkit-daemon
+   1384 dbus-daemon      0.0  0.0 /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   1377 pipewire         0.0  0.0 /usr/bin/pipewire -c filter-chain.conf
+   1350 gdm3             0.0  0.1 /usr/sbin/gdm3
+    506 kworker/u8:6-fl  0.0  0.0 [kworker/u8:6-flush-179:0]
+    231 kworker/u8:4-ev  0.0  0.0 [kworker/u8:4-events_power_efficient]
+     66 kworker/1:1H-kb  0.0  0.0 [kworker/1:1H-kblockd]
+     54 kworker/3:1-eve  0.0  0.0 [kworker/3:1-events]
+     16 ksoftirqd/0      0.0  0.0 [ksoftirqd/0]
+     22 ksoftirqd/1      0.0  0.0 [ksoftirqd/1]
+     27 ksoftirqd/2      0.0  0.0 [ksoftirqd/2]
+     32 ksoftirqd/3      0.0  0.0 [ksoftirqd/3]
+   1887 cupsd            0.0  0.1 /usr/sbin/cupsd -l
+   1613 gsd-a11y-settin  0.0  0.0 /usr/libexec/gsd-a11y-settings
+   1610 gsd-sound        0.0  0.1 /usr/libexec/gsd-sound
+   1600 gsd-screensaver  0.0  0.0 /usr/libexec/gsd-screensaver-proxy
+   1498 at-spi2-registr  0.0  0.0 /usr/libexec/at-spi2-registryd --use-gnome-session
+   1356 gdm-session-wor  0.0  0.1 gdm-session-worker [pam/gdm-launch-environment]
+   1295 sshd             0.0  0.0 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+    998 cron             0.0  0.0 /usr/sbin/cron -f -P
+    650 kworker/u9:1-hc  0.0  0.0 [kworker/u9:1-hci0]
+    475 kworker/u8:5-fl  0.0  0.0 [kworker/u8:5-flush-179:0]
+    306 jbd2/mmcblk0p2-  0.0  0.0 [jbd2/mmcblk0p2-8]
+     79 kworker/2:2-cgr  0.0  0.0 [kworker/2:2-cgroup_release]
+     81 kworker/1:2-eve  0.0  0.0 [kworker/1:2-events]
+     11 kworker/u8:0-ev  0.0  0.0 [kworker/u8:0-events_unbound]
+      2 kthreadd         0.0  0.0 [kthreadd]
+      3 pool_workqueue_  0.0  0.0 [pool_workqueue_release]
+      4 kworker/R-rcu_g  0.0  0.0 [kworker/R-rcu_g]
+      5 kworker/R-rcu_p  0.0  0.0 [kworker/R-rcu_p]
+      6 kworker/R-slub_  0.0  0.0 [kworker/R-slub_]
+      7 kworker/R-netns  0.0  0.0 [kworker/R-netns]
+      8 kworker/0:0-eve  0.0  0.0 [kworker/0:0-events]
+      9 kworker/0:0H-ev  0.0  0.0 [kworker/0:0H-events_highpri]
+     12 kworker/R-mm_pe  0.0  0.0 [kworker/R-mm_pe]
+     13 rcu_tasks_kthre  0.0  0.0 [rcu_tasks_kthread]
+     14 rcu_tasks_rude_  0.0  0.0 [rcu_tasks_rude_kthread]
+     15 rcu_tasks_trace  0.0  0.0 [rcu_tasks_trace_kthread]
+     18 migration/0      0.0  0.0 [migration/0]
+     19 cpuhp/0          0.0  0.0 [cpuhp/0]
+     20 cpuhp/1          0.0  0.0 [cpuhp/1]
+     21 migration/1      0.0  0.0 [migration/1]
+     24 kworker/1:0H-ev  0.0  0.0 [kworker/1:0H-events_highpri]
+     25 cpuhp/2          0.0  0.0 [cpuhp/2]
+     26 migration/2      0.0  0.0 [migration/2]
+     29 kworker/2:0H-ev  0.0  0.0 [kworker/2:0H-events_highpri]
+     30 cpuhp/3          0.0  0.0 [cpuhp/3]
+     31 migration/3      0.0  0.0 [migration/3]
+     34 kworker/3:0H-ev  0.0  0.0 [kworker/3:0H-events_highpri]
+     35 kdevtmpfs        0.0  0.0 [kdevtmpfs]
+     36 kworker/R-inet_  0.0  0.0 [kworker/R-inet_]
+     37 kauditd          0.0  0.0 [kauditd]
+     38 kworker/0:2-dev  0.0  0.0 [kworker/0:2-device_link_wq]
+     39 khungtaskd       0.0  0.0 [khungtaskd]
+     40 oom_reaper       0.0  0.0 [oom_reaper]
+     41 kworker/u8:1-ev  0.0  0.0 [kworker/u8:1-events_unbound]
+     42 kworker/R-write  0.0  0.0 [kworker/R-write]
+     43 kcompactd0       0.0  0.0 [kcompactd0]
+     44 khugepaged       0.0  0.0 [khugepaged]
+     45 kworker/R-kinte  0.0  0.0 [kworker/R-kinte]
+     46 kworker/R-kbloc  0.0  0.0 [kworker/R-kbloc]
+     47 kworker/R-blkcg  0.0  0.0 [kworker/R-blkcg]
+     48 kworker/u8:2-fl  0.0  0.0 [kworker/u8:2-flush-179:0]
+     50 kworker/R-tpm_d  0.0  0.0 [kworker/R-tpm_d]
+     51 kworker/R-edac-  0.0  0.0 [kworker/R-edac-]
+     52 kworker/R-devfr  0.0  0.0 [kworker/R-devfr]
+     53 watchdogd        0.0  0.0 [watchdogd]
+     55 kworker/R-quota  0.0  0.0 [kworker/R-quota]
+     57 kswapd0          0.0  0.0 [kswapd0]
+     58 kworker/R-kthro  0.0  0.0 [kworker/R-kthro]
+     59 kworker/0:3-dev  0.0  0.0 [kworker/0:3-device_link_wq]
+     61 kworker/0:5-eve  0.0  0.0 [kworker/0:5-events]
+     62 hwrng            0.0  0.0 [hwrng]
+     63 kworker/1:1-cgr  0.0  0.0 [kworker/1:1-cgroup_free]
+     64 kworker/3:2-cgr  0.0  0.0 [kworker/3:2-cgroup_free]
+     65 kworker/R-mld    0.0  0.0 [kworker/R-mld]
+     67 kworker/R-ipv6_  0.0  0.0 [kworker/R-ipv6_]
+     74 kworker/R-kstrp  0.0  0.0 [kworker/R-kstrp]
+     82 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     83 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     84 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     85 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     86 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     87 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     88 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     89 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     90 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     91 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     92 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     93 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     94 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     95 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     96 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     97 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     98 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+     99 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    100 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    101 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    102 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    103 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    104 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    105 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    106 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    107 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    108 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    109 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    110 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    111 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    112 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    113 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    114 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    115 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    116 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    117 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    118 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    119 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    120 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    121 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    122 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    123 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    124 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    125 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    126 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    127 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    128 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    129 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    130 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    131 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    132 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    133 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    134 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    135 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    136 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    137 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    138 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    139 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    140 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    141 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    142 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    143 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    144 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    145 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    146 kworker/R-zswap  0.0  0.0 [kworker/R-zswap]
+    225 kworker/3:3-pm   0.0  0.0 [kworker/3:3-pm]
+    230 irq/41-aerdrv    0.0  0.0 [irq/41-aerdrv]
+    232 spi10            0.0  0.0 [spi10]
+    233 kworker/R-sdhci  0.0  0.0 [kworker/R-sdhci]
+    234 irq/166-mmc0     0.0  0.0 [irq/166-mmc0]
+    235 kworker/R-sdhci  0.0  0.0 [kworker/R-sdhci]
+    236 irq/167-mmc1     0.0  0.0 [irq/167-mmc1]
+    237 spi0             0.0  0.0 [spi0]
+    239 kworker/R-mmc_c  0.0  0.0 [kworker/R-mmc_c]
+    240 kworker/3:2H     0.0  0.0 [kworker/3:2H]
+    298 kworker/2:2H     0.0  0.0 [kworker/2:2H]
+    303 kworker/1:2H-kb  0.0  0.0 [kworker/1:2H-kblockd]
+    307 kworker/R-ext4-  0.0  0.0 [kworker/R-ext4-]
+    449 psimon           0.0  0.0 [psimon]
+    507 kworker/u8:7-lo  0.0  0.0 [kworker/u8:7-loop6]
+    508 kworker/u8:8-ev  0.0  0.0 [kworker/u8:8-events_unbound]
+    509 kworker/u8:9-lo  0.0  0.0 [kworker/u8:9-loop6]
+    510 kworker/u8:10    0.0  0.0 [kworker/u8:10]
+    545 irq/171-1000800  0.0  0.0 [irq/171-1000800000.codec]
+    613 kworker/R-cfg80  0.0  0.0 [kworker/R-cfg80]
+    614 kworker/R-brcmf  0.0  0.0 [kworker/R-brcmf]
+    615 brcmf_wdog/mmc1  0.0  0.0 [brcmf_wdog/mmc1:0001:1]
+    618 kworker/2:3-eve  0.0  0.0 [kworker/2:3-events]
+    644 kworker/1:4      0.0  0.0 [kworker/1:4]
+    671 kworker/u9:2     0.0  0.0 [kworker/u9:2]
+    720 irq/175-vc4 hdm  0.0  0.0 [irq/175-vc4 hdmi hpd connected]
+    725 irq/176-vc4 hdm  0.0  0.0 [irq/176-vc4 hdmi hpd disconnected]
+    726 cec-vc4-hdmi-0   0.0  0.0 [cec-vc4-hdmi-0]
+    729 irq/177-vc4 hdm  0.0  0.0 [irq/177-vc4 hdmi cec rx]
+    730 irq/178-vc4 hdm  0.0  0.0 [irq/178-vc4 hdmi cec tx]
+    736 irq/179-vc4 hdm  0.0  0.0 [irq/179-vc4 hdmi hpd connected]
+    739 irq/180-vc4 hdm  0.0  0.0 [irq/180-vc4 hdmi hpd disconnected]
+    740 cec-vc4-hdmi-1   0.0  0.0 [cec-vc4-hdmi-1]
+    741 irq/181-vc4 hdm  0.0  0.0 [irq/181-vc4 hdmi cec rx]
+    742 irq/182-vc4 hdm  0.0  0.0 [irq/182-vc4 hdmi cec tx]
+    747 card1-crtc0      0.0  0.0 [card1-crtc0]
+    750 card1-crtc1      0.0  0.0 [card1-crtc1]
+    751 card1-crtc2      0.0  0.0 [card1-crtc2]
+    752 card1-crtc3      0.0  0.0 [card1-crtc3]
+   1013 avahi-daemon     0.0  0.0 avahi-daemon: chroot helper
+   1040 lttng-runas      0.0  0.0 /usr/bin/lttng-sessiond
+   1294 plymouth         0.0  0.0 /usr/bin/plymouth --wait
+   1331 kerneloops       0.0  0.0 /usr/sbin/kerneloops --test
+   1334 kerneloops       0.0  0.0 /usr/sbin/kerneloops
+   1362 psimon           0.0  0.0 [psimon]
+   1365 (sd-pam)         0.0  0.0 (sd-pam)
+   1380 gdm-wayland-ses  0.0  0.0 /usr/libexec/gdm-wayland-session dbus-run-session -- gnome-session --autostart /usr/share/gdm/greeter/autostart
+   1394 dbus-run-sessio  0.0  0.0 dbus-run-session -- gnome-session --autostart /usr/share/gdm/greeter/autostart
+   1413 xdg-document-po  0.0  0.0 /usr/libexec/xdg-document-portal
+   1417 xdg-permission-  0.0  0.0 /usr/libexec/xdg-permission-store
+   1424 fusermount3      0.0  0.0 fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/120/doc
+   1461 krfcommd         0.0  0.0 [krfcommd]
+   1488 at-spi-bus-laun  0.0  0.0 /usr/libexec/at-spi-bus-launcher
+   1494 dbus-daemon      0.0  0.0 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/run/user/120/at-spi/bus
+   1529 xdg-permission-  0.0  0.0 /usr/libexec/xdg-permission-store
+   1786 ibus-memconf     0.0  0.0 /usr/libexec/ibus-memconf
+   1798 ibus-portal      0.0  0.0 /usr/libexec/ibus-portal
+   1822 ibus-engine-sim  0.0  0.0 /usr/libexec/ibus-engine-simple
+   1888 dbus             0.0  0.0 /usr/lib/cups/notifier/dbus dbus://
+   1889 dbus             0.0  0.0 /usr/lib/cups/notifier/dbus dbus://
+   1890 dbus             0.0  0.0 /usr/lib/cups/notifier/dbus dbus://
+   1891 dbus             0.0  0.0 /usr/lib/cups/notifier/dbus dbus://
+   1899 anacron          0.0  0.0 /usr/sbin/anacron -d -q -s
+   1926 (sd-pam)         0.0  0.0 (sd-pam)
+   2042 xdg-permission-  0.0  0.0 /usr/libexec/xdg-permission-store
+   2050 fusermount3      0.0  0.0 fusermount3 -o rw,nosuid,nodev,fsname=portal,auto_unmount,subtype=portal -- /run/user/1000/doc
+   2063 sftp-server      0.0  0.0 /usr/lib/openssh/sftp-server
+   2136 apt.systemd.dai  0.0  0.0 /bin/sh /usr/lib/apt/apt.systemd.daily install
+   2140 apt.systemd.dai  0.0  0.0 /bin/sh /usr/lib/apt/apt.systemd.daily lock_is_held install
+   2238 ps               0.0  0.0 ps -eo pid,comm,pcpu,pmem,args --sort=-pcpu

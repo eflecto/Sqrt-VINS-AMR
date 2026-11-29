@@ -1,0 +1,3 @@
+trajectory sha256: f4cf1a502422f451614d955c1c8d0355df3f49276b02c9a127b346d45554912e
+withheld frames: 112
+saturation covariance updates: 4

@@ -1,0 +1,155 @@
+[
+  {
+    "reason": "appearance revisit 1",
+    "pair": [
+      1795453511.056436,
+      1795453606.0815609
+    ],
+    "thumbnail_similarity": 0.9997876882553101,
+    "elapsed_s": 95.0251247882843
+  },
+  {
+    "reason": "appearance revisit 2",
+    "pair": [
+      1795453527.0607264,
+      1795453624.086243
+    ],
+    "thumbnail_similarity": 0.9899992942810059,
+    "elapsed_s": 97.02551651000977
+  },
+  {
+    "reason": "appearance revisit 3",
+    "pair": [
+      1795453093.863354,
+      1795453183.8813725
+    ],
+    "thumbnail_similarity": 0.9831376671791077,
+    "elapsed_s": 90.0180184841156
+  },
+  {
+    "reason": "appearance revisit 4",
+    "pair": [
+      1795453095.8637233,
+      1795453248.92889
+    ],
+    "thumbnail_similarity": 0.9820137619972229,
+    "elapsed_s": 153.06516671180725
+  },
+  {
+    "reason": "appearance revisit 5",
+    "pair": [
+      1795453093.863354,
+      1795453265.9326818
+    ],
+    "thumbnail_similarity": 0.9819894433021545,
+    "elapsed_s": 172.0693278312683
+  },
+  {
+    "reason": "appearance revisit 6",
+    "pair": [
+      1795453110.866572,
+      1795453389.9945614
+    ],
+    "thumbnail_similarity": 0.9740098118782043,
+    "elapsed_s": 279.12798953056335
+  },
+  {
+    "reason": "appearance revisit 7",
+    "pair": [
+      1795453110.866572,
+      1795453505.0550349
+    ],
+    "thumbnail_similarity": 0.9725531339645386,
+    "elapsed_s": 394.188462972641
+  },
+  {
+    "reason": "appearance revisit 8",
+    "pair": [
+      1795453113.8671334,
+      1795453205.8860753
+    ],
+    "thumbnail_similarity": 0.9699842929840088,
+    "elapsed_s": 92.01894187927246
+  },
+  {
+    "reason": "appearance revisit 9",
+    "pair": [
+      1795453048.8556402,
+      1795453229.9246721
+    ],
+    "thumbnail_similarity": 0.9692437052726746,
+    "elapsed_s": 181.06903195381165
+  },
+  {
+    "reason": "appearance revisit 10",
+    "pair": [
+      1795453069.8591108,
+      1795453191.8830593
+    ],
+    "thumbnail_similarity": 0.9684215784072876,
+    "elapsed_s": 122.02394843101501
+  },
+  {
+    "reason": "appearance revisit 11",
+    "pair": [
+      1795453070.8592837,
+      1795453175.8796678
+    ],
+    "thumbnail_similarity": 0.968187153339386,
+    "elapsed_s": 105.02038407325745
+  },
+  {
+    "reason": "appearance revisit 12",
+    "pair": [
+      1795453066.8585837,
+      1795453294.9393082
+    ],
+    "thumbnail_similarity": 0.9671903252601624,
+    "elapsed_s": 228.08072447776794
+  },
+  {
+    "reason": "appearance revisit 13",
+    "pair": [
+      1795453048.8556402,
+      1795453251.9295602
+    ],
+    "thumbnail_similarity": 0.9661870002746582,
+    "elapsed_s": 203.07392001152039
+  },
+  {
+    "reason": "appearance revisit 14",
+    "pair": [
+      1795453048.8556402,
+      1795453271.9340448
+    ],
+    "thumbnail_similarity": 0.9655477404594421,
+    "elapsed_s": 223.0784046649933
+  },
+  {
+    "reason": "appearance revisit 15",
+    "pair": [
+      1795453158.876112,
+      1795453284.9369743
+    ],
+    "thumbnail_similarity": 0.6979480981826782,
+    "elapsed_s": 126.06086230278015
+  },
+  {
+    "reason": "appearance revisit 16",
+    "pair": [
+      1795453158.876112,
+      1795453319.944978
+    ],
+    "thumbnail_similarity": 0.694078266620636,
+    "elapsed_s": 161.0688660144806
+  },
+  {
+    "reason": "appearance revisit 17",
+    "pair": [
+      1795453158.876112,
+      1795453300.9406323
+    ],
+    "thumbnail_similarity": 0.6894826292991638,
+    "elapsed_s": 142.0645203590393
+  }
+]

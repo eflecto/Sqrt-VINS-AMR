@@ -1,0 +1,185 @@
+[0;93m2026-11-21 11:27:27.623497076 [W:onnxruntime:Default, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card1/device/vendor"[m
+0 SEARCHING NONE None depth 0.0 temp 45.75 ms 886
+1 SEARCHING NONE None depth 0.0 temp 46.85 ms 0
+2 SEARCHING NONE None depth 0.0 temp 46.85 ms 0
+3 SEARCHING NONE None depth 0.0 temp 46.85 ms 0
+4 SEARCHING NONE None depth 0.0 temp 46.85 ms 0
+5 SEARCHING NONE None depth 0.0 temp 46.85 ms 875
+6 SEARCHING NONE None depth 0.0 temp 47.4 ms 0
+7 SEARCHING NONE None depth 0.0 temp 47.4 ms 0
+8 SEARCHING NONE None depth 0.0 temp 47.4 ms 0
+9 SEARCHING NONE None depth 0.0 temp 47.4 ms 0
+10 SEARCHING NONE None depth 0.0 temp 47.4 ms 877
+11 SEARCHING NONE None depth 0.0 temp 47.95 ms 0
+12 SEARCHING NONE None depth 0.0 temp 47.95 ms 0
+13 SEARCHING NONE None depth 0.0 temp 47.95 ms 0
+14 SEARCHING NONE None depth 0.0 temp 47.95 ms 0
+15 TRACKING YOLO (97, 103, 74, 244) depth 3.09 temp 47.95 ms 869
+16 TRACKING KCF (97, 103, 74, 244) depth 3.09 temp 47.4 ms 12
+17 TRACKING KCF (99, 103, 74, 244) depth 3.09 temp 47.4 ms 23
+18 TRACKING KCF (101, 105, 74, 244) depth 3.09 temp 47.4 ms 23
+19 TRACKING KCF (103, 103, 74, 244) depth 3.09 temp 47.4 ms 23
+20 TRACKING YOLO (108, 107, 72, 241) depth 3.09 temp 46.85 ms 254
+21 TRACKING KCF (108, 107, 72, 241) depth 3.09 temp 47.95 ms 19
+22 TRACKING KCF (112, 106, 72, 241) depth 3.09 temp 47.95 ms 37
+23 TRACKING KCF (116, 107, 72, 241) depth 3.09 temp 47.4 ms 38
+24 TRACKING KCF (122, 108, 72, 241) depth 3.09 temp 47.95 ms 38
+25 TRACKING YOLO (121, 112, 113, 232) depth 3.09 temp 47.4 ms 268
+26 TRACKING KCF (121, 112, 113, 232) depth 3.09 temp 47.95 ms 29
+27 TRACKING KCF (128, 112, 113, 232) depth 3.09 temp 47.95 ms 58
+28 TRACKING KCF (135, 112, 113, 232) depth 3.09 temp 47.4 ms 58
+29 TRACKING KCF (146, 112, 113, 232) depth 3.09 temp 47.4 ms 58
+30 TRACKING YOLO (192, 101, 72, 244) depth 3.09 temp 46.85 ms 287
+31 TRACKING KCF (192, 101, 72, 244) depth 3.09 temp 47.95 ms 10
+32 TRACKING KCF (200, 103, 72, 244) depth 3.09 temp 48.5 ms 19
+33 TRACKING KCF (212, 105, 72, 244) depth 3.09 temp 47.95 ms 19
+34 TRACKING KCF (224, 101, 72, 244) depth 3.09 temp 47.95 ms 19
+35 TRACKING YOLO (219, 103, 117, 242) depth 3.09 temp 47.95 ms 248
+36 TRACKING KCF (219, 103, 117, 242) depth 3.09 temp 49.05 ms 17
+37 TRACKING KCF (226, 103, 117, 242) depth 3.09 temp 47.95 ms 31
+38 TRACKING KCF (233, 103, 117, 242) depth 3.09 temp 47.4 ms 31
+39 TRACKING KCF (240, 103, 117, 242) depth 3.09 temp 49.05 ms 31
+40 TRACKING YOLO (295, 102, 124, 240) depth 3.09 temp 49.6 ms 259
+41 TRACKING KCF (295, 102, 124, 240) depth 3.09 temp 50.15 ms 16
+42 TRACKING KCF (307, 102, 124, 240) depth 3.09 temp 48.5 ms 28
+43 TRACKING KCF (321, 100, 124, 240) depth 3.09 temp 48.5 ms 28
+44 TRACKING KCF (335, 100, 124, 240) depth 3.09 temp 47.95 ms 28
+45 TRACKING YOLO (382, 94, 63, 247) depth 3.09 temp 48.5 ms 257
+46 TRACKING KCF (382, 94, 63, 247) depth 3.09 temp 49.05 ms 9
+47 TRACKING KCF (391, 95, 63, 247) depth 3.09 temp 48.5 ms 17
+48 TRACKING KCF (404, 96, 63, 247) depth 3.09 temp 49.6 ms 16
+49 TRACKING KCF (419, 97, 63, 247) depth 3.09 temp 48.5 ms 17
+50 TRACKING YOLO (413, 97, 107, 246) depth 3.09 temp 47.95 ms 248
+51 TRACKING KCF (413, 97, 107, 246) depth 3.09 temp 49.05 ms 29
+52 TRACKING KCF (422, 97, 107, 246) depth 3.09 temp 47.4 ms 58
+53 TRACKING KCF (431, 97, 107, 246) depth 3.09 temp 48.5 ms 58
+54 TRACKING KCF (438, 95, 107, 246) depth 3.09 temp 47.4 ms 58
+55 TRACKING YOLO (480, 98, 134, 240) depth 3.09 temp 47.95 ms 288
+56 TRACKING KCF (480, 98, 134, 240) depth 3.09 temp 49.05 ms 20
+57 TRACKING KCF (492, 100, 134, 240) depth 3.09 temp 49.05 ms 37
+58 TRACKING KCF (504, 100, 134, 240) depth 3.09 temp 47.95 ms 37
+59 TRACKING KCF (514, 100, 134, 240) depth 3.09 temp 47.95 ms 37
+60 TRACKING YOLO (563, 93, 76, 246) depth 3.09 temp 47.95 ms 265
+61 TRACKING KCF (563, 93, 76, 246) depth 3.09 temp 49.05 ms 11
+62 TRACKING KCF (569, 93, 76, 246) depth 3.09 temp 49.05 ms 20
+63 TRACKING KCF (577, 93, 76, 246) depth 3.09 temp 48.5 ms 20
+64 TRACKING KCF (587, 93, 76, 246) depth 3.09 temp 48.5 ms 20
+65 TRACKING YOLO (598, 104, 104, 234) depth 3.09 temp 48.5 ms 249
+66 TRACKING KCF (598, 104, 104, 234) depth 3.09 temp 49.05 ms 12
+67 TRACKING KCF (606, 104, 104, 234) depth 3.09 temp 50.15 ms 22
+68 TRACKING KCF (614, 102, 104, 234) depth 3.09 temp 48.5 ms 22
+69 TRACKING KCF (624, 104, 104, 234) depth 3.09 temp 49.05 ms 22
+70 TRACKING YOLO (664, 96, 121, 237) depth 3.09 temp 48.5 ms 251
+71 TRACKING KCF (664, 96, 121, 237) depth 3.09 temp 47.95 ms 22
+72 TRACKING KCF (675, 97, 121, 237) depth 3.09 temp 49.6 ms 43
+73 TRACKING KCF (688, 94, 121, 237) depth 3.09 temp 48.5 ms 43
+74 TRACKING KCF (697, 93, 121, 237) depth 3.09 temp 48.5 ms 42
+75 TRACKING YOLO (709, 91, 105, 242) depth 3.09 temp 48.5 ms 272
+76 TRACKING KCF (709, 91, 105, 242) depth 3.09 temp 48.5 ms 14
+77 TRACKING KCF (714, 91, 105, 242) depth 3.09 temp 49.05 ms 27
+78 TRACKING KCF (719, 91, 105, 242) depth 3.09 temp 49.6 ms 26
+79 TRACKING KCF (724, 91, 105, 242) depth 3.09 temp 48.5 ms 26
+80 TRACKING YOLO (766, 89, 81, 245) depth 3.09 temp 48.5 ms 254
+81 TRACKING KCF (766, 89, 81, 245) depth 3.09 temp 49.05 ms 10
+82 TRACKING KCF (771, 90, 77, 245) depth 3.09 temp 49.05 ms 19
+83 TRACKING KCF (776, 89, 72, 245) depth 3.09 temp 49.6 ms 19
+84 TRACKING KCF (779, 88, 69, 245) depth 3.09 temp 49.05 ms 19
+85 TRACKING YOLO (788, 93, 59, 239) depth 3.09 temp 49.05 ms 248
+86 TRACKING KCF (788, 93, 59, 239) depth 3.09 temp 49.05 ms 20
+87 TRACKING KCF (791, 94, 57, 239) depth 3.09 temp 49.05 ms 39
+88 TRACKING KCF (792, 97, 56, 239) depth 3.09 temp 49.05 ms 39
+89 TRACKING KCF (793, 96, 55, 239) depth 3.09 temp 48.5 ms 39
+90 TRACKING YOLO (818, 133, 30, 197) depth 3.09 temp 48.5 ms 270
+91 TRACKING KCF (818, 133, 30, 197) depth 3.09 temp 49.05 ms 23
+92 TRACKING KCF (819, 134, 29, 197) depth 3.09 temp 48.5 ms 46
+93 TRACKING KCF (819, 134, 29, 197) depth 3.09 temp 48.5 ms 45
+94 TRACKING KCF (818, 134, 30, 197) depth 3.09 temp 48.5 ms 45
+95 TRACKING YOLO (814, 135, 33, 194) depth 3.09 temp 48.5 ms 274
+96 TRACKING KCF (814, 135, 33, 194) depth 3.09 temp 49.6 ms 5
+97 TRACKING KCF (811, 135, 33, 194) depth 3.09 temp 49.05 ms 9
+98 TRACKING KCF (810, 137, 33, 194) depth 3.09 temp 49.05 ms 9
+99 TRACKING KCF (807, 137, 33, 194) depth 3.09 temp 48.5 ms 9
+100 TRACKING YOLO (805, 90, 42, 240) depth 3.09 temp 48.5 ms 237
+101 TRACKING KCF (805, 90, 42, 240) depth 3.09 temp 49.6 ms 5
+102 TRACKING KCF (801, 90, 42, 240) depth 3.09 temp 50.15 ms 8
+103 TRACKING KCF (799, 88, 42, 240) depth 3.09 temp 49.05 ms 8
+104 TRACKING KCF (795, 88, 42, 240) depth 3.09 temp 50.15 ms 8
+105 TRACKING YOLO (762, 95, 85, 237) depth 3.09 temp 49.6 ms 237
+106 TRACKING KCF (762, 95, 85, 237) depth 3.09 temp 49.05 ms 15
+107 TRACKING KCF (753, 96, 85, 237) depth 3.09 temp 49.6 ms 29
+108 TRACKING KCF (744, 95, 85, 237) depth 3.09 temp 49.05 ms 29
+109 TRACKING KCF (731, 96, 85, 237) depth 3.09 temp 49.05 ms 29
+110 TRACKING YOLO (720, 94, 90, 241) depth 3.09 temp 49.05 ms 268
+111 TRACKING KCF (720, 94, 90, 241) depth 3.09 temp 49.6 ms 24
+112 TRACKING KCF (710, 93, 90, 241) depth 3.09 temp 49.05 ms 49
+113 TRACKING KCF (704, 94, 90, 241) depth 3.09 temp 48.5 ms 49
+114 TRACKING KCF (700, 97, 90, 241) depth 3.09 temp 49.6 ms 49
+115 TRACKING YOLO (637, 97, 131, 238) depth 3.09 temp 50.15 ms 280
+116 TRACKING KCF (637, 97, 131, 238) depth 3.09 temp 49.05 ms 38
+117 TRACKING KCF (630, 97, 131, 238) depth 3.09 temp 49.6 ms 76
+118 TRACKING KCF (621, 97, 131, 238) depth 3.09 temp 49.05 ms 75
+119 TRACKING KCF (612, 95, 131, 238) depth 3.09 temp 48.5 ms 75
+120 LOST NONE None depth 3.09 temp 48.5 ms 37
+121 LOST NONE None depth 3.09 temp 48.5 ms 0
+122 LOST NONE None depth 3.09 temp 48.5 ms 0
+123 LOST NONE None depth 3.09 temp 48.5 ms 0
+124 LOST NONE None depth 3.09 temp 48.5 ms 0
+125 LOST NONE None depth 3.09 temp 48.5 ms 0
+126 LOST NONE None depth 3.09 temp 48.5 ms 0
+127 LOST NONE None depth 3.09 temp 48.5 ms 0
+128 LOST NONE None depth 3.09 temp 48.5 ms 0
+129 LOST NONE None depth 3.09 temp 48.5 ms 0
+130 LOST NONE None depth 3.09 temp 48.5 ms 0
+131 LOST NONE None depth 3.09 temp 48.5 ms 0
+132 LOST NONE None depth 3.09 temp 48.5 ms 0
+133 LOST NONE None depth 3.09 temp 48.5 ms 0
+134 LOST NONE None depth 3.09 temp 48.5 ms 0
+135 LOST NONE None depth 3.09 temp 48.5 ms 0
+136 LOST NONE None depth 3.09 temp 48.5 ms 0
+137 LOST NONE None depth 3.09 temp 48.5 ms 0
+138 LOST NONE None depth 3.09 temp 48.5 ms 0
+139 LOST NONE None depth 3.09 temp 48.5 ms 0
+140 LOST NONE None depth 3.09 temp 48.5 ms 0
+141 LOST NONE None depth 3.09 temp 48.5 ms 0
+142 LOST NONE None depth 3.09 temp 48.5 ms 0
+143 LOST NONE None depth 3.09 temp 48.5 ms 0
+144 LOST NONE None depth 3.09 temp 48.5 ms 0
+145 LOST NONE None depth 3.09 temp 48.5 ms 0
+146 LOST NONE None depth 3.09 temp 48.5 ms 0
+147 LOST NONE None depth 3.09 temp 48.5 ms 0
+148 LOST NONE None depth 3.09 temp 48.5 ms 0
+149 LOST NONE None depth 3.09 temp 48.5 ms 0
+150 LOST NONE None depth 3.09 temp 48.5 ms 0
+151 LOST NONE None depth 3.09 temp 48.5 ms 0
+152 LOST NONE None depth 3.09 temp 48.5 ms 0
+153 LOST NONE None depth 3.09 temp 48.5 ms 0
+154 LOST NONE None depth 3.09 temp 48.5 ms 0
+155 LOST NONE None depth 3.09 temp 48.5 ms 0
+156 LOST NONE None depth 3.09 temp 48.5 ms 0
+157 LOST NONE None depth 3.09 temp 48.5 ms 0
+158 LOST NONE None depth 3.09 temp 48.5 ms 0
+159 LOST NONE None depth 3.09 temp 48.5 ms 0
+160 LOST NONE None depth 3.09 temp 48.5 ms 0
+161 LOST NONE None depth 3.09 temp 48.5 ms 0
+162 LOST NONE None depth 3.09 temp 48.5 ms 0
+163 LOST NONE None depth 3.09 temp 48.5 ms 0
+164 LOST NONE None depth 3.09 temp 48.5 ms 0
+165 LOST NONE None depth 3.09 temp 48.5 ms 0
+166 LOST NONE None depth 3.09 temp 48.5 ms 0
+167 LOST NONE None depth 3.09 temp 48.5 ms 0
+168 LOST NONE None depth 3.09 temp 48.5 ms 0
+169 LOST NONE None depth 3.09 temp 48.5 ms 0
+170 LOST NONE None depth 3.09 temp 48.5 ms 0
+171 LOST NONE None depth 3.09 temp 48.5 ms 0
+172 LOST NONE None depth 3.09 temp 48.5 ms 0
+173 LOST NONE None depth 3.09 temp 48.5 ms 0
+174 LOST NONE None depth 3.09 temp 48.5 ms 0
+175 LOST NONE None depth 3.09 temp 48.5 ms 0
+176 LOST NONE None depth 3.09 temp 48.5 ms 0
+177 LOST NONE None depth 3.09 temp 48.5 ms 0
+178 LOST NONE None depth 3.09 temp 48.5 ms 0
+179 LOST NONE None depth 3.09 temp 48.5 ms 0
+180 LOST NONE None depth 3.09 temp 48.5 ms 0
+181 LOST NONE None depth 3.09 temp 48.5 ms 0
+182 LOST NONE None depth 3.09 temp 48.5 ms 0
+SUMMARY frames 183 max_temp 50.15 mean_ms 61

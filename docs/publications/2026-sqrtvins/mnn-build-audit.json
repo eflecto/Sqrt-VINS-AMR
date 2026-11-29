@@ -1,0 +1,23 @@
+{
+  "status": "Draft for final human authorship/editing; supervisor metadata pending",
+  "policy_basis": "User-reported organizer clarification dated 2026-11-23, not independently verified",
+  "template_sha256": "b3aaf6d81d555b0e9c86af87c01dea42bd845b00e0468d12cacde6ce7d3f6e25",
+  "docx_sha256": "622eb7b64ed7a5a4ec334c68eba33d90ac9b5b8c74cb1cc63009cf1426fc0352",
+  "manuscript_sha256": "9e1ae3289ad12a313789e460f1a15041da111d7329ec2f6d6207d7f5988d3419",
+  "modified_parts": [
+    "word/document.xml",
+    "docProps/core.xml"
+  ],
+  "font_points": 12,
+  "line_spacing": "single",
+  "paragraph_spacing_points": 0,
+  "equations": 3,
+  "tables": 1,
+  "figures": 0,
+  "bibliography_count": 5,
+  "supervisor_placeholder": true,
+  "human_final_edit_confirmed": false,
+  "rendered_pages": 2,
+  "rendering_audit": "mnn-layout-audit.json",
+  "independent_review": "reviews/mnn-final-review.md"
+}

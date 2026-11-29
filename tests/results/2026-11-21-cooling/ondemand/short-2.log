@@ -1,0 +1,37 @@
+[0;93m2026-11-21 11:26:02.178185528 [W:onnxruntime:Default, device_discovery.cc:164 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89 ReadFileContents Failed to open file: "/sys/class/drm/card1/device/vendor"[m
+0 SEARCHING NONE None depth 0.0 temp 41.9 ms 1047
+1 SEARCHING NONE None depth 0.0 temp 43.0 ms 0
+2 SEARCHING NONE None depth 0.0 temp 43.0 ms 0
+3 SEARCHING NONE None depth 0.0 temp 43.0 ms 0
+4 SEARCHING NONE None depth 0.0 temp 43.0 ms 0
+5 SEARCHING NONE None depth 0.0 temp 44.65 ms 1121
+6 SEARCHING NONE None depth 0.0 temp 43.55 ms 0
+7 SEARCHING NONE None depth 0.0 temp 43.55 ms 0
+8 SEARCHING NONE None depth 0.0 temp 43.55 ms 0
+9 SEARCHING NONE None depth 0.0 temp 43.55 ms 0
+10 SEARCHING NONE None depth 0.0 temp 43.55 ms 1139
+11 SEARCHING NONE None depth 0.0 temp 43.55 ms 0
+12 SEARCHING NONE None depth 0.0 temp 43.55 ms 0
+13 SEARCHING NONE None depth 0.0 temp 43.55 ms 0
+14 SEARCHING NONE None depth 0.0 temp 43.55 ms 0
+15 TRACKING YOLO (97, 103, 74, 244) depth 3.09 temp 43.55 ms 1052
+16 TRACKING KCF (97, 103, 74, 244) depth 3.09 temp 44.1 ms 13
+17 TRACKING KCF (99, 103, 74, 244) depth 3.09 temp 45.2 ms 24
+18 TRACKING KCF (101, 105, 74, 244) depth 3.09 temp 43.55 ms 26
+19 TRACKING KCF (103, 103, 74, 244) depth 3.09 temp 43.55 ms 27
+20 TRACKING YOLO (108, 107, 72, 241) depth 3.09 temp 43.55 ms 356
+21 TRACKING KCF (108, 107, 72, 241) depth 3.09 temp 44.1 ms 19
+22 TRACKING KCF (112, 106, 72, 241) depth 3.09 temp 44.1 ms 38
+23 TRACKING KCF (116, 107, 72, 241) depth 3.09 temp 44.1 ms 38
+24 TRACKING KCF (122, 108, 72, 241) depth 3.09 temp 45.2 ms 38
+25 TRACKING YOLO (121, 112, 113, 232) depth 3.09 temp 45.2 ms 371
+26 TRACKING KCF (121, 112, 113, 232) depth 3.09 temp 44.65 ms 30
+27 TRACKING KCF (128, 112, 113, 232) depth 3.09 temp 44.65 ms 60
+28 TRACKING KCF (135, 112, 113, 232) depth 3.09 temp 45.2 ms 60
+29 TRACKING KCF (146, 112, 113, 232) depth 3.09 temp 45.2 ms 61
+30 TRACKING YOLO (192, 101, 72, 244) depth 3.09 temp 44.65 ms 372
+31 TRACKING KCF (192, 101, 72, 244) depth 3.09 temp 45.2 ms 11
+32 TRACKING KCF (200, 103, 72, 244) depth 3.09 temp 44.65 ms 20
+33 TRACKING KCF (212, 105, 72, 244) depth 3.09 temp 46.3 ms 20
+34 TRACKING KCF (224, 101, 72, 244) depth 3.09 temp 45.2 ms 20
+SUMMARY frames 35 max_temp 46.3 mean_ms 170

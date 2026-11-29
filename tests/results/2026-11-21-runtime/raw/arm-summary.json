@@ -1,0 +1,11 @@
+{
+  "candidate": "arm-v0.1.0-standard-yolo26n-with-nms",
+  "samples": 62,
+  "median_ms": 55.404583500148874,
+  "p95_ms": 56.20986264985959,
+  "median_inference_ms": 54.36955050004144,
+  "peak_temperature_c": 57.85,
+  "count_mismatch_frames": [],
+  "min_matched_iou": 0.9239490102039215,
+  "median_matched_iou": 0.9851832792161489
+}

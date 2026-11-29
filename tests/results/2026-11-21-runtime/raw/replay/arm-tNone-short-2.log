@@ -1,0 +1,36 @@
+0 SEARCHING NONE None depth 0.0 temp 55.65 ms 668
+1 SEARCHING NONE None depth 0.0 temp 56.2 ms 0
+2 SEARCHING NONE None depth 0.0 temp 56.2 ms 0
+3 SEARCHING NONE None depth 0.0 temp 56.2 ms 0
+4 SEARCHING NONE None depth 0.0 temp 56.2 ms 0
+5 SEARCHING NONE None depth 0.0 temp 56.2 ms 649
+6 SEARCHING NONE None depth 0.0 temp 55.65 ms 0
+7 SEARCHING NONE None depth 0.0 temp 55.65 ms 0
+8 SEARCHING NONE None depth 0.0 temp 55.65 ms 0
+9 SEARCHING NONE None depth 0.0 temp 55.65 ms 0
+10 SEARCHING NONE None depth 0.0 temp 55.65 ms 665
+11 SEARCHING NONE None depth 0.0 temp 56.2 ms 0
+12 SEARCHING NONE None depth 0.0 temp 56.2 ms 0
+13 SEARCHING NONE None depth 0.0 temp 56.2 ms 0
+14 SEARCHING NONE None depth 0.0 temp 56.2 ms 0
+15 TRACKING YOLO (97, 102, 74, 245) depth 3.09 temp 56.2 ms 672
+16 TRACKING KCF (97, 102, 74, 245) depth 3.09 temp 56.2 ms 10
+17 TRACKING KCF (99, 103, 74, 245) depth 3.09 temp 55.65 ms 19
+18 TRACKING KCF (101, 104, 74, 245) depth 3.09 temp 55.65 ms 19
+19 TRACKING KCF (103, 105, 74, 245) depth 3.09 temp 55.65 ms 19
+20 TRACKING YOLO (107, 106, 73, 241) depth 3.09 temp 56.2 ms 86
+21 TRACKING KCF (107, 106, 73, 241) depth 3.09 temp 56.75 ms 26
+22 TRACKING KCF (110, 105, 73, 241) depth 3.09 temp 56.2 ms 52
+23 TRACKING KCF (113, 108, 73, 241) depth 3.09 temp 56.2 ms 52
+24 TRACKING KCF (120, 107, 73, 241) depth 3.09 temp 55.65 ms 52
+25 TRACKING YOLO (120, 112, 114, 232) depth 3.09 temp 55.65 ms 117
+26 TRACKING KCF (120, 112, 114, 232) depth 3.09 temp 57.3 ms 15
+27 TRACKING KCF (128, 112, 114, 232) depth 3.09 temp 56.2 ms 27
+28 TRACKING KCF (136, 112, 114, 232) depth 3.09 temp 55.65 ms 27
+29 TRACKING KCF (146, 112, 114, 232) depth 3.09 temp 56.2 ms 27
+30 TRACKING YOLO (193, 100, 72, 247) depth 3.09 temp 56.2 ms 92
+31 TRACKING KCF (193, 100, 72, 247) depth 3.09 temp 56.2 ms 9
+32 TRACKING KCF (201, 101, 72, 247) depth 3.09 temp 56.2 ms 17
+33 TRACKING KCF (213, 100, 72, 247) depth 3.09 temp 56.2 ms 17
+34 TRACKING KCF (225, 99, 72, 247) depth 3.09 temp 57.3 ms 17
+SUMMARY frames 35 max_temp 57.3 mean_ms 96

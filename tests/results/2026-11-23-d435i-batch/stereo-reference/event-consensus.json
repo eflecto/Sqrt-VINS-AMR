@@ -1,0 +1,36 @@
+[
+  {
+    "segments": [
+      23,
+      27
+    ],
+    "total_pairs": 52,
+    "consensus_pairs": 52,
+    "translation_scatter_med_p95_m": [
+      0.04426771729299718,
+      0.13522211584029864
+    ],
+    "rotation_scatter_med_p95_deg": [
+      0.4039985478642476,
+      1.2496496071105954
+    ],
+    "retained_anchors": 6
+  },
+  {
+    "segments": [
+      24,
+      27
+    ],
+    "total_pairs": 25,
+    "consensus_pairs": 25,
+    "translation_scatter_med_p95_m": [
+      0.035786244851017744,
+      0.13827063958237817
+    ],
+    "rotation_scatter_med_p95_deg": [
+      0.34605828067758887,
+      1.4391424169051075
+    ],
+    "retained_anchors": 6
+  }
+]

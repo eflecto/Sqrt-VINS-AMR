@@ -1,0 +1,30 @@
+{
+  "start_unix": 1795249547.1602693,
+  "machine": "aarch64",
+  "host": "siriusrobot-desktop",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "cv2": "4.6.0",
+  "numpy": "1.26.4",
+  "onnxruntime": "1.23.2",
+  "tracker_import": "/home/sirius_robot/sirius_ws/build/sirius_perception/sirius_perception/tracker.py",
+  "source_sha256": {
+    "/home/sirius_robot/sirius_ws/benchmarks/autolock_ws/msmpt_autolock_replay.py": "869e351ab53ac84bf339af8ec9fae6e22126512036984632e32618ebe5c6a1b0",
+    "/home/sirius_robot/sirius_ws/benchmarks/msmpt-s2/yolo26n-fp32.onnx": "cda08d9440217e243e075ee839f40383c59b3f973e493f9f6c7452922a69436e",
+    "/home/sirius_robot/sirius_ws/build/sirius_perception/sirius_perception/tracker.py": "80ef8e47bf93dffe11df4011f133fccee30b109226152a39872bfd68d92abc57",
+    "/home/sirius_robot/sirius_ws/src/sirius_perception/sirius_perception/selection.py": "2a2da1aaa3c7798be9a6dd3c7d0e8a2383a17641ee9217aea2bb89ea84abe59e"
+  },
+  "governor": "ondemand",
+  "max_frequency_khz": "2400000",
+  "initial_throttled": "0",
+  "cooling": "installed, reported by user",
+  "short_repetitions": 3,
+  "full_repetitions": 3,
+  "full_copy_change": "Only removed [:35] from the camera_1/color/image_raw list",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": null,
+    "OMP_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null
+  },
+  "final_throttled": "0",
+  "end_unix": 1795249621.595978
+}

@@ -1,0 +1,70 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid 5 m
+      Enabled: true
+      Cell Size: 5
+      Plane Cell Count: 35
+      Color: 111; 125; 137
+      Alpha: 0.28
+      Reference Frame: first_walk_odom
+      Plane: XY
+      Offset: {X: 25, Y: -12, Z: -5}
+    - Class: rviz_default_plugins/Path
+      Name: Full first walk
+      Enabled: true
+      Topic:
+        Value: /first_walk/path
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+        Depth: 1
+      Line Style: Billboards
+      Line Width: 0.24
+      Color: 67; 210; 207
+      Alpha: 1
+      Buffer Length: 1
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Start finish and playback
+      Enabled: true
+      Topic:
+        Value: /first_walk/markers
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        Depth: 1
+    - Class: rviz_default_plugins/Image
+      Name: D435i stereo
+      Enabled: true
+      Topic:
+        Value: /first_walk/stereo
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        Depth: 1
+      Normalize Range: false
+  Global Options:
+    Background Color: 30; 41; 51
+    Fixed Frame: first_walk_odom
+    Frame Rate: 20
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Target Frame: first_walk_odom
+      Angle: 0
+      Scale: 18
+      X: 30.74
+      Y: -14.30
+Window Geometry:
+  Width: 1854
+  Height: 1011
+  X: 0
+  Y: 20
+  Hide Left Dock: true
+  Hide Right Dock: false

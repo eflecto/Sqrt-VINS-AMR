@@ -1,0 +1,849 @@
+Falling Short: How Lower Camera Height Degrades
+Image-to-OpenStreetMap Localization for Sidewalk Robots
+Sameep Shrestha 1, Amit Paudyal 1, Anuj Pokhrel 1, Francesco Cancelliere 1,2, Aniket Datar 1,
+Daeun Song 3, Jing Liang 4, Chuchu Chen 5, Dinesh Manocha 6, and Xuesu Xiao 1
+Abstract— Cross-view Image-to-OpenStreetMap (I2O) local-
+ization is a preferred approach for globally referenced robot
+pose estimation. However, existing methods train on car-
+height and human head-height imagery, creating a viewpoint
+mismatch: a sidewalk robot observes the scene from half
+that height and from the sidewalk rather than the road. We
+introduce L OWLOC, a cross-view I2O evaluation dataset that,
+to our knowledge, is the first to explicitly provide viewpoints
+of different camera heights on sidewalk robots. We study how
+representation type, semantic supervision, data augmentation,
+and temporal aggregation affect localization across heights,
+and analyze the resulting failures. Our evaluation shows a
+degradation in localization performance with all methods when
+the viewpoint is lowered. The best single-frame model’s re-
+call@3m before augmentation drops from 52.34% at 1.6 m
+to 12.65% at 0.15 m. Semantic supervision provides consistent
+recall benefits when combined with variational representation,
+while augmentation partially offsets the height-dependent loss,
+and temporal aggregation improves localization further. Our
+failure analysis shows that map aliasing is common across
+camera viewpoints. However, at lower viewpoints, the occlusion
+of map-relevant geometric cues introduces additional failures
+in which the model selects locations that are only weakly
+similar to the ground truth. These findings characterize camera-
+height sensitivity in I2O localization and identify both effective
+training interventions and persistent ambiguities that limit
+transfer to sidewalk robots.
+I. I NTRODUCTION
+Localization is essential for any robot navigating in the
+open world. Although the Global Navigation Satellite Sys-
+tem (GNSS) provides globally referenced position estimates,
+these estimates are often unreliable in dense urban environ-
+ments due to signal blockages and multi-path reflection error
+[1], [2], where positioning errors can reach tens of meters [3].
+Most existing localization methods rely on pre-built 3D
+maps [4]–[7] or geo-referenced image databases [8]–[10].
+Both store rich geometric and appearance information and
+can support accurate pose estimation. However, these rep-
+resentations must be constructed, stored, and continually
+updated for every deployment area, and a 3D map costs
+roughly four orders of magnitude more storage per square
+kilometer than a 2D map [11]. More importantly, they restrict
+deployment to areas that have already been surveyed.
+Inspired by humans’ ability to localize themselves in 2D
+maps using semantic cues such as buildings, roads, and
+other landmarks, recent methods have adopted image-to-map
+localization [11]–[13] by comparing bird’s-eye-view (BEV)
+1George Mason University 2University of Catania 3Ewha Womans Uni-
+versity 4Stanford University 5George Washington University 6University of
+Maryland, College Park
+Fig. 1: I2O localization with different camera heights. Top
+right: As camera height decreases, nearby ground surfaces
+occupy a larger portion of the image, reducing the visibility
+of distant structures. Bottom right: Lower viewpoints result
+in reduced spatial features in the perceived BEV . Bottom
+left: The low-viewpoint prediction (green) exhibits a larger
+error than the high-viewpoint prediction (red), illustrating
+the degradation in localization accuracy caused by reduced
+camera height. Top left: L OWLOC collets localization data
+with different camera heights and RTK-GPS ground truth.
+features against publicly available 2D maps. These methods
+use 2D maps like OpenStreetMap (OSM) [14], which is
+compact, freely available, open-source, and continuously
+maintained by the community, and has good coverage that
+makes deploying robots to unknown environments possible.
+However, existing image-to-OSM (I2O) matching methods
+are mainly trained on image datasets collected from vehicle-
+and human-head-height cameras [8], [15], [16]. Sidewalk
+robots typically operate with cameras mounted substantially
+closer to the ground, introducing a significant camera-height
+shift between training and deployment. How this change
+in camera elevation affects I2O localization, and whether
+existing methods remain reliable at low robot viewpoints,
+remains unexplored.
+This creates a significant camera-height shift between
+training and deployment, whose impact on I2O localization
+remains largely unexplored. Camera height directly changes
+the perceived features available for map matching. As the
+viewpoint moves closer to the ground, nearby ground sur-
+faces occupy a larger portion of the image, while distant
+buildings and landmarks become more truncated or disappear
+entirely. Consequently, the image-derived BEV representa-
+tion may contain fewer spatial and semantic features for
+matching, potentially degrading localization accuracy and
+consistency (Fig. 1).
+Therefore, understanding and addressing camera-height
+sensitivity is crucial before existing I2O methods can be
+reliably deployed on sidewalk robots. However, existing
+localization datasets do not provide systematically synchro-
+nized observations across different camera heights, making
+it difficult to isolate the effect of camera height from other
+changes in robot platforms and environments. To address this
+gap, we ask three questions: (1) How does I2O localization
+performance change as the camera moves from vehicle-
+and pedestrian-level viewpoints down toward sidewalk-robot
+heights? (2) What representation and training strategies im-
+prove localization robustness under this camera-height shift?
+(3) What failures emerge at lower viewpoints, and what do
+they reveal about the loss of localization?
+To answer these questions, we collect a new multi-height,
+multi-embodiment, sidewalk robot benchmark dataset,
+conduct a comprehensive study across four isolated design
+axes, and provide a failure-mode analysis.
+Our contributions are as follows:
+• LOWLOC, the first benchmark dataset for sidewalk-
+robot cross-view localization with five camera heights
+across three different sidewalk-robot platforms and
+Real-Time Kinematic (RTK)-GNSS ground truth, en-
+abling systematic study of how localization behavior
+depends on viewpoint.
+• A comprehensive study isolating four design axes: rep-
+resentation type, semantic supervision, augmentation,
+and temporal feature aggregation, under camera height
+variations.
+• Characterization of the dominant failure modes across
+different heights and analysis of the reasons of accuracy
+variations.
+II. R ELATED WORK
+A. Traditional Robot Localization on Dense Maps
+Visual localization traditionally estimates poses against
+pre-built 3D metric maps. Feature-based SLAM systems
+track sparse point clouds online [17], [18], while large-scale
+pipelines construct offline maps [19]. Poses are recovered via
+2D–3D correspondence [5], increasingly using learned local
+features for robustness against environmental changes [20].
+Similarly, LiDAR mapping systems build and localize within
+prior 3D point clouds [21]. While these methods achieve
+centimeter-level accuracy, maintaining and storing dense 3D
+maps across large operational areas is computationally ex-
+pensive, motivating the use of globally accessible 2D maps.
+B. Localization on Satellite and V ector Maps
+Matching ground-level observations to 2D maps offers
+a highly scalable alternative. Satellite-based methods align
+query images to aerial imagery, progressing from tile-level
+image retrieval [9], [10] to direct pose and probability
+map prediction [22], [23]. Recent models project ground
+images into a BEV to bridge the cross-view geometric gap
+before matching [24], [25]. However, satellite imagery re-
+mains memory-intensive and is heavily degraded by seasonal
+changes, shadows, and construction.
+2D vector maps, such as OSM, resolve the appearance
+problem by storing only the structural geometry and se-
+mantics of the environment. Early I2O localization methods
+were heavily constrained; they relied on detecting specific
+semantic classes (e.g., building outlines or road intersections)
+and geometrically aligning them to the map [26], [27], or
+they treated the 2D map purely as an external constraint to
+correct drifting wheel odometry via factor-graph optimization
+[28]. Because these pipelines depended on explicit semantic
+extraction, their performance was tightly bottlenecked by the
+global presence of those specific features.
+The current state-of-the-art has redefined I2O localization
+as an end-to-end neural BEV-to-map matching problem.
+Models like OrienterNet [11] lift monocular image features
+into a learned BEV representation and exhaustively correlate
+them against a neural encoding of the OSM map. Subse-
+quent architectures have refined this mechanism; MapLocNet
+[12] introduces coarse-to-fine transformer registration, and
+OSMLoc [13] integrates semantic-alignment supervision to
+improve feature distinctiveness. Despite these algorithmic
+leaps, the fundamental problem definition has remained
+biased: every model in this lineage assumes the input im-
+agery is captured from a high vantage point, training and
+evaluating exclusively on vehicle-roof or pedestrian-height
+datasets [11]–[13].
+C. Sensitivity to Camera Height
+Transitioning these models to sidewalk platforms intro-
+duces a severe viewpoint shift. Changes in camera height
+and pitch fundamentally alters the visual composition of
+a scene. At lower heights, the immediate ground surface
+dominates most of the pixels in the image, truncating or
+entirely occluding the distant landmarks and street layouts
+that high-viewpoint models rely on for map alignment.
+Viewpoint sensitivity is an established failure mode across
+visual perception tasks. Small variations in camera pitch
+and height are known to sharply degrade BEV segmentation
+accuracy [29], and similar vertical shifts introduce system-
+atic errors in monocular 3D detection [30]. Consequently,
+ground-level wheeled robots typically require dedicated per-
+ception stacks rather than adopting reused vehicle-height
+models [31], [32].
+Despite this known limitation, current cross-view local-
+ization benchmarks fail to address this constraint. Existing
+datasets vary horizontal position, orientation, and field of
+view, but treat camera height as a fixed property of the cap-
+ture rig [22], [33], [34]. Furthermore, crowdsourced datasets
+like Mapillary Geo-Localization (MGL) [11] lack systematic
+per-image height labels and do not evaluate at the extreme
+low viewpoints characteristic of sidewalk.
+III. T HE LOWLOC BENCHMARK
+We introduce LOWLOC to study how camera height affects
+I2O localization accuracy. We use three robot platforms: one
+carrying a vertical rig of three cameras, and two others each
+with a single camera at an even lower camera viewpoint.
+The camera rig captures the same route during traversal,
+enabling paired comparisons across camera heights under
+shared collection conditions. The two additional platforms
+with the lowest camera viewpoint are mainly used to assess
+whether the findings extend to other robot configurations.
+Table II compares L OWLOC with relevant datasets.
+A. Data Collection and Composition
+The data collection rig mounts three cameras on a common
+vertical axis at 1.6 m, 1.15 m, and 0.7 m above the ground,
+all with the same orientation as shown in Figure 1. Camera
+hardware consists of three ELP cameras, each recording at
+640 × 480 at 15 fps with a horizontal field of view of 105 ◦.
+Each camera is calibrated individually for intrinsics using
+a pinhole projection model with an equidistant distortion
+model. Because the cameras are vertically coaxial, their
+horizontal offsets to the GNSS antenna are identical and
+were measured once physically. All three cameras therefore
+differ only in height; hence, the difference in localization
+performance is attributable to viewpoint height alone.
+Ground truth localization is provided by an RTK-GNSS
+solution. RTCM corrections are streamed to the robot in real
+time over a VPN link from our own base station, allowing
+the receiver to resolve carrier-phase ambiguities and report
+an integer-fixed RTK solution.
+The navigation data are recorded over 8 hours, totaling
+80,984 frames including all three cameras. Two additional
+robot platforms, Earthrover Zero and Earthrover Mini [37],
+extend the evaluation beyond the rig, with data recorded over
+4 hours and 6766 frames. The dataset collection is concen-
+trated in dense urban areas, where GNSS is least reliable,
+but also covers suburban and residential neighborhoods to
+TABLE I: L OWLOC Statistics.
+Camera Height (m) Traversal # Length (km) Frames
+Rig 1.6/1.15/0.7 8 15.78 80 ,984
+Zero 0.5 3 2.30 3 ,856
+Mini 0.15 3 2.00 2 ,910
+TABLE II: Comparison of relevant cross-view datasets. Sce-
+nario abbreviations: U (Urban), S (Suburban), R (Residential)
+Dataset Scenario Sidewalk
+Height
+Range (m) Pose Ref.
+MGL [11] U ✗ ✗ SfM+GPS
+KITTI [35] U/S/R ✗ [1.65] OXTS GPS
+Oxford
+RobotCar [36] U/S ✗ [1.52] RTK-GNSS
+LOWLOC U/S/R ✓ [0.15-1.6] RTK-GNSS
+provide a range of geometric and semantic map cues. Table I
+shows the traversal statistics for each platform. Distance
+and duration are counted once per traversal with all three
+cameras, rather than once per camera.
+B. Data Processing
+Camera and GNSS measurements are temporally aligned
+using their recorded timestamps against a shared clock.
+Each camera frame is assigned a pose via nearest-timestamp
+association with the GNSS/IMU stream. To limit repeated
+observations while the robot is stationary, static frames are
+excluded using odometry and GNSS readings. On average,
+10% of the total frames are removed from all runs. Height
+comparison uses shared timestamp selection to evaluate the
+corresponding observations. This dataset is not used for
+model training or checkpoint selection but rather is reserved
+entirely for evaluation.
+IV. L OW-VIEWPOINT LOCALIZATION
+We evaluate how the performance of I2O methods trans-
+fers to lower camera viewpoints, and which design choices
+best preserve accuracy under this viewpoint shift. The study
+takes established baseline architectures and adds each design
+choice, such as semantic supervision, augmentation, and
+temporal aggregation, in isolation, to study the impact of
+these design choices on the accuracy of the models.
+A. Task
+Given an image I and OSM M, the task is to estimate
+the planar pose of the camera, ˆξ = (ˆx, ˆy, ˆθ). Image-derived
+BEV features are matched exhaustively against map features
+at every pose on a discretized (x, y, θ) grid. We evaluate
+how performance changes when observations are captured at
+different camera heights. We follow the OrienterNet [11] lo-
+calization setup, with BEV representation covering 32×64 m
+against a 128 × 128 m OSM crop. With a spatial resolution
+of 0.5 m per cell, candidate translations are evaluated on
+a 256 × 256 grid. These settings are held constant across
+camera heights and model variants.
+B. Metrics
+We inherit position error metrics from existing baselines.
+Position error is the Euclidean distance between the predicted
+and reference camera position. Heading error is the absolute
+angular error wrapped to [0, π]. We report position recall
+within r =1 m, 3m, and 5m, and heading recall at α = 1◦,
+3◦, and 5◦. Position recall at 3 m is used as the primary met-
+ric for comparing the design choices. Results from Zero and
+Mini are reported separately because the camera properties,
+the mounting, and the collection conditions change between
+different platforms.
+Given the ground-truth pose ( ξ = ( x, y, θ)) and the
+predicted pose ( ˆξ = (ˆx, ˆy, ˆθ)), the position recall and the
+orientation recall are defined as:
+Rpos(r) = 1
+N
+NX
+i=1
+1
+p
+(xi − ˆxi)2 + (yi − ˆyi)2 < r
+
+,
+Rθ(α) = 1
+N
+NX
+i=1
+1
+wrap(θi − ˆθi)
+ < α
+
+,
+where 1 is the indicator function.
+C. Training Protocol
+LOWLOC is used strictly for evaluation. All models are
+trained on the same eight of the eleven MGL cities, selected
+based on the availability of semantic masks generated using
+MapItAnywhere [38]. We train each model from scratch for
+500K iterations using Adam with a batch size of 8.
+D. Baselines and Model V ariants
+1) Existing Baselines: OrienterNet [11] and OSM-
+Loc [13] represent existing baselines. We fully retain the
+architecture and matching methodology of these models, but
+retrain the pipeline from scratch.
+2) Deterministic Reference (D): Our deterministic refer-
+ence (D) is OrienterNet with one modification: we replace
+its original image backbone with the DINOv2 encoder that
+OSMLoc introduces. OrienterNet’s BEV projection, match-
+ing procedure, and all other components remain unchanged.
+3) V ariational Representation (V): Deterministic repre-
+sentation may rely on viewpoint-specific visual cues that
+become unreliable as height changes. We therefore inves-
+tigate variational encoding, where latent sampling and the
+KL regularization encourage smoother features that may
+transfer more effectively across viewpoints. We replace the
+deterministic feature projections with variational encoders
+in the image-BEV and map branches. Let HI = EI (I; c)
+and HM = EM (M ) denote their input features, where c
+denotes camera calibration and EI includes the transforma-
+tion to BEV . Each variational encoder predicts the mean and
+diagonal variance of a Gaussian latent distribution:
+qϕb (Zb | Hb) = N
+ 
+µb, diag(σ2
+b )
+
+, b ∈ {I, M}.
+During training, latent features are sampled using the repa-
+rameterization trick:
+Zb = µb + σb ⊙ ϵb, ϵ b ∼ N(0, I).
+Separate matching decoders transform these features into
+descriptors, FI = gmatch
+I (ZI ) and FM = gmatch
+M (ZM ), for
+localization. At inference, we use Zb = µb, avoiding the
+need for repeated latent sampling.
+A KL-divergence penalty regularizes each latent distri-
+bution toward a standard-normal prior. We normalize this
+penalty over the Db channel and spatial elements of each
+latent grid:
+Rb = 1
+Db
+DKL(qϕb (Zb | Hb) ∥ N(0, I))
+= 1
+2Db
+DbX
+j=1
+ 
+µ2
+b,j + σ2
+b,j − log σ2
+b,j − 1
+
+.
+The normalization accounts for differences in latent-grid
+size between the two branches. Their distributions are regu-
+larized independently, without an explicit latent-distribution
+alignment loss; localization supervision couples the branches
+through descriptor matching. This formulation introduces
+stochastic latent features during training and provides an ad-
+ditional regularization mechanism. V+S additionally includes
+the semantic supervision described above.
+4) Semantic Supervision (S): We add a dense supervision
+task to both the image and the map branches to encourage
+class-specific spatial features. Semantic targets are rendered
+from OSM’s 2D vector data using the MapItAnywhere [38]
+map-generation procedure. The target classes are road, cross-
+walk, sidewalk, buildings, parks, terrain, and others, repre-
+sented as overlapping binary channels.
+Let O denote the OSM vector data. The map target S⋆
+M
+is produced by rendering O into a class-wise semantic raster
+using the MIA rendering procedure [38]:
+S⋆
+M = RMIA(O).
+The corresponding image-BEV target S⋆
+I is obtained by crop-
+ping and rotating S⋆
+M to the ground-truth pose ξ, aligning it
+with the camera’s field of view:
+S⋆
+I = CropRotate(S⋆
+M , ξ).
+The image branch’s loss is restricted to a valid support ΩI,
+since not every cell has a meaningful target. The image
+support ΩI is the intersection of BEV cells within the
+camera’s field of view and the non-padded region of the
+transformed target crop. The map target is rendered directly
+over the full crop with no such gaps, so the map loss doesn’t
+need to be masked. For each branch b ∈ {I, M}, an auxiliary
+head predicts bSb.
+We combine binary cross-entropy and Dice losses over
+this support, with weights λBCE and λDice:
+LI
+sem = λBCELBCE( bSI , S⋆
+I ; ΩI )
++ λDiceLDice( bSI , S⋆
+I ; ΩI ),
+LM
+sem = λBCELBCE( bSM , S⋆
+M )
++ λDiceLDice( bSM , S⋆
+M ).
+The total semantic term is Lsem = LI
+sem + LM
+sem.
+Semantic targets are required only during training. Lo-
+calization scores are computed from learned matching de-
+scriptors, not from the predicted semantic masks. D+S and
+V+S add this same auxiliary objective on top of D and V ,
+respectively.
+Fig. 2: Height augmentation on MGL. Depth-based repro-
+jection for lower-camera viewpoint synthesis.
+5) Augmentation (A): We synthesize the lower-view im-
+ages by using depth-based reprojection. Given a source
+image and its intrinsics, UniDepth [39] predicts the depth,
+which we project into a 3D mesh, discarding triangles that
+span large depth discontinuities. We then render this mesh
+from the target lower viewpoint using z-buffer rasterization
+to produce the synthesized image. By allowing us to leverage
+existing datasets, this augmentation provides a highly cost-
+effective alternative to physically capturing new data at lower
+camera height. To isolate the effect of augmentation from
+the effect of additional training, we fine-tune each base
+variant’s checkpoint twice under an identical schedule and
+hyperparameters: once with height-augmented images added
+to the training data (+A), and once without them, as a
+matched control. The planar pose target remains unchanged,
+since the task is to estimate only the ground-plane pose
+(x, y, θ), which the height-only reprojection does not alter.
+As +A and its control share the same fine-tuning budget and
+hyperparameters, any difference in accuracy between them
+is attributable to the augmentation itself.
+6) Temporal Fusion (T): We evaluate whether accumulat-
+ing observations over time expands the limited BEV support
+available to low-viewpoint robots and improves localization.
+To this end, we replace single-frame matching with a recur-
+sive Bayesian filter that sequentially fuses per-frame heatmap
+predictions across a trajectory. Let Ot denote the normalized
+log-probability spatial observation from a single image at
+time t. The filter maintains a fused belief state Bt over the
+local BEV grid and discrete yaw bins.
+During the prediction step, the previous belief Bt−1 is
+deterministically and rigidly warped into the current frame’s
+canvas utilizing the relative robot motion (∆xy, ∆yaw) to
+produce the prior Pt. For the controlled rig, relative motion
+is obtained from raw wheel odometry, while accumulated
+DA3 estimates are used for Zero and Mini. Ground-truth
+poses are used only for evaluation and are not provided to the
+temporal filter. Thus, the reported improvements are obtained
+without oracle motion information and may increase further
+with more accurate relative-pose estimates.
+States without a valid spatial correspondence after warping
+are assigned zero probability. The propagated prior and
+current observation are then combined using the undamped
+Bayesian update
+Bt = log softmax (Pt + Ot) .
+No prior decay, periodic reset, or motion clipping is applied.
+If the propagated prior and current observation have no
+Fig. 3: Effect of semantic supervision. Predicted BEV fea-
+tures and 3-DoF poses using the variational model (a)
+without and (b) with auxiliary BEV semantic supervision
+during training. Dashed white and black lines show geomet-
+ric consistency of semantic features with and without GT
+semantic supervision, respectively.
+overlapping valid support, the current observation initializes
+a new belief. The final position and heading estimate is
+obtained by taking the argmax over Bt.
+V. R ESULTS
+We present our study results on the L OWLOC dataset
+in terms of camera height sensitivity, representation and
+semantic supervision, and height augmentation.
+A. Camera Height Sensitivity
+Our experiments demonstrate a consistent sensitivity to
+camera height across all evaluated architectures (Table III).
+We observe a monotonic, non-linear degradation in posi-
+tion recall as the viewpoint transitions from standard vehi-
+cle heights to low-sidewalk robot height. The performance
+penalty accelerates at lower elevations; relative to the highest
+baseline, median recall@3m drops by 11.0% at 1.15m and
+deteriorates sharply by 34.8% at the 0.7m viewpoint. Because
+the three cameras observe the same traversal from vertically
+shifted viewpoints with the same horizontal position, this
+result supports camera height as a key factor in the observed
+degradation. The sharper decline at lower camera heights
+arises because distant geometric features occupy much less of
+the image, while nearby pavement, vegetation, and occluding
+objects become much more prominent. Much of this nearby
+visual content lacks a direct correspondence in the map used
+for localization. This degradation reaches an extreme with
+the lowest Mini, where recall@3 m drops by a median of
+79.8% relative to the highest camera viewpoints.
+B. Representation and Semantic Supervision
+Semantic supervision and the variational representation
+show a complementary effect. On the camera rig, adding
+the segmentation along with the variational representation
+improves recall at all heights, whereas applying the same
+objective to just deterministic encoders provides no corre-
+sponding improvement. The benefit therefore emerges from
+the interaction of the two.
+TABLE III: Localization recall (%): position error within d meters and orientation error within d degrees, across three
+camera heights on the RTK-referenced camera rig. +S, +A, and +T denote semantic supervision, height augmentation, and
+temporal fusion, respectively.
+Model
+Recall@ 1.60 m Camera Height 1.15 m Camera Height 0.70 m Camera Height
+Distance Orientation Distance Orientation Distance Orientation
+1m 3m 5m 1 ◦ 3◦ 5◦ 1m 3m 5m 1 ◦ 3◦ 5◦ 1m 3m 5m 1 ◦ 3◦ 5◦
+Single-frame models
+OrienterNet 8.31 36.95 50.71 11.71 33.17 49.20 5.10 28.57 43.51 10.90 30.81 45.98 2.86 17.67 30.64 7.84 22.76 35.63
+OSMLoc 13.65 50.82 63.51 15.98 44.25 62.99 9.16 44.12 61.01 16.03 43.63 61.75 5.66 29.76 47.03 10.82 31.76 48.60
+D 11.96 50.33 63.48 14.82 41.76 60.95 9.63 45.62 60.60 15.76 42.87 60.47 6.68 34.12 50.90 10.75 31.16 47.96
+D+S 12.19 48.06 62.37 14.63 40.39 59.37 9.81 45.28 60.33 14.99 41.20 59.65 7.20 33.72 50.03 11.17 31.64 48.61
+V 12.34 46.93 59.55 14.12 39.13 57.39 9.60 42.26 57.00 14.41 39.50 56.71 6.15 30.64 45.34 10.07 28.93 43.95
+V+S 13.62 52.34 66.22 15.43 42.15 62.04 9.70 46.04 62.19 15.67 43.04 61.55 6.96 34.05 50.80 11.69 33.11 50.28
+Augmentation-based variants (+A)
+OrienterNet+A 9.03 39.58 52.06 12.24 33.95 50.10 7.52 34.62 47.56 11.80 33.14 48.47 4.57 24.05 36.74 8.97 26.32 40.47
+OSMLoc+A 13.86 52.84 66.12 15.95 43.72 63.22 11.05 47.93 63.25 15.51 43.06 62.16 8.14 36.48 53.41 11.71 34.22 51.95
+D+A 11.63 49.80 63.06 14.24 39.90 58.51 9.98 45.93 61.14 15.36 42.07 59.69 7.60 37.10 53.28 11.66 33.33 50.33
+V+S+A 12.48 51.01 65.26 14.60 39.94 59.06 10.18 45.98 60.69 14.58 40.14 58.48 7.21 36.21 50.85 11.88 32.86 49.80
+Temporal odom-based Markov fusion (+A+T)
+OrienterNet+A+T 11.41 60.72 87.66 11.31 32.74 47.88 13.40 60.89 87.96 10.01 30.04 44.72 12.40 59.12 86.87 10.78 31.68 46.50
+OSMLoc+A+T 14.70 64.53 90.72 11.00 32.46 48.37 15.65 64.05 89.84 10.32 31.68 46.99 14.62 64.14 89.97 10.14 30.67 46.08
+D+A+T 12.80 63.77 89.80 10.74 31.37 46.97 14.71 63.52 89.77 10.74 31.92 47.79 14.38 64.66 89.84 10.11 30.31 45.67
+V+S+A+T 15.15 64.08 90.00 9.87 30.60 46.56 14.04 64.19 90.06 10.92 32.54 47.74 14.43 64.20 89.23 9.63 29.72 44.88
+This interaction also improves robustness relative to the
+OSMLoc baseline. The advantage that V+S has over OSM-
+Loc for recall@3 m increases from 1.52 points when eval-
+uated at the highest viewpoint to 4.29 points at the lowest
+viewpoint on the rig. The trend continues on the sidewalk
+platforms, where the margin widens to 7.60 points on Zero
+and 7.19 points on Mini as seen in Table IV. At Mini height,
+V+S retains 24.2% of its 1.6 m recall, whereas OSMLoc
+retains only 10.7%, so the advantage that is marginal at
+vehicle height more than doubles the baseline’s recall at
+sidewalk height. This suggests that the combined variational
+and semantic representation preserves more map-relevant
+evidence as the camera approaches sidewalk height.
+C. Height Augmentation
+As detailed in Table III, height-augmented fine-tuning
+improves Recall@3,m at the 0.7,m elevation across all archi-
+tectures. OSMLoc and OrienterNet exhibit the largest gains,
+while D and V+S show smaller gains over a higher baseline.
+For OSMLoc, this augmentation reduces OSMLoc’s recall
+gap between the 1.6,m and 0.7,m viewpoints from 21.06 to
+16.36 points. We observe that the gains from augmentation
+is highly height-dependent, increasing monotonically as the
+camera is lowered on the rig. OSMLoc recall increases from
+16.97% to 22.08% on Zero and from 5.46% to 14.98% on
+Mini, while D and V+S gain 6.77 and 7.73 points on Mini.
+At the 1.6 m baseline, however, augmentation marginally
+degrades D and V+S. This suggests the fine-tuning process
+shifts the training distribution, improving robustness to low
+viewpoints at the slight expense of performance on standard
+heights already covered by the original data. OrienterNet
+deviates slightly, peaking at 0.7 m but struggling to recover
+on Zero and Mini due to an extremely low baseline recall
+of 2.27% on Mini. While augmentation-based fine-tuning
+TABLE IV: Localization recall(%) and position error within
+d meters and orientation errors within d degrees, across the
+Zero and Mini platforms. +S, +A, and +T denote semantic
+supervision, height augmentation, and temporal fusion, re-
+spectively.
+Zero Mini
+Model R@3 m R@ 3◦ R@3 m R@ 3◦
+OrienterNet 7.67 10.93 2.27 5.15
+OSMLoc 16.97 18.50 5.46 8.11
+D 21.07 23.60 9.86 10.48
+D+S 22.08 21.45 9.97 12.51
+V 21.49 21.94 11.82 13.30
+V+S 24.57 24.47 12.65 11.92
+OrienterNet+A 11.72 14.76 4.30 6.84
+OSMLoc+A 22.08 21.87 14.98 14.23
+D+A 25.26 23.70 16.63 14.26
+V+S+A 28.43 24.99 20.38 15.29
+OrienterNet+A+T 49.74 26.79 33.26 20.45
+OSMLoc+A+T 54.36 28.37 40.31 25.50
+D+A+T 53.03 28.66 39.66 24.09
+V+S+A+T 59.15 30.26 41.86 26.94
+partially mitigates the degradation caused by lower camera
+heights, OSMLoc’s recall at the lowest camera height re-
+mains 72% below its recall at the highest camera height of
+1.6 m, indicating that camera height remains the dominant
+factor limiting I2O localization on sidewalk robots.
+D. Temporal Fusion
+Temporal Fusion consistently improves Recall@3 m over
+the corresponding augmented single-frame models across all
+evaluated architectures and camera heights, as shown in Ta-
+ble III. The absolute performance gains are significant across
+all viewpoints. For instance, V+S+A improves by 27.99
+percentage points at the lowest height, compared to 13.07
+TABLE V: Analysis of V+S localization failures evaluated
+across synchronized diagnostic triplets. Failures (the comple-
+ment of Recall@3 m) are categorized by map aliasing and
+top-5 recoverability.
+Height Failure Aliased Non-aliased GT top-5
+(%) (% fail) (% fail) (% fail)
+High 47.66 83.17 16.83 65.89
+Intermediate 53.96 82.90 17.10 62.20
+Low 65.95 75.39 24.61 52.87
+points at the highest height, with similar trends observed
+for all other configurations. This improvement indicates that
+spatial ambiguity inherent to single-frame observations is
+effectively resolved over time.
+By accumulating evidence across consecutive frames
+along a trajectory, the Bayesian filter expands the spatial
+context beyond what a single frame provides. Consequently,
+the high-to-low performance gap narrows for every evaluated
+configuration, showing that sequential spatial priors can
+partially mitigate camera-height sensitivity.
+The temporal improvement can also be noted for platforms
+Zero and Mini in Table IV. Notably, these improvements are
+obtained using raw wheel odometry on the camera rig and
+monocular depth-based relative pose estimates on the Zero
+and Mini platforms, without IMU fusion or ground-truth
+motion constraints. Furthermore, temporal fusion narrows
+the performance spread among the evaluated architectures
+at every height, suggesting that accumulating observations
+also reduces the dependence on the underlying model.
+E. Failure Analysis
+We examine why the localization degrades as the camera
+approaches sidewalk height. We define failure as a position
+error greater than 3 m. The V+S Recall@3 m results in
+Table III correspond to failure rates of 47.66%, 53.96%,
+and 65.95% at the high, intermediate, and low viewpoints,
+respectively.
+To distinguish similar wrong map regions from other
+errors, we classify a failed prediction as aliased when
+the neural map feature at the predicted and ground-truth
+locations has a cosine similarity greater than 0.8. Among all
+failed predictions, 83.17%, 82.90%, and 75.39% satisfy the
+aliasing criteria at the high, intermediate, and low viewpoints,
+respectively, in Table V. Although aliasing remains the
+dominant mode of failure across all heights, the proportion of
+non-aliased failures increases at the low viewpoint compared
+to the high viewpoint. This shift indicates that low-height
+failures are more likely to occur in regions where the pre-
+dicted map features do not strongly match the ground truth
+than at higher heights, reflecting an increased contribution
+from severe visual and spatial feature degradation.
+Furthermore, the top-5 analysis in Table V also tests
+whether GT remains among spatially distinct candidates
+when top-1 is wrong. GT lies within 3 m of a top-5 candidate
+in 65.89%, 62.20%, and 52.87% of high-, intermediate-, and
+low-viewpoint failures, respectively. High-viewpoint failures
+Fig. 4: Synchronized high- and low-viewpoint localization.
+Top: decreasing the camera height shifts the visual focus
+to the immediate pavement, resulting in a critical loss of
+the surrounding street-level and building context necessary
+for robust map alignment. Bottom: lack of distinguishing
+feature in both viewpoints results in incorrect localization.
+therefore often misrank a recoverable GT pose, whereas low-
+viewpoint failures less often retain it among the strongest
+candidates.
+The top figure in paired Figure 4 illustrates this possibil-
+ity. Nearby pavement occupies majority of the area in the
+camera’s field-of-view, and the transition between road and
+sidewalk, and building context on the low viewpoint image
+on the left are less visible. As a result, the low model selects a
+distant pose whose map crop has only 0.37 cosine similarity
+with the GT crop. The matcher scores each map crop against
+the image-derived BEV , so a partial view of map-relevant
+geometry may weaken the GT match enough for a dissimilar
+pose to rank first. Together, the lower aliased share and
+reduced GT top-5 recoverability suggest that additional low-
+height failures are not limited to confusion between similar
+map poses.
+VI. C ONCLUSION
+In this work, we introduced L OWLOC, to investigate the
+effects of varying camera height on I2O localization for side-
+walk robots. Evaluations on our benchmark dataset demon-
+strate that models trained primarily on vehicle and pedestrian
+height imagery do not transfer well to lower sidewalk-
+robot viewpoints. We found that semantic supervision paired
+with variational representation yielded the best-performing
+architecture before applying height augmentation or temporal
+fusion. Furthermore, height-augmented fine-tuning consis-
+tently improved low-viewpoint localization across all eval-
+uated configurations. Temporal BEV aggregation provided
+additional improvements across multiple robotic platforms,
+demonstrating that accumulating observations over time can
+recover distinguishing features that is often missing from
+a single low-viewpoint frame. Finally, our failure analysis
+revealed that low-viewpoint errors rarely retain the ground-
+truth location among the strongest pose candidates. This
+suggests that at lower heights, map-relevant geometric cues
+are severely occluded, causing the model to fail by selecting
+distant poses that share only weak visual similarities with
+the ground truth. Future work will evaluate a wider range
+of environments and camera configurations, and investigate
+novel representations that better preserve structural evidence
+across extreme viewpoint changes.
+REFERENCES
+[1] N. Zhu, J. Marais, D. B ´etaille, and M. Berbineau, “Gnss position
+integrity in urban environments: A review of literature,” IEEE Trans-
+actions on Intelligent Transportation Systems , vol. 19, no. 9, pp. 2762–
+2778, 2018.
+[2] L.-T. Hsu, “Analysis and modeling gps nlos effect in highly urbanized
+area,” GPS Solut. , vol. 22, no. 1, p. 1–12, Jan. 2018. [Online].
+Available: https://doi.org/10.1007/s10291-017-0667-9
+[3] L.-T. Hsu, F. Huang, H.-F. Ng, G. Zhang, Y . Zhong, X. Bai, and
+W. Wen, “Hong kong urbannav: An open-source multisensory dataset
+for benchmarking urban navigation algorithms,” NA VIGATION: Jour-
+nal of the Institute of Navigation , vol. 70, p. navi.602, 07 2023.
+[4] T. Sattler, B. Leibe, and L. Kobbelt, “Fast image-based localization
+using direct 2d-to-3d matching,” in 2011 International Conference on
+Computer Vision, 2011, pp. 667–674.
+[5] ——, “Improving image-based localization by active correspondence
+search,” in European conference on computer vision . Springer, 2012,
+pp. 752–765.
+[6] P.-E. Sarlin, C. Cadena, R. Siegwart, and M. Dymczyk, “From coarse
+to fine: Robust hierarchical localization at large scale,” 06 2019, pp.
+12 708–12 717.
+[7] P.-E. Sarlin, A. Unagar, M. Larsson, H. Germain, C. Toft, V . Larsson,
+M. Pollefeys, V . Lepetit, L. Hammarstrand, F. Kahl et al. , “Back to
+the feature: Learning robust camera localization from pixels to pose,”
+in Proceedings of the IEEE/CVF conference on computer vision and
+pattern recognition, 2021, pp. 3247–3257.
+[8] F. Warburg, S. Hauberg, M. L ´opez-Antequera, P. Gargallo, Y . Kuang,
+and J. Civera, “Mapillary street-level sequences: A dataset for lifelong
+place recognition,” in 2020 IEEE/CVF Conference on Computer Vision
+and Pattern Recognition (CVPR) , 2020, pp. 2623–2632.
+[9] S. Hu, M. Feng, R. M. H. Nguyen, and G. H. Lee, “Cvm-
+net: Cross-view matching network for image-based ground-to-aerial
+geo-localization,” 2018 IEEE/CVF Conference on Computer Vision
+and Pattern Recognition , pp. 7258–7267, 2018. [Online]. Available:
+https://api.semanticscholar.org/CorpusID:52829753
+[10] S. Zhu, T. Yang, and C. Chen, “Vigor: Cross-view image geo-
+localization beyond one-to-one retrieval,” 06 2021, pp. 5316–5325.
+[11] P.-E. Sarlin, D. DeTone, T.-Y . Yang, A. Avetisyan, J. Straub, T. Mal-
+isiewicz, S. Rota Bul`o, R. Newcombe, P. Kontschieder, and V . Balntas,
+“Orienternet: Visual localization in 2d public maps with neural match-
+ing,” 06 2023, pp. 21 632–21 642.
+[12] H. Wu, Z. Zhang, S. Lin, X. Mu, Q. Zhao, M. Yang, and
+T. Qin, “Maplocnet: Coarse-to-fine feature registration for visual re-
+localization in navigation maps,” in 2024 IEEE/RSJ International
+Conference on Intelligent Robots and Systems (IROS) , 2024, pp.
+13 198–13 205.
+[13] Y . Liao, X. Chen, S. Kang, J. Li, Z. Dong, H. Fan, and B. Yang,
+“Osmloc: Single image-based visual localization in openstreetmap
+with fused geometric and semantic guidance,” Information Fusion ,
+p. 104562, 2026.
+[14] M. Haklay and P. Weber, “Openstreetmap: User-generated street
+maps,” IEEE Pervasive Computing , vol. 7, no. 4, pp. 12–18, 2008.
+[15] A. Geiger, P. Lenz, and R. Urtasun, “Are we ready for autonomous
+driving? the kitti vision benchmark suite,” in 2012 IEEE Conference
+on Computer Vision and Pattern Recognition , 2012, pp. 3354–3361.
+[16] H. Caesar, V . K. R. Bankiti, A. Lang, S. V ora, V . E. Liong, Q. Xu,
+A. Krishnan, Y . Pan, G. Baldan, and O. Beijbom, “nuscenes: A
+multimodal dataset for autonomous driving,” 03 2019.
+[17] C. Campos, R. Elvira, J. J. G. Rodr ´ıguez, J. M. M. Montiel, and
+J. D. Tard ´os, “Orb-slam3: An accurate open-source library for visual,
+visual–inertial, and multimap slam,” IEEE Transactions on Robotics ,
+vol. 37, no. 6, pp. 1874–1890, 2021.
+[18] T. Qin, P. Li, and S. Shen, “Vins-mono: A robust and versatile monoc-
+ular visual-inertial state estimator,” IEEE Transactions on Robotics ,
+vol. 34, no. 4, pp. 1004–1020, 2018.
+[19] J. L. Sch ¨onberger and J.-M. Frahm, “Structure-from-motion revisited,”
+in 2016 IEEE Conference on Computer Vision and Pattern Recognition
+(CVPR), 2016, pp. 4104–4113.
+[20] P.-E. Sarlin, D. DeTone, T. Malisiewicz, and A. Rabinovich, “Super-
+glue: Learning feature matching with graph neural networks,” in 2020
+IEEE/CVF Conference on Computer Vision and Pattern Recognition
+(CVPR), 2020, pp. 4937–4946.
+[21] T. Shan, B. Englot, D. Meyers, W. Wang, C. Ratti, and D. Rus,
+“Lio-sam: Tightly-coupled lidar inertial odometry via smoothing and
+mapping,” in 2020 IEEE/RSJ International Conference on Intelligent
+Robots and Systems (IROS) , 2020, pp. 5135–5142.
+[22] Y . Shi and H. Li, “Beyond cross-view image retrieval: Highly accurate
+vehicle localization using satellite image,” in 2022 IEEE/CVF Confer-
+ence on Computer Vision and Pattern Recognition (CVPR) , 2022, pp.
+16 989–16 999.
+[23] Z. Xia, O. Booij, and J. F. P. Kooij, “Convolutional cross-view pose
+estimation,” IEEE Transactions on Pattern Analysis and Machine
+Intelligence, vol. 46, no. 5, pp. 3813–3831, 2024.
+[24] T. Shore, S. Hadfield, and O. Mendez, “Bev-cv: Birds-eye-view trans-
+form for cross-view geo-localisation,” in 2024 IEEE/RSJ International
+Conference on Intelligent Robots and Systems (IROS) , 2024, pp.
+11 048–11 055.
+[25] C. Klammer and M. Kaess, “Bevloc: Cross-view localization and
+matching via birds-eye-view synthesis,” in 2024 IEEE/RSJ Interna-
+tional Conference on Intelligent Robots and Systems (IROS) , 2024,
+pp. 5656–5663.
+[26] H. Chu, A. Gallagher, and T. Chen, “Gps refinement and camera ori-
+entation estimation from a single image and a 2d map,” in 2014 IEEE
+Conference on Computer Vision and Pattern Recognition Workshops ,
+2014, pp. 171–178.
+[27] F. Yan, O. Vysotska, and C. Stachniss, “Global localization on
+openstreetmap using 4-bit semantic descriptors,” in 2019 European
+Conference on Mobile Robots (ECMR) , 2019, pp. 1–7.
+[28] S. Lee and J.-H. Ryu, “Autonomous vehicle localization without prior
+high-definition map,” IEEE Transactions on Robotics , vol. 40, pp.
+2888–2906, 2024.
+[29] T. Klinghoffer, J. Philion, W. Chen, O. Litany, Z. Gojcic, J. Joo,
+R. Raskar, S. Fidler, and J. M. Alvarez, “Towards viewpoint robustness
+in bird’s eye view segmentation,” in 2023 IEEE/CVF International
+Conference on Computer Vision (ICCV) , 2023, pp. 8481–8490.
+[30] A. Kumar, Y . Guo, Z. Zhang, X. Huang, L. Ren, and X. Liu, “Charm3r:
+Towards unseen camera height robust monocular 3d detector,” in 2025
+IEEE/CVF International Conference on Computer Vision (ICCV) ,
+2025, pp. 8777–8788.
+[31] M. Wen, J. Zhang, T. Chen, G. Peng, T. Chia, and Y . Ma, “Vision
+based sidewalk navigation for last-mile delivery robot,” in 2022 17th
+International Conference on Control, Automation, Robotics and Vision
+(ICARCV), 2022, pp. 249–254.
+[32] X. Tong, M. Simoni, K. Arfvidsson, and J. M ˚artensson, “Leveraging
+sidewalk robots for walkability-related analyses,” 07 2025.
+[33] S. Workman, R. Souvenir, and N. Jacobs, “Wide-area image geolo-
+calization with aerial reference imagery,” in 2015 IEEE International
+Conference on Computer Vision (ICCV) , 2015, pp. 3961–3969.
+[34] Z. Zheng, Y . Wei, and Y . Yang, “University-1652: A multi-view multi-
+source benchmark for drone-based geo-localization,” 10 2020, pp.
+1395–1403.
+[35] A. Geiger, P. Lenz, C. Stiller, and R. Urtasun, “Vision meets robotics:
+The kitti dataset,” The International Journal of Robotics Research ,
+vol. 32, pp. 1231–1237, 08 2013.
+[36] W. Maddern, G. Pascoe, C. Linegar, and P. Newman, “1 year, 1000 km:
+The oxford robotcar dataset,” The International Journal of Robotics
+Research, vol. 36, pp. 3–15, 11 2016.
+[37] FrodoBots, “EarthRover Zero,” https://shop.frodobots.com/collections/
+earth-rovers/products/earthroverzero, accessed: 2026-09-15.
+[38] C. Ho, J. Zou, O. Alama, S. M. Kumar, B. Chiang, T. Gupta, C. Wang,
+N. Keetha, K. Sycara, and S. Scherer, “Map it anywhere: Empowering
+bev map prediction using large-scale public datasets,” Advances in
+Neural Information Processing Systems , vol. 37, pp. 64 433–64 453,
+2024.
+[39] L. Piccinelli, Y .-H. Yang, C. Sakaridis, M. Segu, S. Li, L. V . Gool,
+and F. Yu, “Unidepth: Universal monocular metric depth estimation,”
+in 2024 IEEE/CVF Conference on Computer Vision and Pattern
+Recognition (CVPR) , 2024, pp. 10 106–10 116.

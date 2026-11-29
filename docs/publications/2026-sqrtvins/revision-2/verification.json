@@ -1,0 +1,27 @@
+{
+  "mnn": {
+    "pages": 3,
+    "figures": 2,
+    "ole_workbooks": [],
+    "editable_math_objects": 3,
+    "sha256": {
+      "mnn-sqrtvins.docx": "5c4c0283cb8929b8a95c478e534756d2d7c2da63bc88161ebe78da94a33e5f29",
+      "mnn-sqrtvins.pdf": "4efa0f9c7d3d6aefd4f01dad9035c6242e328b07e77e3742aa2be134133fe77b",
+      "mnn-manuscript.md": "ae446becd1bf5d21192be76fdfc69247462de21a8c6d53918b0c941d41185e58"
+    }
+  },
+  "it-standard": {
+    "pages": 10,
+    "figures": 2,
+    "ole_workbooks": [
+      "Excel.Sheet.12",
+      "Excel.Sheet.12"
+    ],
+    "editable_math_objects": 7,
+    "sha256": {
+      "it-standard-sqrtvins.docx": "c059669cf9cd511364fa7c66e247253115eafdc82eac64ca636805a93e31ac95",
+      "it-standard-sqrtvins.pdf": "4eb75a6086c202a76f76c1d306424fb2c157f8966e5cbec0a3106aebc58eca79",
+      "it-standard-manuscript.md": "1fc3689786baf55acfe721aed6532b47cc1c83750ff825537602787ac697420e"
+    }
+  }
+}

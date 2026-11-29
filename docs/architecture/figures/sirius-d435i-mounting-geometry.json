@@ -1,0 +1,14 @@
+{
+  "height_m": 1.5,
+  "distance_m": 3.0,
+  "person_height_m": 1.9,
+  "tilt_down_deg": 10.0,
+  "rgb_vertical_fov_deg": 42.0,
+  "depth_hd_vertical_fov_deg": 58.0,
+  "centered_tilt_deg": 9.485203904243273,
+  "rgb_ground_m": 2.496419223525777,
+  "depth_ground_m": 1.8523457348025774,
+  "rgb_bottom_at_person_m": -0.30258185708268126,
+  "rgb_top_at_person_m": 2.0831409274131554,
+  "full_body_min_distance_m": 2.496419223525777
+}

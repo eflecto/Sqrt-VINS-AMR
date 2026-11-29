@@ -1,0 +1,31 @@
+{
+  "verification": "Offline matrix analysis only; original hardware measurements remain unchanged",
+  "n": 45,
+  "matched_input_hashes": {
+    "-1-initializer_seed.txt": true,
+    "0-H_input.txt": true,
+    "0-H.txt": true,
+    "0-r_input.txt": true,
+    "0-r.txt": true,
+    "0-S.txt": true,
+    "0-U.txt": true,
+    "0-UH.txt": true,
+    "0-x.txt": true,
+    "selected-observations.csv": true
+  },
+  "lambda_min_saved_S": -0.201480669842383,
+  "lambda_min_recomputed_S64": 0.9999999944607122,
+  "condition_S64": 45633994.69497888,
+  "condition_augmented": 6755.293825913856,
+  "relative_S_formation": 1.4746082170693794e-07,
+  "relative_original_dx": 0.8307609833059658,
+  "relative_recorded_qr_dx": 1.8581284926658313e-08,
+  "relative_local_SVD64_QR64": 5.949148397199094e-14,
+  "relative_local_LLT64_QR64": 6.474641314694156e-10,
+  "numpy_version": "2.3.5",
+  "python_version": "3.12.14",
+  "source_hashes": {
+    "StateHelper-original.cpp": "e056482086c88492efa21e565ab518ffba4756d21095734f7d78bbd683360f0b",
+    "StateHelper-stable.cpp": "6d66c846d97149bc94b05d516d9987a8a18c61fc4a726bc2f5b1b13218aba16a"
+  }
+}

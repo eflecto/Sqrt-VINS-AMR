@@ -1,0 +1,149 @@
+% Slide 2. Compile from this directory: tectonic sirius-sqrtvins-path.tex
+% The source archive includes sensor-images/d435i.jpg (a manufacturer photo).
+% Proposed architecture, not a measurement of a complete integrated system.
+% Style references (design only; no figures reproduced):
+% Bescos et al., DynaSLAM, Fig. 2: https://arxiv.org/html/1806.05620
+% Antonucci et al., Fig. 1b: https://doi.org/10.1007/s10514-023-10125-5
+% Peng et al., sqrtVINS, Fig. 1 and Sec. V: https://arxiv.org/html/2510.10346v1
+% Camera photo source: https://www.realsenseai.com/products/depth-camera-d435i/
+% Image/IMU timing, depth and color intrinsics/extrinsics must be calibrated.
+% The illustrated visual channel shares the color camera optical frame C.
+% If an IR stream is used for VIO, project the masks into that camera first
+% and apply its extrinsic transform to the resulting pose before fusion.
+% Mask extent and keypoints are schematic. Only confirmed observations extend
+% a path segment. The polyline is an illustration, not an experimental trace.
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage{fontspec,graphicx}
+\usetikzlibrary{arrows.meta}
+\IfFontExistsTF{Calibri}{\setsansfont{Calibri}}{\setsansfont{DejaVu Sans}}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{DejaVu Serif}}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{182B33}
+\definecolor{muted}{HTML}{455D65}
+\definecolor{rulegray}{HTML}{BDCFD1}
+\definecolor{teal}{HTML}{00A99E}
+\definecolor{tealpale}{HTML}{EAF6F2}
+\definecolor{blue}{HTML}{327F82}
+\definecolor{bluepale}{HTML}{EAF6F2}
+\definecolor{maskred}{HTML}{00A99E}
+\definecolor{maskfill}{HTML}{D9F0ED}
+\newcommand{\fontsz}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\panel}[5]{% left, bottom, right, top, background
+  \draw[draw=rulegray,fill=#5,line width=.72pt,rounded corners=1.2mm]
+     (#1,#2) rectangle (#3,#4);}
+\newcommand{\person}[3]{% x, baseline, outline/fill
+  \begin{scope}[shift={(#1,#2)}]
+    \fill[#3] (0,6.7) circle (1.05);
+    \draw[#3,line width=1.65pt,line cap=round,line join=round]
+      (-1.9,2.9) -- (-1.1,5.0) -- (1.05,5.0) -- (1.9,3.0)
+      (0,4.9) -- (0,2.5) -- (-1.2,0) (0,2.5) -- (1.25,0);
+  \end{scope}}
+\newcommand{\keypoint}[2]{\draw[blue,line width=.7pt]
+  (#1-.60,#2) -- (#1+.60,#2) (#1,#2-.60) -- (#1,#2+.60);}
+
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,
+  every node/.style={text=ink,inner sep=0pt,outer sep=0pt,align=center},
+  title/.style={font=\bfseries\fontsz{12}{13}},
+  labeltext/.style={font=\fontsz{11}{12}},
+  sub/.style={font=\fontsz{10}{11},text=muted},
+  eq/.style={font=\fontsz{13}{15}},
+  heading/.style={anchor=west,font=\bfseries\fontsz{13}{15}},
+  wire/.style={draw=ink,rounded corners=.7mm,line width=.83pt},
+  arrow/.style={wire,-{Stealth[length=2.2mm,width=1.7mm]}},
+  guide/.style={arrow,draw=teal},pose/.style={arrow,draw=blue}]
+
+% Three publication-style subpanels with common flow direction.
+\node[heading] at (1,99) {(а)\enspace Сенсор};
+\node[heading] at (59,99) {(б)\enspace Сопровождение и локализация};
+\node[heading] at (190,99) {(в)\enspace Путь в системе odom};
+\foreach \a/\b in {1/42,59/166,190/248}
+  \draw[rulegray,line width=.65pt] (\a,95) -- (\b,95);
+
+% Sensor and its actual output streams.
+\panel{1}{22}{42}{85}{white}
+\node[title] at (21.5,79.5) {RealSense D435i};
+\node at (21.5,69) {\includegraphics[width=30mm,height=13.5mm,keepaspectratio]{sensor-images/d435i.jpg}};
+\draw[rulegray] (4,60) -- (39,60);
+\node[labeltext,anchor=east] at (38,55) {Глубина $Z_k$};
+\node[labeltext,anchor=east] at (38,44) {Кадр RGB $I_k$};
+\node[labeltext,anchor=east] at (38,31) {Измерения IMU};
+\foreach \y in {55,44,31} \fill[ink] (42,\y) circle (.62);
+
+% Top lane: all detections are produced here; a single ID goes to depth.
+\panel{59}{55}{103}{83}{tealpale}
+\node[title] at (81,78.5) {Выбор проводника};
+\node[labeltext] at (81,72.7) {YOLO + KCF + OSNet};
+\begin{scope}[shift={(81,61)}]
+  \person{-7}{-1}{teal}\person{7}{-1}{muted}
+  \draw[teal,line width=.85pt] (-10.5,-2.4) rectangle (-3.5,7.6);
+  \draw[muted,line width=.6pt] (3.5,-2.4) rectangle (10.5,7.6);
+\end{scope}
+\panel{121}{55}{166}{83}{tealpale}
+\node[title] at (143.5,77.5) {3D-точка проводника};
+\node[labeltext] at (143.5,70.5) {Обратная проекция};
+\node[eq,text=teal] at (143.5,61.9) {$(u_k,v_k,Z_k)\mapsto\mathbf p_k^{C}$};
+
+% Bottom lane: the binary exclusion mask can be made from detector boxes.
+\panel{59}{15}{103}{43}{bluepale}
+\node[title] at (81,38.5) {Маскирование людей*};
+\begin{scope}[shift={(81,26.6)}]
+  \draw[rulegray,fill=white] (-16,-4.5) rectangle (16,5.2);
+  \foreach \x in {-6.4,6.7}
+    \filldraw[fill=maskfill,draw=maskred,line width=.45pt]
+      (\x-2.9,-3.7) rectangle (\x+2.9,4.4);
+  \foreach \x in {-6.4,6.7}
+    {\begin{scope}[shift={(\x,-3)},scale=.83]\person{0}{0}{maskred!45!white}\end{scope}}
+  \foreach \x/\y in {-13/2,-11.6/-2,-1.6/1,1.9/-2,12/2.2,13.6/-1.8}
+    {\keypoint{\x}{\y}}
+\end{scope}
+\node[sub] at (81,18.7) {* проектируется};
+\panel{121}{15}{166}{43}{bluepale}
+\node[title] at (143.5,37.8) {Оценка позы камеры};
+\node[labeltext] at (143.5,31) {$\sqrt{\mathrm{VINS}}$++};
+\draw[rulegray] (124,26.4) -- (163,26.4);
+\node[sub] at (143.5,20.6) {QR/FP64: локальный тест};
+
+% Separate paths for aligned depth, images and the IMU. No crossings.
+\draw[arrow] (42,55) -- (47,55) -- (47,90) -- (143.5,90) -- (143.5,83);
+\node[sub,fill=white,inner xsep=1.5mm] at (93,90) {Глубина, совмещённая с RGB};
+\draw[wire] (42,44) -- (52,44);
+\fill[ink] (52,44) circle (.82);
+\draw[arrow] (52,44) -- (52,68.5) -- (59,68.5);
+\draw[arrow] (52,44) -- (52,29) -- (59,29);
+\draw[pose] (42,31) -- (47,31) -- (47,7) -- (143.5,7) -- (143.5,15);
+\node[sub,fill=white,inner xsep=1.5mm,text=blue] at (93,7) {Угловая скорость и ускорение};
+\draw[guide] (103,68.5) -- (121,68.5);
+\node[sub,text=teal] at (112,72.8) {Рамка цели};
+\draw[arrow] (81,55) -- (81,43);
+\node[sub,anchor=west] at (83.1,49.2) {Области всех людей};
+\draw[pose] (103,29) -- (121,29);
+\node[sub,text=blue] at (112,33.5) {Признаки};
+
+% Both the 3D point and the camera pose refer to the same frame time.
+\panel{190}{51}{248}{82}{white}
+\node[title] at (219,76.2) {Преобразование координат};
+\node[sub] at (219,69.6) {Камера $C$ $\to$ odom $O$ в момент $t_k$};
+\node[eq] at (219,59.2)
+  {$\mathbf p_k^{O}=\mathbf R_k\,\mathbf p_k^{C}+\mathbf t_k$};
+\draw[guide] (166,68.5) -- (190,68.5);
+\node[eq,text=teal] at (178,73.4) {$\mathbf p_k^{C}$};
+\draw[pose] (166,29) -- (179,29) -- (179,57.8) -- (190,57.8);
+\node[eq,text=blue] at (172,34) {$\mathbf R_k,\mathbf t_k$};
+\draw[guide] (219,51) -- (219,41);
+\node[sub,anchor=west,text=teal] at (221,46) {Точка $\mathbf p_k^{O}$};
+\panel{190}{7}{248}{41}{tealpale}
+\node[title] at (219,36) {Путь проводника};
+\begin{scope}[shift={(199,14)}]
+  \draw[muted,line width=.5pt,-{Stealth[length=1.15mm]}] (0,0) -- (0,13);
+  \draw[muted,line width=.5pt,-{Stealth[length=1.15mm]}] (0,0) -- (40,0);
+  \draw[teal,line width=1.05pt] plot coordinates
+    {(3,2)(9,3)(15,4)(19,6)(21,10)(24,13)(29,14)(35,14)};
+  \foreach \x/\y in {3/2,9/3,15/4,19/6,21/10,24/13,29/14}
+    \fill[teal] (\x,\y) circle (.75);
+  \filldraw[draw=teal,fill=white,line width=1pt] (35,14) circle (1.05);
+  \node[sub,anchor=west] at (37,14) {$k$};
+\end{scope}
+\node[sub] at (219,10.1) {Последовательность точек в odom};
+\end{tikzpicture}
+\end{document}

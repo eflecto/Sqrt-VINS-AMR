@@ -1,0 +1,35 @@
+{
+  "Infrared_1": {
+    "data_msgs": 8732,
+    "meta": 8732,
+    "span_sensor_s": 356.8529999256134,
+    "avg_fps": 24.466657144034073,
+    "median_interval_ms": 32.99999237060547,
+    "max_interval_ms": 767.0001983642578,
+    "gaps_gt_50ms": 802,
+    "first_id": 1,
+    "last_id": 8756,
+    "first_stamp": 1795437180.503,
+    "last_stamp": 1795437537.356,
+    "metadata": {}
+  },
+  "Infrared_2": {
+    "data_msgs": 8732,
+    "meta": 8732,
+    "span_sensor_s": 356.8529999256134,
+    "avg_fps": 24.466657144034073,
+    "median_interval_ms": 32.99999237060547,
+    "max_interval_ms": 767.0001983642578,
+    "gaps_gt_50ms": 802,
+    "first_id": 1,
+    "last_id": 8756,
+    "first_stamp": 1795437180.503,
+    "last_stamp": 1795437537.356,
+    "metadata": {}
+  },
+  "configured_profile": {
+    "encoding": "Y8",
+    "fps_per_infrared_stream": 30,
+    "source": "Both Infrared stream/info records in the original SDK DB3."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "d435i-20261123-133156-993227.db3": {
+    "size": 85725184,
+    "sha256": "6512ab508b5061577c518b604f6d51a728c7a3fa7f053d9f13e621c3f2fe9fab",
+    "mtime_ns": 1795429923831035700,
+    "remote": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-133156-993227.db3"
+  },
+  "d435i-20261123-133234-608180.db3": {
+    "size": 1218297856,
+    "sha256": "a5779101d27dd3a4b7bfc23fadf4c6e33823c5f606feb9d1ed10efa39a435854",
+    "mtime_ns": 1795430025853860600,
+    "remote": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-133234-608180.db3"
+  },
+  "d435i-20261123-152800-358152.db3": {
+    "size": 724791296,
+    "sha256": "e925e89557a39498d40dc8d2539f52101f4c8637d55f45aa7cc10af9d7a993a8",
+    "mtime_ns": 1795436924036373800,
+    "remote": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-152800-358152.db3"
+  }
+}

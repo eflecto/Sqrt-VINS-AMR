@@ -1,0 +1,6 @@
+{
+  "/camera/camera/imu": 13593,
+  "/camera/camera/infra1/image_rect_raw": 1957,
+  "/camera/camera/infra2/image_rect_raw": 1957,
+  "gyro_without_nearby_accel": 3
+}

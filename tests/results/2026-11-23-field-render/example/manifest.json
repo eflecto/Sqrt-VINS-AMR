@@ -1,0 +1,19 @@
+{
+  "title": "Визуально-инерциальная одометрия",
+  "transition_s": 1.5,
+  "sessions": [
+    {
+      "name": "13:32:34 · архивные кадры, 1 Гц",
+      "frames_csv": "inputs/walk.csv",
+      "frames_dir": "inputs",
+      "poses": "inputs/walk-poses.csv",
+      "max_frame_age_s": 1.05
+    },
+    {
+      "name": "15:41:28 · запуск камеры, 1 Гц",
+      "frames_csv": "inputs/startup.csv",
+      "video": "inputs/startup.avi",
+      "max_frame_age_s": 1.05
+    }
+  ]
+}

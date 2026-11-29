@@ -1,0 +1,64 @@
+{
+  "path_m": 636.1507265830808,
+  "xy_m": 630.2190508492191,
+  "displacement_m": 424.62479595845844,
+  "end_xyz_m": [
+    -125.1772469666321,
+    405.64598876133095,
+    9.391804217477329
+  ],
+  "pose_count": 12227,
+  "first_s": 26.03478765487671,
+  "last_s": 487.37978744506836,
+  "source_span_s": 487.4637501,
+  "checked_stereo_intervals": 3339,
+  "checked_seconds": 349.0569987297058,
+  "matched_hong_m": 466.9102864889197,
+  "matched_pnp_m": 431.14255102520235,
+  "median_abs_speed_difference_mps": 0.06370550806611451,
+  "p95_abs_speed_difference_mps": 0.4183769992002824,
+  "local_height": [
+    {
+      "start_s": 120.02478761291503,
+      "end_s": 124.95978755569458,
+      "hong_delta_m": 0.0070778363772746045,
+      "stereo_delta_m": -0.3014533994091384
+    },
+    {
+      "start_s": 265.0267874679565,
+      "end_s": 277.3287875137329,
+      "hong_delta_m": 4.043955789442745,
+      "stereo_delta_m": 4.8310828432153405
+    }
+  ],
+  "first_walk_profile": "Hong v1, gap 0.1 / 1, gyro saturation 0.06",
+  "previous_profile": {
+    "path_m": 608.8290058642835,
+    "xy_m": 598.8724113972828,
+    "displacement_m": 403.1187456598094,
+    "end_xyz_m": [
+      -135.27478877571411,
+      379.58943968906533,
+      10.831061839242462
+    ]
+  },
+  "z_range_m": [
+    -0.026588293607346717,
+    9.391890048165806
+  ],
+  "accepted_window_s": 0.75,
+  "camera": {
+    "data_msgs": 13224,
+    "meta": 13224,
+    "span_sensor_s": 487.3510000705719,
+    "avg_fps": 27.132395333312573,
+    "median_interval_ms": 32.99999237060547,
+    "max_interval_ms": 666.9998168945312,
+    "gaps_gt_50ms": 725,
+    "first_id": 1,
+    "last_id": 13288,
+    "first_stamp": 1795437689.467,
+    "last_stamp": 1795438176.818,
+    "metadata": {}
+  }
+}

@@ -1,0 +1,24 @@
+--- source/StateHelper.cpp	2026-11-11 14:56:17.643772123 +0000
++++ source/StateHelper-stable.cpp	2026-11-11 14:58:27.074719365 +0000
+@@ -399,10 +399,17 @@
+   navtrace::matrix(trace_id,"r",r_big_new);
+   navtrace::matrix(trace_id,"UH",UH_T);
+ 
+-  dx_xkp1_minus_x0 =
+-      state->U_.transpose() *
+-      (state->U_ * (H_big_new.transpose().triangularView<Eigen::Upper>() *
+-                    S.llt().solve(r_big_new)));
++  // Solve min_y ||H U^T y - r||^2 + ||y||^2, then dx=U^T y.
++  // Cast the factors BEFORE products; casting already rounded S is insufficient.
++  const Eigen::MatrixXd Ud=state->U_.cast<double>();
++  const Eigen::MatrixXd Hd=H_big_new.triangularView<Eigen::Lower>().toDenseMatrix().cast<double>();
++  Eigen::MatrixXd A(2*state_size,state_size);
++  A.topRows(state_size).noalias()=Hd*Ud.transpose();
++  A.bottomRows(state_size).setIdentity();
++  Eigen::VectorXd rhs=Eigen::VectorXd::Zero(2*state_size);
++  rhs.head(state_size)=r_big_new.cast<double>();
++  const Eigen::VectorXd y=A.householderQr().solve(rhs);
++  dx_xkp1_minus_x0=(Ud.transpose()*y).cast<DataType>();
+   navtrace::matrix(trace_id,"dx",dx_xkp1_minus_x0);
+   // First downdate then udpate
+   for (size_t i = 0; i < state->variables_.size(); i++) {

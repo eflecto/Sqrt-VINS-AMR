@@ -1,0 +1,39 @@
+--- source/StateHelper-original.cpp	2026-11-11 14:56:16.417130713 +0000
++++ source/StateHelper.cpp	2026-11-11 14:56:17.643772123 +0000
+@@ -28,6 +28,7 @@
+ 
+ 
+ #include "StateHelper.h"
++#include "trace.hpp"
+ 
+ #include "state/State.h"
+ #include "utils/Helper.h"
+@@ -355,6 +356,11 @@
+ }
+ 
+ void StateHelper::iterative_update_llt(std::shared_ptr<State> state) {
++  const auto trace_id=navtrace::next();
++  navtrace::matrix(trace_id,"x",state->imu->value());
++  navtrace::matrix(trace_id,"U",state->U_);
++  navtrace::matrix(trace_id,"H_input",state->H_update_.get());
++  navtrace::matrix(trace_id,"r_input",state->res_update_.get());
+   if (state->H_update_.rows() == 0)
+     return;
+ 
+@@ -388,11 +394,16 @@
+   triangular_matrix_multiplier_LLT(UH_T.transpose(), S);
+   S.diagonal() += VecX::Ones(state_size);
+   VecX dx_xkp1_minus_x0;
++  navtrace::matrix(trace_id,"S",S);
++  navtrace::matrix(trace_id,"H",H_big_new);
++  navtrace::matrix(trace_id,"r",r_big_new);
++  navtrace::matrix(trace_id,"UH",UH_T);
+ 
+   dx_xkp1_minus_x0 =
+       state->U_.transpose() *
+       (state->U_ * (H_big_new.transpose().triangularView<Eigen::Upper>() *
+                     S.llt().solve(r_big_new)));
++  navtrace::matrix(trace_id,"dx",dx_xkp1_minus_x0);
+   // First downdate then udpate
+   for (size_t i = 0; i < state->variables_.size(); i++) {
+     state->variables_.at(i)->update(-state->xk_minus_x0_.block(

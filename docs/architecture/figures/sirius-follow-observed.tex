@@ -1,0 +1,58 @@
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage{fontspec,graphicx}
+\usetikzlibrary{arrows.meta}
+\setsansfont[Path=fonts/montserrat/,UprightFont=Montserrat-SemiBold.ttf,BoldFont=Montserrat-SemiBold.ttf]{Montserrat}
+\definecolor{ink}{HTML}{18333B}
+\definecolor{teal}{HTML}{00A99E}
+\definecolor{edge}{HTML}{9ABDBB}
+\definecolor{pale}{HTML}{E8F6F4}
+\definecolor{muted}{HTML}{48636B}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={font=\sffamily,text=ink,inner sep=0pt,align=center},
+ title/.style={font=\sffamily\bfseries\fontsize{11}{12}\selectfont},
+ small/.style={font=\sffamily\fontsize{8.5}{10}\selectfont,text=muted},
+ mathlabel/.style={font=\sffamily\fontsize{10}{12}\selectfont},
+ block/.style={draw=edge,fill=white,rounded corners=1mm,line width=.6pt},
+ dev/.style={block,fill=pale},
+ arr/.style={draw=teal,line width=.85pt,-{Stealth[length=2mm,width=1.5mm]}}]
+\node[title,anchor=west] at (1,89) {(а) Сенсор};
+\node[title,anchor=west] at (58,89) {(б) Восприятие и локализация};
+\node[title,anchor=west] at (189,89) {(в) Путь проводника};
+\draw[edge] (1,85)--(43,85) (58,85)--(166,85) (189,85)--(254,85);
+\draw[dev] (1,20) rectangle (43,76);
+\node[title] at (22,70) {RealSense D435i};
+\node at (22,61) {\includegraphics[width=31mm,height=14mm,keepaspectratio]{sensor-images/d435i.jpg}};
+\node[small] at (22,50) {ИК-стереопара};
+\node[small] at (22,43) {30 кадров/с};
+\node[small] at (22,34) {IMU · 200 Гц};
+\draw[block] (58,58) rectangle (105,78);
+\node[title] at (81.5,72) {YOLO26n + KCF};
+\node[small] at (81.5,65) {выбор и сопровождение};
+\draw[block] (58,31) rectangle (105,51);
+\node[title] at (81.5,45) {OSNet ReID};
+\node[small] at (81.5,38) {повторный захват ID};
+\draw[block] (119,58) rectangle (166,78);
+\node[title] at (142.5,72) {Стереоглубина};
+\node[small] at (142.5,65) {диспаратность в рамке};
+\draw[block] (119,6) rectangle (166,26);
+\node[title] at (142.5,20) {$\sqrt{\mathrm{VINS}}$};
+\node[small] at (142.5,13) {поза камеры · стерео + IMU};
+\draw[block] (189,45) rectangle (254,78);
+\node[title] at (221.5,71) {3D-положение цели};
+\node[small] at (221.5,64) {камера $\to$ локальная система};
+\node[mathlabel] at (221.5,54) {$\mathbf p_k^O=\mathbf R_k\mathbf p_k^C+\mathbf t_k$};
+\draw[dev] (189,7) rectangle (254,36);
+\node[title] at (221.5,30) {Траектория проводника};
+\node[small] at (221.5,23) {последовательность точек};
+\node[small] at (221.5,17) {с сохранением разрывов};
+\draw[arr] (43,57)--(50,57)--(50,68)--(58,68);
+\draw[arr] (43,73)--(48,73)--(48,82)--(142.5,82)--(142.5,78);
+\draw[arr] (43,48)--(50,48)--(50,41)--(58,41);
+\draw[arr] (105,41)--(111,41)--(111,59)--(119,59);
+\draw[arr] (105,68)--(119,68);
+\draw[arr] (166,68)--(189,68);
+\draw[arr] (43,34)--(49,34)--(49,16)--(119,16);
+\draw[arr] (166,16)--(177,16)--(177,49)--(189,49);
+\draw[arr] (221.5,45)--(221.5,36);
+\end{tikzpicture}
+\end{document}

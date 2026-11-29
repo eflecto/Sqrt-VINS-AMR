@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e2021">
+  <title>Сириус · Наземная станция</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="cockpit">
+    <section class="map-stage" aria-label="Карта и телеметрия робота">
+      <canvas id="map" aria-label="Карта положения робота"></canvas>
+      <div class="map-cross" aria-hidden="true">+</div>
+      <div id="mapPlaceholder" class="map-placeholder"><span class="target-icon">⌖</span><b>Ожидание координат</b><small>Карта откроется после GNSS-фикса</small></div>
+      <div class="map-attrib">© OpenStreetMap contributors · подложка требует интернет</div>
+    </section>
+
+    <header class="status-bar">
+      <div class="brand"><span class="brand-symbol">✦</span><span class="brand-name">СИРИУС</span><span class="bar-divider"></span><span class="station-name">НАЗЕМНАЯ СТАНЦИЯ</span></div>
+      <div class="status-center"><span class="mode-label">СТАТУС</span><strong id="mode">Нет данных</strong></div>
+      <div class="status-right"><div class="bar-stat"><span>GNSS</span><b id="satellites">—</b></div><div class="bar-stat"><span>RC LQ</span><b id="link">—</b></div><div class="bar-stat voltage-stat"><span>АКБ</span><b id="voltage">—</b></div><span id="clock" class="bar-clock">--:--</span></div>
+      <div class="status-progress" aria-hidden="true"></div>
+    </header>
+
+    <div class="signal-card"><span class="signal-dot"></span><span id="connection">Ожидание данных</span><span class="signal-separator"></span><span id="mapStatus">GNSS ожидается</span></div>
+
+    <div class="tool-stack tools-left" role="group" aria-label="Точки маршрута"><button id="setA" title="Точка A: положение робота" aria-label="Точка A: положение робота"><span class="point-letter">A</span></button><button id="setB" title="Точка B: центр карты" aria-label="Точка B: центр карты"><span class="point-letter">B</span></button><button id="clearMission" title="Очистить черновик" aria-label="Очистить черновик">×</button></div>
+
+    <div class="tool-stack tools-right" role="group" aria-label="Карта и панели"><button id="zoomIn" title="Приблизить" aria-label="Приблизить">+</button><button id="zoomOut" title="Отдалить" aria-label="Отдалить">−</button><button id="centerRobot" title="К роботу" aria-label="К роботу">⌖</button><div class="tool-divider"></div><button id="openRoute" title="Маршрут" aria-label="Открыть маршрут">◇</button><button id="openDiag" title="Диагностика" aria-label="Открыть диагностику">☷</button></div>
+
+    <div class="coord-bar"><span>ПОЗИЦИЯ</span><b id="lat">—</b><b id="lon">—</b><button id="copyCoords" title="Копировать координаты" aria-label="Копировать координаты">⧉</button></div>
+
+    <div class="bottom-hud"><div class="hud-status"><span class="hud-kicker">СОСТОЯНИЕ ПЛАТФОРМЫ</span><p id="stateText">Ждём пакеты от GX12. Двигательное управление находится на роботе и пульте.</p><div><span>ПОСЛЕДНИЙ ПАКЕТ</span><b id="packetAge">—</b></div></div><div class="hud-metrics"><div class="hud-metric"><span>СКОРОСТЬ</span><strong id="speed">—</strong><small>км/ч</small></div><div class="hud-metric"><span>КУРС</span><strong id="heading">—</strong><small>°</small></div><div class="hud-metric"><span>ВЫСОТА MSL</span><strong id="altitude">—</strong><small>м</small></div><div class="hud-metric extra-metric"><span>РАДИОКАНАЛ</span><strong id="linkDetail">—</strong><small>CRSF</small></div></div></div>
+
+    <aside id="sidePanel" class="side-panel" aria-label="Панель НСУ">
+      <div class="panel-top"><div><span class="panel-eyebrow">СИРИУС / НСУ</span><h2 id="panelTitle">Маршрут</h2></div><button id="closePanel" aria-label="Закрыть панель">×</button></div>
+      <div id="routeView" class="panel-view"><div class="panel-notice"><span class="notice-icon">i</span><p>Черновик на этом устройстве. Передача задания на робот пока не подключена.</p></div><div class="route-point"><span class="route-badge">A</span><div><small>СТАРТ · ПОЗИЦИЯ РОБОТА</small><b id="pointA">Не задан</b></div></div><div class="route-point"><span class="route-badge b">B</span><div><small>ФИНИШ · ЦЕНТР КАРТЫ</small><b id="pointB">Не задан</b></div></div><div class="panel-help">Установите A по текущему положению робота. Переместите карту к цели и установите B. Маркеры появятся на карте.</div><button id="exportMission" class="panel-primary" disabled>Сохранить маршрут JSON</button><button id="clearRoutePanel" class="panel-secondary">Очистить черновик</button></div>
+      <div id="diagView" class="panel-view" hidden><div class="diag-row"><span>Пакеты от</span><b id="source">—</b></div><div class="diag-row"><span>Принято</span><b id="packets">0</b></div><div class="diag-row"><span>Отклонено</span><b id="invalid">0</b></div><div class="diag-row"><span>Качество связи</span><b>см. верхнюю строку</b></div><div class="panel-notice"><span class="notice-icon">i</span><p>GX12: ExpressLRS Lua → Backpack → Telemetry → WiFi. Приём UDP 14550. Пульт и НСУ должны быть в одной локальной сети.</p></div><span id="footerStatus" class="diag-foot">Ожидание телеметрии</span></div>
+    </aside>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

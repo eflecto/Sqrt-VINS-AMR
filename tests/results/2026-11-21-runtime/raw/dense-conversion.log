@@ -1,0 +1,67 @@
+pnnxparam = dense.pnnx.param
+pnnxbin = dense.pnnx.bin
+pnnxpy = dense_pnnx.py
+pnnxonnx = dense.pnnx.onnx
+ncnnparam = dense.ncnn.param
+ncnnbin = dense.ncnn.bin
+ncnnpy = dense_ncnn.py
+fp16 = 0
+optlevel = 2
+device = cpu
+inputshape = [1,3,640,640]f32
+inputshape2 = 
+input = 
+input2 = 
+customop = 
+moduleop = 
+get inputshape from traced inputs
+inputshape = [1,3,640,640]f32
+inputshape2 = 
+############# pass_level0 onnx 
+inline_containers ...                 0.00ms
+eliminate_noop ...                    0.46ms
+fold_constants ...                    0.26ms
+canonicalize ...                      0.67ms
+shape_inference ...               [0;93m2026-11-21 11:37:13.513334870 [W:onnxruntime:pnnx, cpuid_info.cc:105 LogEarlyWarning] Unknown CPU vendor. cpuinfo_vendor value: 0[m
+  483.96ms
+fold_constants_dynamic_shape ...      0.40ms
+inline_if_graph ...                   0.06ms
+fuse_constant_as_attribute ...        0.47ms
+eliminate_noop_with_shape ...         0.39ms
+┌──────────────────┬──────────┬──────────┐
+│                  │ orig     │ opt      │
+├──────────────────┼──────────┼──────────┤
+│ node             │ 371      │ 371      │
+│ initializer      │ 227      │ 209      │
+│ functions        │ 0        │ 0        │
+├──────────────────┼──────────┼──────────┤
+│ nn module op     │ 0        │ 0        │
+│ custom module op │ 0        │ 0        │
+│ aten op          │ 0        │ 0        │
+│ prims op         │ 0        │ 0        │
+│ onnx native op   │ 371      │ 371      │
+├──────────────────┼──────────┼──────────┤
+│ Add              │ 21       │ 21       │
+│ Concat           │ 22       │ 22       │
+│ Conv             │ 102      │ 102      │
+│ MatMul           │ 4        │ 4        │
+│ MaxPool          │ 3        │ 3        │
+│ Mul              │ 90       │ 90       │
+│ Reshape          │ 12       │ 12       │
+│ Resize           │ 2        │ 2        │
+│ Sigmoid          │ 87       │ 87       │
+│ Slice            │ 18       │ 18       │
+│ Softmax          │ 2        │ 2        │
+│ Split            │ 3        │ 3        │
+│ Sub              │ 1        │ 1        │
+│ Transpose        │ 4        │ 4        │
+└──────────────────┴──────────┴──────────┘
+############# pass_level1 onnx
+############# pass_level2
+############# pass_level3
+############# pass_level4
+############# pass_level5
+############# pass_ncnn
+model inputshape = [1,3,640,640]f32
+FLOPS = 5.606G
+memory OPS = 104.277M

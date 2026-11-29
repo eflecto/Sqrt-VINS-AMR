@@ -1,0 +1,26 @@
+[
+  {
+    "gravity_window_center_s": 277,
+    "acceleration_scatter_m_s2": 0.02310888720822753,
+    "vertical_displacement_m": -0.22199263929785323,
+    "horizontal_displacement_m": 0.6892432926248768
+  },
+  {
+    "gravity_window_center_s": 282,
+    "acceleration_scatter_m_s2": 0.020957184030892355,
+    "vertical_displacement_m": -0.22178863773208765,
+    "horizontal_displacement_m": 0.6893089644736627
+  },
+  {
+    "gravity_window_center_s": 290,
+    "acceleration_scatter_m_s2": 0.020372814568327458,
+    "vertical_displacement_m": -0.22278677070112293,
+    "horizontal_displacement_m": 0.688987012309647
+  },
+  {
+    "gravity_window_center_s": 295,
+    "acceleration_scatter_m_s2": 0.024282129114154703,
+    "vertical_displacement_m": -0.22284043251313707,
+    "horizontal_displacement_m": 0.6889696582347923
+  }
+]

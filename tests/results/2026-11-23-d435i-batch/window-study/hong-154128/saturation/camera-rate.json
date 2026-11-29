@@ -1,0 +1,40 @@
+{
+  "Infrared_1": {
+    "data_msgs": 13224,
+    "meta": 13224,
+    "span_sensor_s": 487.3510000705719,
+    "avg_fps": 27.132395333312573,
+    "median_interval_ms": 32.99999237060547,
+    "max_interval_ms": 666.9998168945312,
+    "gaps_gt_50ms": 725,
+    "first_id": 1,
+    "last_id": 13288,
+    "first_stamp": 1795437689.467,
+    "last_stamp": 1795438176.818,
+    "metadata": {}
+  },
+  "Infrared_2": {
+    "data_msgs": 13224,
+    "meta": 13224,
+    "span_sensor_s": 487.3510000705719,
+    "avg_fps": 27.132395333312573,
+    "median_interval_ms": 32.99999237060547,
+    "max_interval_ms": 666.9998168945312,
+    "gaps_gt_50ms": 725,
+    "first_id": 1,
+    "last_id": 13288,
+    "first_stamp": 1795437689.467,
+    "last_stamp": 1795438176.818,
+    "metadata": {}
+  },
+  "stream_info": {
+    "Infrared_1": {
+      "fps": 30,
+      "encoding": "Y8"
+    },
+    "Infrared_2": {
+      "fps": 30,
+      "encoding": "Y8"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"shifted12":{"_input":"cut12.bin","track_frequency":40,"fi_max_cond_number":300000,"max_slam":30,"dt_slam_delay":1,"gyroscope_noise_density":0.00018,"accelerometer_noise_density":0.0014,"init_window_time":4}}

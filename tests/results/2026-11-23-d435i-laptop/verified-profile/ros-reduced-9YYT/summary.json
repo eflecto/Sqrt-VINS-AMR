@@ -1,0 +1,31 @@
+{
+  "left": {
+    "n": 1834,
+    "duration_s": 69.817,
+    "backwards_or_repeats": 0
+  },
+  "right": {
+    "n": 1628,
+    "duration_s": 69.85,
+    "backwards_or_repeats": 0
+  },
+  "imu": {
+    "n": 13560,
+    "duration_s": 69.902468017,
+    "backwards_or_repeats": 0
+  },
+  "exact_stereo_pairs": 1593,
+  "pose": {
+    "n": 966,
+    "duration_s": 67.582999945,
+    "backwards_or_repeats": 0,
+    "finite": true,
+    "max_excursion_m": 2.0227935891695585,
+    "return_offset_m": 1.9317811708864185,
+    "time_to_max_s": 62.447999954,
+    "qnorm_range": [
+      0.9999999330198324,
+      1.0000000967877434
+    ]
+  }
+}

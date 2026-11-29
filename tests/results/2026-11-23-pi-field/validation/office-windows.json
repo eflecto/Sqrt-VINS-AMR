@@ -1,0 +1,37 @@
+[
+  {
+    "reason": "office before/after brief occlusion",
+    "pair": [
+      1795453043.8548486,
+      1795453203.8856478
+    ]
+  },
+  {
+    "reason": "office early/late",
+    "pair": [
+      1795453043.8548486,
+      1795453604.0810378
+    ]
+  },
+  {
+    "reason": "office uninterrupted mid/late",
+    "pair": [
+      1795453253.9300041,
+      1795453604.0810378
+    ]
+  },
+  {
+    "reason": "working office, initial change",
+    "pair": [
+      1795453043.8548486,
+      1795453103.865218
+    ]
+  },
+  {
+    "reason": "corridor near end",
+    "pair": [
+      1795452953.8039076,
+      1795452954.8041563
+    ]
+  }
+]

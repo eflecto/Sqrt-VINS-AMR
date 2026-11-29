@@ -1,0 +1,82 @@
+[
+  {
+    "start_s": 2,
+    "end_s": 30,
+    "n": 233,
+    "median_stereo_m_s": 1.3231312003728801,
+    "median_hong_m_s": 1.32055335362941,
+    "median_absolute_difference_m_s": 0.04718625246029551
+  },
+  {
+    "start_s": 30,
+    "end_s": 38,
+    "n": 71,
+    "median_stereo_m_s": 1.3575154848839002,
+    "median_hong_m_s": 1.329081048539501,
+    "median_absolute_difference_m_s": 0.04097904319858525
+  },
+  {
+    "start_s": 38,
+    "end_s": 39,
+    "n": 2,
+    "median_stereo_m_s": 1.171374872282849,
+    "median_hong_m_s": 1.230215278468036,
+    "median_absolute_difference_m_s": 0.06902973075795382
+  },
+  {
+    "start_s": 39,
+    "end_s": 40,
+    "n": 10,
+    "median_stereo_m_s": 1.173024862533426,
+    "median_hong_m_s": 1.1710948544473465,
+    "median_absolute_difference_m_s": 0.023724732087186062
+  },
+  {
+    "start_s": 40,
+    "end_s": 42,
+    "n": 20,
+    "median_stereo_m_s": 1.1902687852899927,
+    "median_hong_m_s": 1.2072777806067285,
+    "median_absolute_difference_m_s": 0.03208428085283743
+  },
+  {
+    "start_s": 42,
+    "end_s": 50,
+    "n": 73,
+    "median_stereo_m_s": 1.2952912386416422,
+    "median_hong_m_s": 2.6444551321325305,
+    "median_absolute_difference_m_s": 1.3511856397068651
+  },
+  {
+    "start_s": 50,
+    "end_s": 60,
+    "n": 94,
+    "median_stereo_m_s": 1.171444372077794,
+    "median_hong_m_s": 11.8336152916091,
+    "median_absolute_difference_m_s": 10.719796544656663
+  },
+  {
+    "start_s": 60,
+    "end_s": 100,
+    "n": 278,
+    "median_stereo_m_s": 0.6360035183081962,
+    "median_hong_m_s": 33.31111484473915,
+    "median_absolute_difference_m_s": 33.29754989462821
+  },
+  {
+    "start_s": 100,
+    "end_s": 200,
+    "n": 588,
+    "median_stereo_m_s": 0.06096997658792916,
+    "median_hong_m_s": 104.05478458307128,
+    "median_absolute_difference_m_s": 104.04724287171275
+  },
+  {
+    "start_s": 200,
+    "end_s": 357,
+    "n": 1107,
+    "median_stereo_m_s": 0.022813896775898592,
+    "median_hong_m_s": 189.86686346476236,
+    "median_absolute_difference_m_s": 189.65440621436113
+  }
+]

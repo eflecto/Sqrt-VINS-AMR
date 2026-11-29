@@ -1,0 +1,157 @@
+[
+  {
+    "reason": "office before/after brief occlusion",
+    "request": [
+      1795453043.8548486,
+      1795453203.8856478
+    ],
+    "minimum_stereo_disparity_px": 0.75,
+    "inliers": 84,
+    "distinct_locations": 75,
+    "image_cells": 10,
+    "reprojection_median_px": 0.4134004514780495,
+    "reciprocal_translation_disagreement_m": 0.01180606109877052,
+    "translation_cam_m": [
+      -0.001502585578505221,
+      0.03817590418211139,
+      0.8025710581950467
+    ],
+    "visual_distance_m": 0.8034799069521649,
+    "visual_rotation_deg": 1.8964778423037205,
+    "valid": true,
+    "stamp_s": [
+      1795453043.8548486,
+      1795453203.8856478
+    ],
+    "pose_time_offset_s": [
+      0.0,
+      121.72440123558044
+    ]
+  },
+  {
+    "reason": "office early/late",
+    "request": [
+      1795453043.8548486,
+      1795453604.0810378
+    ],
+    "minimum_stereo_disparity_px": 0.75,
+    "inliers": 85,
+    "distinct_locations": 76,
+    "image_cells": 11,
+    "reprojection_median_px": 0.46947671049433937,
+    "reciprocal_translation_disagreement_m": 0.027982100619359893,
+    "translation_cam_m": [
+      0.0015149550200366877,
+      0.03812830120144578,
+      0.8216739597534641
+    ],
+    "visual_distance_m": 0.8225595167391587,
+    "visual_rotation_deg": 2.037615313331179,
+    "valid": true,
+    "stamp_s": [
+      1795453043.8548486,
+      1795453604.0810378
+    ],
+    "pose_time_offset_s": [
+      0.0,
+      521.9197912216187
+    ]
+  },
+  {
+    "reason": "office uninterrupted mid/late",
+    "request": [
+      1795453253.9300041,
+      1795453604.0810378
+    ],
+    "minimum_stereo_disparity_px": 0.75,
+    "inliers": 816,
+    "distinct_locations": 726,
+    "image_cells": 35,
+    "reprojection_median_px": 0.13152596668726085,
+    "reciprocal_translation_disagreement_m": 1.6059289944308542e-05,
+    "translation_cam_m": [
+      0.0001632183064446371,
+      0.00016211190284926176,
+      0.001659313457340901
+    ],
+    "visual_distance_m": 0.0016751840598324345,
+    "visual_rotation_deg": 0.03792298116057582,
+    "valid": true,
+    "stamp_s": [
+      1795453253.9300041,
+      1795453604.0810378
+    ],
+    "pose_time_offset_s": [
+      171.76875758171082,
+      521.9197912216187
+    ]
+  },
+  {
+    "reason": "working office, initial change",
+    "request": [
+      1795453043.8548486,
+      1795453103.865218
+    ],
+    "minimum_stereo_disparity_px": 0.75,
+    "inliers": 72,
+    "distinct_locations": 68,
+    "image_cells": 9,
+    "reprojection_median_px": 0.5093720081708097,
+    "reciprocal_translation_disagreement_m": 0.01862542092620516,
+    "translation_cam_m": [
+      -0.0004437950989856522,
+      0.03594115306138325,
+      0.7963971557574865
+    ],
+    "visual_distance_m": 0.7972078732276079,
+    "visual_rotation_deg": 2.069026430271954,
+    "valid": true,
+    "stamp_s": [
+      1795453043.8548486,
+      1795453103.865218
+    ],
+    "pose_time_offset_s": [
+      0.0,
+      21.70397138595581
+    ]
+  },
+  {
+    "reason": "corridor near end",
+    "request": [
+      1795452953.8039076,
+      1795452954.8041563
+    ],
+    "minimum_stereo_disparity_px": 0.75,
+    "inliers": 26,
+    "distinct_locations": 22,
+    "image_cells": 4,
+    "reprojection_median_px": 0.6278454853305513,
+    "reciprocal_translation_disagreement_m": 0.05405999200399758,
+    "translation_cam_m": [
+      0.009641157566731813,
+      0.12181739528459132,
+      3.4811916355469554
+    ],
+    "visual_distance_m": 3.4833357049120655,
+    "visual_rotation_deg": 4.681407825400474,
+    "valid": false,
+    "stamp_s": [
+      1795452953.8039076,
+      1795452954.8041563
+    ],
+    "pose_time_offset_s": [
+      0.0,
+      0.0
+    ],
+    "vio_distance_m": 3.961975597571456,
+    "vio_dz_m": -0.45041892275025797,
+    "vio_rotation_deg": 4.196815477270278,
+    "stereo_dz_via_vio_attitude_m": -0.026903989382013178,
+    "delta_disagreement_m": 0.6243033792798249,
+    "mean_accel_mss": 9.423430411169067,
+    "accel_rms_residual_mss": 16.015844457990198,
+    "mean_gyro_norm_rad_s": 1.1215362454796471,
+    "gravity_tilt_deg": 9.336038021291637,
+    "stereo_dz_via_specific_force_m": 0.25541906662567515
+  }
+]

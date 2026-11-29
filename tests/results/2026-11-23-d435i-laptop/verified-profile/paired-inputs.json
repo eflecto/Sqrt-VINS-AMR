@@ -1,0 +1,6 @@
+{
+  "identical_pairs_in_original_order": 1956,
+  "corrected_last_only_s": 1795430025.796,
+  "imu_shared_sha256": "1027660ad89d173856ed2db66d9c30e39268670b1c263b323d30595d03b9ba1f",
+  "reason": "Raw last image stamp exceeds the last IMU stamp; discard just that exposure in both controls."
+}

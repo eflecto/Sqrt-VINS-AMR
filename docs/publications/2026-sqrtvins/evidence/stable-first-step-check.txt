@@ -1,0 +1,12 @@
+input_equal=-1-initializer_seed.txt
+input_equal=0-H_input.txt
+input_equal=0-H.txt
+input_equal=0-r_input.txt
+input_equal=0-r.txt
+input_equal=0-S.txt
+input_equal=0-U.txt
+input_equal=0-UH.txt
+input_equal=0-x.txt
+input_equal=selected-observations.csv
+stable_recorded_relative_qr=1.8581287485114829E-08
+stable_first_step_check=PASS

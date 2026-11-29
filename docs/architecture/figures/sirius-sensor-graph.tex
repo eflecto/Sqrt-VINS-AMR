@@ -1,0 +1,130 @@
+% XeLaTeX or Tectonic. Keep sensor-images/ next to this source.
+% Conventions: Campos et al., ORB-SLAM3 fig. 1 (nested modules); Abaza,
+% AMR2AX fig. 3 (platform boundary); Qin et al., VINS-Mono fig. 2 (flow grouping).
+% Sources for photographs and measurements are listed in sensor-images/SOURCES.md.
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage{fontspec,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Сенсорная система робота «Сириус»},pdflang={ru}}
+\usetikzlibrary{arrows.meta}
+\IfFontExistsTF{Calibri}{\setsansfont{Calibri}}{\setsansfont{DejaVu Sans}}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{DejaVu Serif}}
+\graphicspath{{sensor-images/}}
+
+\definecolor{platform}{HTML}{BBEFFD}
+\definecolor{outline}{HTML}{193B45}
+\definecolor{packagegray}{HTML}{D8DADB}
+\definecolor{message}{HTML}{C6EDED}
+\definecolor{moduleblue}{HTML}{3B91BF}
+\definecolor{scopeRed}{HTML}{B72D29}
+\newcommand{\sz}[1]{\fontsize{#1}{#1}\selectfont}
+\newcommand{\id}[1]{\detokenize{#1}}
+\newcommand{\img}[3]{\includegraphics[width=#2mm,height=#3mm,keepaspectratio]{#1}}
+\begin{document}
+\begin{tikzpicture}[
+  x=1mm,y=1mm,font=\sffamily, every node/.style={inner sep=0pt,outer sep=0pt},
+  frame/.style={draw=outline,line width=.75pt,rounded corners=2mm},
+  heading/.style={font=\sffamily\bfseries\sz{12}},
+  subhead/.style={font=\sffamily\bfseries\sz{10}},
+  package/.style={draw=black!75,fill=packagegray,line width=.46pt},
+  driver/.style={draw=black!80,fill=white,line width=.46pt,minimum width=32mm,
+    minimum height=5.8mm,font=\sffamily\sz{10.3}},
+  link/.style={draw=black!90,line width=.56pt},
+  arrow/.style={link,-{Triangle[length=1.85mm,width=1.28mm]}},
+  wirelabel/.style={fill=platform,inner xsep=.45mm,font=\sffamily\sz{9}},
+  topicbox/.style={draw=outline,line width=.48pt,fill=message},
+  devname/.style={font=\sffamily\bfseries\sz{10.5}}
+]
+% Platform and its two physical domains.
+\draw[frame,fill=platform,rounded corners=3.6mm] (0,0) rectangle (216,117);
+\node[font=\sffamily\bfseries\sz{18}] at (108,111.5) {Сенсорная система робота «Сириус»};
+\draw[frame,fill=white] (4,4) rectangle (42,104.8);
+\draw[frame,fill=white] (54,4) rectangle (212,104.8);
+\node[heading] at (23,99.5) {Оборудование};
+\node[heading,anchor=west] at (58,99.5) {Raspberry Pi 5};
+\node[heading,anchor=east] at (208,99.5) {ROS 2 Jazzy};
+\draw[draw=moduleblue!65,line width=.5pt] (58,95) -- (208,95);
+\node[subhead,anchor=west] at (58,90.5) {Пакеты и узлы};
+\node[subhead,anchor=west] at (111,90.5) {Топики};
+\node[subhead] at (192.5,90.5) {Подписчик};
+
+% Vendor illustrations for the two unidentified boards carry the same note marker.
+\node at (23,72.5) {\img{d435i.jpg}{33}{15}};
+\node[devname] at (23,61.4) {RealSense D435i};
+\node at (23,43) {\img{elrs-example.jpg}{25}{20}};
+\node[devname] at (23,29.8) {RC-приёмник ELRS*};
+\node at (23,17.8) {\img{gnss-example.jpg}{19}{17}};
+\node[devname] at (23,6.7) {GNSS и компас*};
+
+% Each grey enclosure is an installed ROS package, with its nodes inside.
+\draw[package] (57.5,62.6) rectangle (95.7,77.7);
+\node[subhead] at (76.6,74.6) {\id{realsense2_camera}};
+\node[driver] (camera) at (76.6,67.8) {\id{/camera/camera}};
+\draw[package] (57.5,31.8) rectangle (95.7,46.9);
+\node[subhead] at (76.6,43.8) {\id{sirius_rc}};
+\node[driver] (rc) at (76.6,37) {\id{/crsf_reader_node}};
+\draw[package] (57.5,5.5) rectangle (95.7,28.4);
+\node[subhead] at (76.6,25.5) {\id{sirius_sensors}};
+\node[driver] (gnss) at (76.6,19) {\id{/gnss_node}};
+\node[driver] (mag) at (76.6,10.8) {\id{/qmc5883l_node}};
+
+% The physical bus labels sit on the blue strip between the two white panels.
+\newcommand{\bus}[3]{\draw[arrow] (42,#1) -- (#2.west);
+  \node[wirelabel] at (48,{#1+1.9}) {#3};}
+\bus{67.8}{camera}{USB 3}
+\bus{37}{rc}{UART0}
+\bus{19}{gnss}{UART4}
+\bus{10.8}{mag}{I²C-1}
+
+% A single namespace prefix applies to the four suffixes enclosed by the dashed line.
+\draw[scopeRed,line width=.65pt,rounded corners=1.4mm,dash pattern=on 2.3mm off 1.2mm]
+  (106,49) rectangle (169.8,85.8);
+\node[fill=white,text=scopeRed,inner xsep=1.3mm,font=\sffamily\bfseries\sz{9.6}]
+  at (137.9,85.8) {\id{/camera/camera/}};
+\newcommand{\topicrow}[2]{%
+  \draw[topicbox] (109,{#1-2.9}) rectangle (166.8,{#1+2.9});
+  \node[anchor=west,font=\sffamily\sz{10.3}] at (110.7,#1) {\id{#2}};}
+\topicrow{79.8}{color/image_raw}
+\topicrow{71.6}{depth/image_rect_raw}
+\topicrow{63.4}{aligned_depth_to_color/image_raw}
+\topicrow{55.2}{imu}
+\topicrow{37}{/rc/state}
+\topicrow{19}{/sensors/gnss/fix}
+\topicrow{10.8}{/sensors/mag}
+
+\draw[link] (camera.east) -- (100,67.8);
+\draw[link] (100,55.2) -- (100,79.8);
+\foreach \y in {79.8,71.6,63.4,55.2}{\draw[arrow] (100,\y) -- (109,\y);}
+\foreach \y in {71.6,67.8,63.4}{\fill (100,\y) circle (.38mm);}
+\draw[arrow] (rc.east) -- (109,37);
+\draw[arrow] (gnss.east) -- (109,19);
+\draw[arrow] (mag.east) -- (109,10.8);
+
+% The only two observed RViz subscriptions terminate at their actual displayed frames.
+\draw[package] (179,42.9) rectangle (206,86.1);
+\node[subhead] at (192.5,83.1) {\id{/rviz}};
+\node (rgb) at (192.5,71.8) {\img{rviz-rgb.png}{22.3}{16.7}};
+\node (depth) at (192.5,52.5) {\img{rviz-depth.png}{22.3}{16.7}};
+\draw[draw=black!75,line width=.35pt] (rgb.south west) rectangle (rgb.north east);
+\draw[draw=black!75,line width=.35pt] (depth.south west) rectangle (depth.north east);
+\draw[arrow] (166.8,79.8) -- (175.8,79.8) |- (rgb.west);
+\draw[arrow] (166.8,71.6) -- (172.4,71.6) |- (depth.west);
+
+% The board photograph identifies the host; it is outside the subscriber enclosure.
+\node at (192.5,23.8) {\img{pi5.jpg}{26.8}{18}};
+\node[font=\sffamily\sz{8.8}] at (192.5,11.8) {Плата Raspberry Pi 5};
+
+\node[anchor=west,font=\rmfamily\sz{10.3}] at (1,-4.4)
+  {Рис.~1. Публикация данных датчиков и подписки RViz. Цветной кадр и карта глубины взяты со стенда 19.11.2026.};
+\node[anchor=west,font=\rmfamily\sz{9.1}] at (1,-9.0)
+  {* RC- и GNSS-платы показаны на примере модулей \href{https://geprc.com/}{GEPRC}. Маркировка плат на стенде не подтверждена.};
+\node[anchor=west,font=\rmfamily\sz{8.5},text=black!78] at (1,-13.1)
+  {Оформление по
+   \href{https://doi.org/10.3390/s25103026}{Abaza (рис.~3)},
+   \href{https://arxiv.org/pdf/2007.11898\#page=5}{Campos и др. (рис.~1)} и
+   \href{https://arxiv.org/pdf/1708.03852\#page=3}{Qin и др. (рис.~2)}.
+   Камера — \href{https://www.realsenseai.com/products/depth-camera-d435i/}{RealSense}.
+   Фото платы — \href{https://www.raspberrypi.com/documentation/computers/sbcs.html}{Raspberry Pi Ltd}
+   (\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}).};
+\end{tikzpicture}
+\end{document}

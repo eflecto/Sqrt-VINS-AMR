@@ -1,0 +1,31 @@
+{
+  "stem": "d435i-20261123-133156-993227",
+  "clock": {
+    "offset_ms": -14,
+    "basis": "same-device prior; insufficient rotation in 5-second capture"
+  },
+  "source_db3": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-133156-993227.db3",
+  "source_span_s": 4.981588,
+  "bag": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/results/d435i-20261123-133156-993227/stereo-imu",
+  "n": 83,
+  "profile": "init-2s",
+  "logdir": "/home/sirius_robot/sqrtvins_ws/replay-20261123-160031-tMOU",
+  "finite": true,
+  "monotonic": true,
+  "span_s": 2.7330000400000003,
+  "end_m": [
+    -0.0028514669684227556,
+    -0.0039948737976374105,
+    0.00065060067390732
+  ],
+  "end_distance_m": 0.0049510768291296655,
+  "max_abs_xyz_m": [
+    0.008904065151000395,
+    0.006138349810498767,
+    0.0028751592890330357
+  ],
+  "path_length_m": 0.04150171980617121,
+  "max_step_m": 0.009772568717686635,
+  "max_output_gap_s": 0.035000086,
+  "pose_rate_hz": 30.003658543671296
+}

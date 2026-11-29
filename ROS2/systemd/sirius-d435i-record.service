@@ -1,0 +1,13 @@
+[Unit]
+Description=Sirius D435i stereo and IMU field recorder
+
+[Service]
+Type=exec
+ExecStart=/bin/bash -c 'source /opt/ros/jazzy/setup.bash && exec /usr/bin/python3 "%h/bin/sirius-record" _boot'
+Restart=on-failure
+RestartSec=4
+KillMode=mixed
+TimeoutStopSec=120
+
+[Install]
+WantedBy=default.target

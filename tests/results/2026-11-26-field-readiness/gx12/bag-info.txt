@@ -1,0 +1,30 @@
+
+Files:             stereo-imu_0.mcap
+                   stereo-imu_1.mcap
+Bag size:          441.6 MiB
+Storage id:        mcap
+ROS Distro:        jazzy
+Duration:          24.664381979s
+Start:             Nov 26 2026 23:56:11.837372963 (1795726571.837372963)
+End:               Nov 26 2026 23:56:36.501754942 (1795726596.501754942)
+Messages:          22350
+Topic information: Topic: /camera/camera/accel/imu_info | Type: realsense2_camera_msgs/msg/IMUInfo | Count: 1 | Serialization Format: cdr
+                   Topic: /camera/camera/accel/metadata | Type: realsense2_camera_msgs/msg/Metadata | Count: 1534 | Serialization Format: cdr
+                   Topic: /camera/camera/accel/sample | Type: sensor_msgs/msg/Imu | Count: 1534 | Serialization Format: cdr
+                   Topic: /camera/camera/extrinsics/depth_to_accel | Type: realsense2_camera_msgs/msg/Extrinsics | Count: 1 | Serialization Format: cdr
+                   Topic: /camera/camera/extrinsics/depth_to_gyro | Type: realsense2_camera_msgs/msg/Extrinsics | Count: 1 | Serialization Format: cdr
+                   Topic: /camera/camera/extrinsics/depth_to_infra1 | Type: realsense2_camera_msgs/msg/Extrinsics | Count: 1 | Serialization Format: cdr
+                   Topic: /camera/camera/extrinsics/depth_to_infra2 | Type: realsense2_camera_msgs/msg/Extrinsics | Count: 1 | Serialization Format: cdr
+                   Topic: /camera/camera/gyro/imu_info | Type: realsense2_camera_msgs/msg/IMUInfo | Count: 1 | Serialization Format: cdr
+                   Topic: /camera/camera/gyro/metadata | Type: realsense2_camera_msgs/msg/Metadata | Count: 4945 | Serialization Format: cdr
+                   Topic: /camera/camera/gyro/sample | Type: sensor_msgs/msg/Imu | Count: 4945 | Serialization Format: cdr
+                   Topic: /camera/camera/imu | Type: sensor_msgs/msg/Imu | Count: 4945 | Serialization Format: cdr
+                   Topic: /camera/camera/infra1/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 740 | Serialization Format: cdr
+                   Topic: /camera/camera/infra1/image_rect_raw | Type: sensor_msgs/msg/Image | Count: 740 | Serialization Format: cdr
+                   Topic: /camera/camera/infra1/metadata | Type: realsense2_camera_msgs/msg/Metadata | Count: 740 | Serialization Format: cdr
+                   Topic: /camera/camera/infra2/camera_info | Type: sensor_msgs/msg/CameraInfo | Count: 740 | Serialization Format: cdr
+                   Topic: /camera/camera/infra2/image_rect_raw | Type: sensor_msgs/msg/Image | Count: 740 | Serialization Format: cdr
+                   Topic: /camera/camera/infra2/metadata | Type: realsense2_camera_msgs/msg/Metadata | Count: 740 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+Service:           0
+Service information: 

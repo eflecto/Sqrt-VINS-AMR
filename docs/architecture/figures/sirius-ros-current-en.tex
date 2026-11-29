@@ -1,0 +1,93 @@
+% Current implementation and offline prototype, 26 Nov 2026.
+% Compile in this directory with tectonic. Photographs as in sensor-images/SOURCES.md.
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage{fontspec,graphicx}
+\usetikzlibrary{arrows.meta}
+\IfFontExistsTF{Montserrat}{\setsansfont{Montserrat}}{\setsansfont{DejaVu Sans}}
+\definecolor{ink}{HTML}{18333B}
+\definecolor{teal}{HTML}{00A99E}
+\definecolor{edge}{HTML}{8DBAB8}
+\definecolor{pale}{HTML}{E8F6F4}
+\definecolor{muted}{HTML}{48636B}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={font=\sffamily,text=ink,inner sep=0pt,align=center},
+ title/.style={font=\sffamily\bfseries\fontsize{11}{12}\selectfont},
+ label/.style={font=\sffamily\fontsize{8.4}{10}\selectfont},
+ small/.style={font=\sffamily\fontsize{7.6}{9}\selectfont,text=muted},
+ block/.style={draw=edge,fill=white,rounded corners=1mm,line width=.55pt},
+ device/.style={block,fill=pale},
+ arr/.style={draw=teal,line width=.8pt,-{Stealth[length=2mm,width=1.5mm]}}]
+\draw[draw=edge,fill=white,rounded corners=3mm] (0,0) rectangle (260,137);
+\node[title,anchor=west] at (3,132) {Sensor system and processing on Raspberry Pi 5};
+\node[title,anchor=east,text=teal] at (257,132) {ROS 2 Jazzy};
+\draw[edge] (3,128) -- (257,128);
+\node[title,anchor=west] at (4,122) {Hardware};
+\node[title,anchor=west] at (63,122) {Sources and nodes};
+\node[title,anchor=west] at (128,122) {Processing};
+\node[title,anchor=west] at (202,122) {Output};
+
+\draw[device] (3,89) rectangle (54,116);
+\node at (17,103) {\includegraphics[width=23mm,height=11mm,keepaspectratio]{sensor-images/d435i.jpg}};
+\node[title,anchor=west] at (29,108) {D435i};
+\node[small,anchor=west] at (29,101) {stereo 30 Hz};
+\node[small,anchor=west] at (29,96) {IMU};
+\draw[block] (63,99) rectangle (117,114);
+\node[title] at (90,108.5) {realsense2\_camera};
+\node[small] at (90,103) {stereo · IMU · depth};
+\draw[block] (128,99) rectangle (191,114);
+\node[title] at (159.5,108.5) {\(\sqrt{\mathrm{VINS}}\)};
+\node[small] at (159.5,103) {camera pose · stereo + IMU};
+\draw[block] (202,99) rectangle (257,114);
+\node[title] at (229.5,108.5) {Camera pose};
+\node[small] at (229.5,103) {offline estimate};
+\draw[arr] (54,106) -- (63,106);
+\draw[arr] (117,106) -- (128,106);
+\draw[arr] (191,106) -- (202,106);
+\draw[block] (63,76) rectangle (117,91);
+\node[title] at (90,85.5) {person\_tracker\_node};
+\node[small] at (90,80) {YOLO / 3 frames · KCF · OSNet};
+\draw[block] (128,76) rectangle (191,91);
+\node[title] at (159.5,85.5) {Target and depth};
+\node[small] at (159.5,80) {stereo / depth};
+\draw[block] (202,76) rectangle (257,91);
+\node[title] at (229.5,85.5) {Leader path};
+\node[small] at (229.5,80) {offline prototype};
+\draw[arr] (54,96) -- (58,96) -- (58,83.5) -- (63,83.5);
+\draw[arr] (117,83.5) -- (128,83.5);
+\draw[arr] (191,83.5) -- (202,83.5);
+\draw[arr] (196,106) -- (196,94) -- (159.5,94) -- (159.5,91);
+\node[small] at (90,72) {/perception/target\_2d};
+
+\draw[device] (3,47) rectangle (54,65);
+\node at (14,56) {\includegraphics[width=15mm,height=13mm,keepaspectratio]{sensor-images/elrs-example.jpg}};
+\node[title,anchor=west] at (26,58) {ELRS};
+\node[small,anchor=west] at (26,52) {CRSF / UART0};
+\draw[block] (63,47) rectangle (117,65);
+\node[title] at (90,58) {crsf\_reader\_node};
+\node[small] at (90,52) {/rc/state};
+\draw[block] (128,47) rectangle (191,65);
+\node[title] at (159.5,58) {motor\_uart\_node};
+\node[small] at (159.5,52) {RC → left/right commands};
+\draw[block] (202,47) rectangle (257,65);
+\node[title] at (229.5,58) {G2 / G3 boards};
+\node[small] at (229.5,52) {USB–UART · motors};
+\draw[arr] (54,56) -- (63,56);
+\draw[arr] (117,56) -- (128,56);
+\draw[arr] (191,56) -- (202,56);
+
+\draw[device] (3,20) rectangle (54,39);
+\node at (14,29.5) {\includegraphics[width=14mm,height=14mm,keepaspectratio]{sensor-images/gnss-example.jpg}};
+\node[label,anchor=west] at (26,32) {GNSS + compass};
+\node[small,anchor=west] at (26,26) {UART4 / I²C};
+\draw[block] (63,20) rectangle (117,39);
+\node[title] at (90,32) {sirius\_sensors};
+\node[small] at (90,26) {gnss\_node · qmc5883l\_node};
+\draw[block] (128,20) rectangle (257,39);
+\node[title] at (192.5,32) {/sensors/gnss/fix  ·  /sensors/mag};
+\node[small] at (192.5,26) {sensor data for navigation and visualisation};
+\draw[arr] (54,29.5) -- (63,29.5);
+\draw[arr] (117,29.5) -- (128,29.5);
+\node[small,anchor=west] at (4,11) {Following: target path tested offline. Path execution and mode selection require integration.};
+\node[small,anchor=west] at (4,5) {Receiver and GNSS photos are illustrative; exact board markings are unconfirmed.};
+\end{tikzpicture}
+\end{document}

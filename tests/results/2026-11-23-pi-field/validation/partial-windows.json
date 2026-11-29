@@ -1,0 +1,107 @@
+[
+  {
+    "reason": "quarter 1 peak vertical",
+    "pair": [
+      1795452731.4141374,
+      1795452731.9142668
+    ]
+  },
+  {
+    "reason": "quarter 1 peak speed",
+    "pair": [
+      1795452743.984032,
+      1795452744.484162
+    ]
+  },
+  {
+    "reason": "quarter 1 middle timestamp",
+    "pair": [
+      1795452710.7088206,
+      1795452711.2089503
+    ]
+  },
+  {
+    "reason": "quarter 2 peak vertical",
+    "pair": [
+      1795452803.2991643,
+      1795452803.7992916
+    ]
+  },
+  {
+    "reason": "quarter 2 peak speed",
+    "pair": [
+      1795452856.4126754,
+      1795452856.912804
+    ]
+  },
+  {
+    "reason": "quarter 2 middle timestamp",
+    "pair": [
+      1795452816.7692451,
+      1795452817.26937
+    ]
+  },
+  {
+    "reason": "quarter 3 peak vertical",
+    "pair": [
+      1795452960.5055785,
+      1795452961.0057037
+    ]
+  },
+  {
+    "reason": "quarter 3 peak speed",
+    "pair": [
+      1795452913.0269663,
+      1795452913.5270917
+    ]
+  },
+  {
+    "reason": "quarter 3 middle timestamp",
+    "pair": [
+      1795452922.796118,
+      1795452923.2962384
+    ]
+  },
+  {
+    "reason": "quarter 4 peak vertical",
+    "pair": [
+      1795452991.280017,
+      1795452991.7801392
+    ]
+  },
+  {
+    "reason": "quarter 4 peak speed",
+    "pair": [
+      1795452979.310337,
+      1795452979.8104618
+    ]
+  },
+  {
+    "reason": "quarter 4 middle timestamp",
+    "pair": [
+      1795453029.119291,
+      1795453029.619364
+    ]
+  },
+  {
+    "reason": "start/end overlap check",
+    "pair": [
+      1795452661.2624912,
+      1795453082.1612465
+    ]
+  },
+  {
+    "reason": "one second before lowest z",
+    "pair": [
+      1795452961.272439,
+      1795452962.2393503
+    ]
+  },
+  {
+    "reason": "one second before highest z",
+    "pair": [
+      1795452905.0916328,
+      1795452906.0585396
+    ]
+  }
+]

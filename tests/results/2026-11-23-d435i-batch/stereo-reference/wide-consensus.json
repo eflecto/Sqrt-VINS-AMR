@@ -1,0 +1,189 @@
+[
+  {
+    "segments": [
+      9,
+      10
+    ],
+    "total_pairs": 12,
+    "consensus_pairs": 12,
+    "translation_scatter_med_p95_m": [
+      0.035906381375314864,
+      0.06630836288454697
+    ],
+    "rotation_scatter_med_p95_deg": [
+      0.46778533735340333,
+      0.7875766951299306
+    ],
+    "retained_anchors": 6
+  },
+  {
+    "segments": [
+      28,
+      29
+    ],
+    "total_pairs": 28,
+    "consensus_pairs": 28,
+    "translation_scatter_med_p95_m": [
+      0.007665833546803217,
+      0.04292756831911702
+    ],
+    "rotation_scatter_med_p95_deg": [
+      0.15905161581193783,
+      0.41106032357094985
+    ],
+    "retained_anchors": 6
+  },
+  {
+    "segments": [
+      6,
+      7
+    ],
+    "total_pairs": 7,
+    "consensus_pairs": 7,
+    "translation_scatter_med_p95_m": [
+      0.005132395534946598,
+      0.0520443462494904
+    ],
+    "rotation_scatter_med_p95_deg": [
+      0.041289744455636025,
+      0.5797601143079859
+    ],
+    "retained_anchors": 4
+  },
+  {
+    "segments": [
+      12,
+      13
+    ],
+    "total_pairs": 18,
+    "consensus_pairs": 18,
+    "translation_scatter_med_p95_m": [
+      0.02133875233690763,
+      0.08025822104196734
+    ],
+    "rotation_scatter_med_p95_deg": [
+      0.292863892390799,
+      0.7697035340941234
+    ],
+    "retained_anchors": 5
+  },
+  {
+    "segments": [
+      8,
+      9
+    ],
+    "total_pairs": 10,
+    "consensus_pairs": 5,
+    "translation_scatter_med_p95_m": [
+      0.04126793499007644,
+      0.05057412219515301
+    ],
+    "rotation_scatter_med_p95_deg": [
+      0.485252204016369,
+      0.5890267380968922
+    ],
+    "retained_anchors": 2
+  },
+  {
+    "segments": [
+      3,
+      4
+    ],
+    "total_pairs": 16,
+    "consensus_pairs": 16,
+    "translation_scatter_med_p95_m": [
+      0.006443670528161196,
+      0.012672714112401416
+    ],
+    "rotation_scatter_med_p95_deg": [
+      0.23820995796602235,
+      0.39579335952600053
+    ],
+    "retained_anchors": 6
+  },
+  {
+    "segments": [
+      7,
+      8
+    ],
+    "total_pairs": 3,
+    "consensus_pairs": 3,
+    "translation_scatter_med_p95_m": [
+      0.00873331263460807,
+      0.014366987445339255
+    ],
+    "rotation_scatter_med_p95_deg": [
+      0.14465277899089804,
+      0.17272146376549
+    ],
+    "retained_anchors": 2
+  },
+  {
+    "segments": [
+      14,
+      15
+    ],
+    "total_pairs": 6,
+    "consensus_pairs": 6,
+    "translation_scatter_med_p95_m": [
+      0.017724193090161905,
+      0.037915378712023065
+    ],
+    "rotation_scatter_med_p95_deg": [
+      0.22611604766198928,
+      0.4910099835740467
+    ],
+    "retained_anchors": 4
+  },
+  {
+    "segments": [
+      27,
+      28
+    ],
+    "total_pairs": 4,
+    "consensus_pairs": 4,
+    "translation_scatter_med_p95_m": [
+      0.0141131740964563,
+      0.029091566195896198
+    ],
+    "rotation_scatter_med_p95_deg": [
+      0.11065323876667506,
+      0.31732967992449296
+    ],
+    "retained_anchors": 2
+  },
+  {
+    "segments": [
+      10,
+      12
+    ],
+    "total_pairs": 3,
+    "consensus_pairs": 3,
+    "translation_scatter_med_p95_m": [
+      0.05580085305126088,
+      0.059352456068965435
+    ],
+    "rotation_scatter_med_p95_deg": [
+      0.5882339015937672,
+      0.6461639961941641
+    ],
+    "retained_anchors": 2
+  },
+  {
+    "segments": [
+      17,
+      18
+    ],
+    "total_pairs": 6,
+    "consensus_pairs": 6,
+    "translation_scatter_med_p95_m": [
+      0.012904671072777669,
+      0.031235887293092183
+    ],
+    "rotation_scatter_med_p95_deg": [
+      0.11575861205826629,
+      0.30091095295207476
+    ],
+    "retained_anchors": 1
+  }
+]

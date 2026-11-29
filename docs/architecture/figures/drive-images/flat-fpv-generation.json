@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-25",
+  "tool": "Built-in image_gen.imagegen",
+  "style": "Flat scientific illustration; white background",
+  "outputs": {
+    "hardware": {
+      "file": "../sirius-hardware-flat-fpv-g2-g2-g3.png",
+      "generated_from": "exec-cdf61a4e-e165-48df-a943-117ed7306a76.png",
+      "prompt": "Use case: precise-object-edit. Make a very small wiring and text correction to this EXACT flat top-down robot hardware figure. Keep all hardware positions, shapes, existing six identical wheels, Raspberry Pi active cooler, true ORTHOGRAPHIC OVERHEAD FPV transmitter (square flat top and two parallel antennas), GNSS pin orientation, camera and sensor wiring, colors, fonts, background, framing and legend unchanged.\n1. The three motor boards are MODELS G2, G2, G3. Replace ONLY the left board's text \"G1\" with \"G2\". Middle stays \"G2\", right stays \"G3\". There must be no G1.\n2. Correct the three USB-to-UART serial connections. Currently each adapter has a downward blue arrow PLUS a separate blue arrow from its UART label. Eliminate this duplicated, disconnected label arrow. Each adapter must have EXACTLY ONE continuous blue connection from its own bottom yellow pin header to its own motor board, with a single label \"UART\" adjacent to that very connection. Label is TEXT only and cannot originate another arrow. No separate second wire from label to board. For clarity, one short blue elbow starts at the bottom of the USB-UART adapter, runs a little right, then down into the upper PCB edge; the one small \"UART\" label is beside this elbow. Ensure wire avoids capacitors/label occlusion. Blue UART must not stop in empty space.\n3. On the opposite side each adapter's metal USB plug remains connected by the existing teal USB line to the USB hub. Preserve the chain Pi USB -> USB hub -> THREE USB adapters (USB side), then each adapter -> its motor board (UART side). NO blue UART link from the hub, NO USB line into a motor board, NO extra anonymous UART arrows.\n4. Preserve labels \"USB–UART 1\", \"USB–UART 2\", \"USB–UART 3\" as adapter names, and all other labels exactly. Preserve six independent gray phase/Hall motor connections as before and \"Компоновка условная\".\nNo new technical details, no redrawing of whole scene, no perspective, no isometric objects.",
+      "base": "exec-b8efddb0-ed42-4154-a224-d8e197e7bd68.png"
+    },
+    "operator": {
+      "file": "../sirius-operator-flat-walksnail-gx12.png",
+      "generated_from": "exec-064964a3-84db-4f99-801d-1a72b19aad61.png",
+      "prompt": "Use case: precise-object-edit.\nEdit image 1, the isolated illustrated operator, keeping the same person, flat illustration style, teal jacket, gray cargo pants, Walksnail goggles, full-body portrait composition, white background and no text.\nONLY correct the physically BACKWARD radio holding. The controller is STILL rotated backwards in image 1: the screen is closest to his abdomen and the joysticks face outward. It must be turned 180 degrees in its own upper control plane so the STICKS are on the edge NEAR his abdomen and the SCREEN is on the edge FAR from his abdomen. This is essential.\nFor unambiguous correct geometry, change the operator pose to a true LEFT-FACING SIDE PROFILE (head, chest, feet all facing left). His chest faces the LEFT edge of the picture. His forearms extend toward LEFT. He holds the controller nearly horizontal in front of his waist, like a tray, the two stick tips pointing vertically UP. BOTH thumbs rest on the UPWARD-facing sticks nearest his body. Four fingers support its UNDERSIDE. Natural comfortable wrists. The screen and shoulder switches occupy the far LEFT end of the radio, the end farther away from his body. The controller lower palm grip edge is at RIGHT closest to his abdomen. From our side camera viewpoint, show mainly the controller's thin SIDE and UNDERSIDE, only a very foreshortened sliver of the top controls; hide the screen face if necessary. Never show a front-on product-photo control panel facing the viewer. The carry handle belongs at the FAR edge, not on the near lower edge.\nImage 2 is the official GX12 reference to understand device geometry, NOT an instruction to paste its front face. Image 3 is the correct Walksnail Avatar HD X reference; preserve the refined black casing, red accents, corner antenna stubs and strap, in side view. Clean restrained flat scientific illustration, no robot, no captions, no extra devices or arrows, no other people.",
+      "base": "exec-89d50509-ecc6-49e4-af70-827e2620112b.png",
+      "initial_prompt": "Use case: precise-object-edit. Asset: standalone flat scientific illustration for a Russian robotics presentation.\nInput image 1 is the EDIT TARGET for the existing male operator's style, clothing and identity. Images 2 and 3 are product references for Walksnail Avatar HD X goggles and RadioMaster GX12 respectively.\nExtract/recompose ONLY the standing operator as a clean full-body isolated illustration on a plain white background, portrait canvas. Completely remove the robot, radio arrows, radio-wave icons and all captions from image 1. Only one person wearing goggles and holding one radio, no other scene elements, NO TEXT.\nRetain his teal zip jacket, gray cargo trousers, dark shoes and brown hair, same restrained flat scientific vector-like aesthetic with crisp outlines and a few solid tonal planes. Face/body three-quarter side view looking left, full head and shoes visible with generous margins.\nCRITICAL CORRECTION: he holds the radio naturally in both hands at waist/stomach height, elbows comfortably bent. Rotate the entire controller so its CONTROL FACE points UPWARD and slightly BACK toward HIS face, NOT vertically toward the viewer. It is like holding a small horizontal tray, screen at the far edge away from his abdomen, bottom edge closest to abdomen. Both thumbs rest on the two control sticks, remaining fingers support the rear/underside and side grips. The visible perspective should show primarily the side and partial foreshortened top of the controller; allow hands to occlude parts naturally. The control surface is an oblique upward-facing plane. Do not paste the product reference front-on, do not turn his hands backward, no extra fingers.\nRepresent the distinctive GX12 body, upper screen, two recessed circular gimbals, metal shoulder switches and carry handle with simplified accurate geometry in that corrected orientation.\nMake goggles slightly more realistic and anatomically fitted than before, faithfully reflecting image 2: charcoal black angular wide body, two front dark rectangular panels each with a thin red lower accent, raised central bridge, vented top with knobs, corner mounted short antenna stubs tilted diagonally, broad black fabric head strap wrapping behind his head. Show correct contact at eyes/nose and strap tension. Product detailing can be richer than clothes but stay an illustration, no photoreal collage, no arbitrary VR headset. No text or logos needed.\nPreserve a publication-ready flat clean style, no glossy realism, no gradients, no floor shadows. White background."
+    }
+  },
+  "user_confirmed": [
+    "Two motor boards are model G2 and one is model G3; model labels are not board indices.",
+    "FPV camera/transmitter and Walksnail goggles are to be illustrated; user reports Pi-UART connection.",
+    "Standalone operator only, no robot in operator illustration.",
+    "FPV transmitter must be shown strictly from above in hardware illustration."
+  ],
+  "corrections": [
+    "Removed three spurious UART-label arrows; kept a single adapter-to-controller connection per board.",
+    "Radio held nearly horizontal in side view, controls upward, stick edge near operator; no outward-facing product-photo panel.",
+    "Goggles appearance based on user Walksnail Avatar HD X photo."
+  ],
+  "limits": [
+    "Component placement and pin termination are schematic, not a physical pinout.",
+    "FPV UART protocol and on-robot operation not verified in this artwork task.",
+    "Board drawings remain schematic based on supplied reference; no pinout interchangeability implied.",
+    "GNSS and receiver images are schematic examples; exact installed models not established here."
+  ],
+  "references": [
+    {
+      "file": "fpv-goggles-user-reference.png",
+      "source": "User supplied Walksnail Avatar HD X image"
+    },
+    {
+      "file": "gx12-official-reference.jpg",
+      "source": "https://radiomasterrc.com/products/gx12-dual-band-gemini-x-radio-controller"
+    },
+    {
+      "file": "fpv-kit-user-reference.png",
+      "source": "User supplied FPV kit image"
+    },
+    {
+      "file": "g3-board-user-reference.png",
+      "source": "User supplied controller reference; latest user correction specifies G2/G2/G3 model mix"
+    },
+    {
+      "file": "usb-uart-user-reference.png",
+      "source": "User supplied USB UART adapter photo"
+    }
+  ],
+  "technical_reference": "https://www.caddxfpv.com/blogs/news/walksnail-avatar-hd-pro-review"
+}

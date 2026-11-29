@@ -1,0 +1,399 @@
+{
+  "ondemand": {
+    "median_seconds_35": 5.964600000000001,
+    "median_of_yolo_medians_35": 330.1,
+    "median_of_kcf_medians_35": 26.45,
+    "peak_short_frame_temperature": 46.3,
+    "clocks": [
+      "1800000",
+      "1900000",
+      "2000000",
+      "2100000",
+      "2400000"
+    ],
+    "throttled": [
+      "0"
+    ],
+    "runs": [
+      {
+        "name": "short-1",
+        "returncode": 0,
+        "frames": 35,
+        "wall_seconds_including_load": 14.207019704000004,
+        "processing_seconds": 5.7810999999999995,
+        "video_seconds": 2.268451416,
+        "peak_frame_temperature": 44.1,
+        "sources": {
+          "NONE": 15,
+          "YOLO": 4,
+          "KCF": 16
+        },
+        "states": {
+          "TRACKING": 20,
+          "SEARCHING": 15
+        },
+        "median_ms": {
+          "YOLO": 297.45,
+          "KCF": 29.35
+        },
+        "p95_ms": {
+          "YOLO": 943.8449999999997,
+          "KCF": 100.9
+        },
+        "tracking_seconds": 2.6681999999999997,
+        "tracking_fps": 7.4956899782625,
+        "first_lost": null
+      },
+      {
+        "name": "short-2",
+        "returncode": 0,
+        "frames": 35,
+        "wall_seconds_including_load": 8.058664733,
+        "processing_seconds": 5.964600000000001,
+        "video_seconds": 2.268451416,
+        "peak_frame_temperature": 46.3,
+        "sources": {
+          "NONE": 15,
+          "YOLO": 4,
+          "KCF": 16
+        },
+        "states": {
+          "TRACKING": 20,
+          "SEARCHING": 15
+        },
+        "median_ms": {
+          "YOLO": 371.35,
+          "KCF": 26.45
+        },
+        "p95_ms": {
+          "YOLO": 949.6999999999998,
+          "KCF": 60.400000000000006
+        },
+        "tracking_seconds": 2.6574,
+        "tracking_fps": 7.526153383005946,
+        "first_lost": null
+      },
+      {
+        "name": "short-3",
+        "returncode": 0,
+        "frames": 35,
+        "wall_seconds_including_load": 8.246090103,
+        "processing_seconds": 5.9802,
+        "video_seconds": 2.268451416,
+        "peak_frame_temperature": 45.75,
+        "sources": {
+          "NONE": 15,
+          "YOLO": 4,
+          "KCF": 16
+        },
+        "states": {
+          "TRACKING": 20,
+          "SEARCHING": 15
+        },
+        "median_ms": {
+          "YOLO": 330.1,
+          "KCF": 25.75
+        },
+        "p95_ms": {
+          "YOLO": 980.4599999999998,
+          "KCF": 59.725
+        },
+        "tracking_seconds": 2.5708,
+        "tracking_fps": 7.779679477205539,
+        "first_lost": null
+      },
+      {
+        "name": "full-1",
+        "returncode": 0,
+        "frames": 183,
+        "wall_seconds_including_load": 15.599165091999993,
+        "processing_seconds": 13.0992,
+        "video_seconds": 12.209657227,
+        "peak_frame_temperature": 48.5,
+        "sources": {
+          "NONE": 78,
+          "YOLO": 21,
+          "KCF": 84
+        },
+        "states": {
+          "LOST": 63,
+          "TRACKING": 105,
+          "SEARCHING": 15
+        },
+        "median_ms": {
+          "YOLO": 306.7,
+          "KCF": 29.05
+        },
+        "p95_ms": {
+          "YOLO": 339.1,
+          "KCF": 61.76499999999999
+        },
+        "tracking_seconds": 9.8811,
+        "tracking_fps": 10.626347269028752,
+        "first_lost": 120
+      },
+      {
+        "name": "full-2",
+        "returncode": 0,
+        "frames": 183,
+        "wall_seconds_including_load": 14.77872394800005,
+        "processing_seconds": 12.3604,
+        "video_seconds": 12.209657227,
+        "peak_frame_temperature": 49.6,
+        "sources": {
+          "NONE": 78,
+          "YOLO": 21,
+          "KCF": 84
+        },
+        "states": {
+          "LOST": 63,
+          "TRACKING": 105,
+          "SEARCHING": 15
+        },
+        "median_ms": {
+          "YOLO": 279.3,
+          "KCF": 26.299999999999997
+        },
+        "p95_ms": {
+          "YOLO": 306.6,
+          "KCF": 60.085
+        },
+        "tracking_seconds": 9.1706,
+        "tracking_fps": 11.449632521318126,
+        "first_lost": 120
+      },
+      {
+        "name": "full-3",
+        "returncode": 0,
+        "frames": 183,
+        "wall_seconds_including_load": 13.500963363999972,
+        "processing_seconds": 11.4884,
+        "video_seconds": 12.209657227,
+        "peak_frame_temperature": 50.7,
+        "sources": {
+          "NONE": 78,
+          "YOLO": 21,
+          "KCF": 84
+        },
+        "states": {
+          "LOST": 63,
+          "TRACKING": 105,
+          "SEARCHING": 15
+        },
+        "median_ms": {
+          "YOLO": 269.1,
+          "KCF": 25.450000000000003
+        },
+        "p95_ms": {
+          "YOLO": 297.6,
+          "KCF": 58.4
+        },
+        "tracking_seconds": 8.738700000000001,
+        "tracking_fps": 12.01551718218957,
+        "first_lost": 120
+      }
+    ],
+    "peak_monitor_temperature": 50.7,
+    "peak_total_temperature": 50.7,
+    "first_35_all_non_timing_fields_match_baseline": true
+  },
+  "performance": {
+    "median_seconds_35": 4.674600000000001,
+    "median_of_yolo_medians_35": 277.0,
+    "median_of_kcf_medians_35": 23.35,
+    "peak_short_frame_temperature": 51.8,
+    "clocks": [
+      "2400000"
+    ],
+    "throttled": [
+      "0"
+    ],
+    "runs": [
+      {
+        "name": "short-1",
+        "returncode": 0,
+        "frames": 35,
+        "wall_seconds_including_load": 6.5314443710000205,
+        "processing_seconds": 4.674600000000001,
+        "video_seconds": 2.268451416,
+        "peak_frame_temperature": 51.25,
+        "sources": {
+          "NONE": 15,
+          "YOLO": 4,
+          "KCF": 16
+        },
+        "states": {
+          "SEARCHING": 15,
+          "TRACKING": 20
+        },
+        "median_ms": {
+          "YOLO": 277.0,
+          "KCF": 23.35
+        },
+        "p95_ms": {
+          "YOLO": 752.0049999999999,
+          "KCF": 57.725
+        },
+        "tracking_seconds": 2.1241999999999996,
+        "tracking_fps": 9.415309292910274,
+        "first_lost": null
+      },
+      {
+        "name": "short-2",
+        "returncode": 0,
+        "frames": 35,
+        "wall_seconds_including_load": 6.730311501000017,
+        "processing_seconds": 4.8591999999999995,
+        "video_seconds": 2.268451416,
+        "peak_frame_temperature": 50.15,
+        "sources": {
+          "NONE": 15,
+          "YOLO": 4,
+          "KCF": 16
+        },
+        "states": {
+          "SEARCHING": 15,
+          "TRACKING": 20
+        },
+        "median_ms": {
+          "YOLO": 289.75,
+          "KCF": 23.35
+        },
+        "p95_ms": {
+          "YOLO": 799.9749999999998,
+          "KCF": 58.0
+        },
+        "tracking_seconds": 2.2211,
+        "tracking_fps": 9.004547296384676,
+        "first_lost": null
+      },
+      {
+        "name": "short-3",
+        "returncode": 0,
+        "frames": 35,
+        "wall_seconds_including_load": 6.527866563000032,
+        "processing_seconds": 4.6554,
+        "video_seconds": 2.268451416,
+        "peak_frame_temperature": 51.8,
+        "sources": {
+          "NONE": 15,
+          "YOLO": 4,
+          "KCF": 16
+        },
+        "states": {
+          "SEARCHING": 15,
+          "TRACKING": 20
+        },
+        "median_ms": {
+          "YOLO": 276.4,
+          "KCF": 23.45
+        },
+        "p95_ms": {
+          "YOLO": 749.8449999999998,
+          "KCF": 57.6
+        },
+        "tracking_seconds": 2.1216,
+        "tracking_fps": 9.42684766214178,
+        "first_lost": null
+      },
+      {
+        "name": "full-1",
+        "returncode": 0,
+        "frames": 183,
+        "wall_seconds_including_load": 13.09916433699999,
+        "processing_seconds": 11.1346,
+        "video_seconds": 12.209657227,
+        "peak_frame_temperature": 54.0,
+        "sources": {
+          "NONE": 78,
+          "YOLO": 21,
+          "KCF": 84
+        },
+        "states": {
+          "LOST": 63,
+          "SEARCHING": 15,
+          "TRACKING": 105
+        },
+        "median_ms": {
+          "YOLO": 255.2,
+          "KCF": 25.4
+        },
+        "p95_ms": {
+          "YOLO": 286.4,
+          "KCF": 58.285
+        },
+        "tracking_seconds": 8.4832,
+        "tracking_fps": 12.377404752923425,
+        "first_lost": 120
+      },
+      {
+        "name": "full-2",
+        "returncode": 0,
+        "frames": 183,
+        "wall_seconds_including_load": 13.706777755000019,
+        "processing_seconds": 11.765799999999999,
+        "video_seconds": 12.209657227,
+        "peak_frame_temperature": 54.55,
+        "sources": {
+          "NONE": 78,
+          "YOLO": 21,
+          "KCF": 84
+        },
+        "states": {
+          "LOST": 63,
+          "SEARCHING": 15,
+          "TRACKING": 105
+        },
+        "median_ms": {
+          "YOLO": 286.1,
+          "KCF": 24.5
+        },
+        "p95_ms": {
+          "YOLO": 315.0,
+          "KCF": 57.3
+        },
+        "tracking_seconds": 9.0328,
+        "tracking_fps": 11.62430254184749,
+        "first_lost": 120
+      },
+      {
+        "name": "full-3",
+        "returncode": 0,
+        "frames": 183,
+        "wall_seconds_including_load": 13.347315809000008,
+        "processing_seconds": 11.4506,
+        "video_seconds": 12.209657227,
+        "peak_frame_temperature": 55.65,
+        "sources": {
+          "NONE": 78,
+          "YOLO": 21,
+          "KCF": 84
+        },
+        "states": {
+          "LOST": 63,
+          "SEARCHING": 15,
+          "TRACKING": 105
+        },
+        "median_ms": {
+          "YOLO": 270.7,
+          "KCF": 25.9
+        },
+        "p95_ms": {
+          "YOLO": 307.2,
+          "KCF": 59.5
+        },
+        "tracking_seconds": 8.8125,
+        "tracking_fps": 11.914893617021276,
+        "first_lost": 120
+      }
+    ],
+    "peak_monitor_temperature": 55.1,
+    "peak_total_temperature": 55.65,
+    "first_35_all_non_timing_fields_match_baseline": true
+  },
+  "baseline": {
+    "seconds_35": 5.4941,
+    "yolo_median": 311.70000000000005,
+    "kcf_median": 23.55
+  }
+}

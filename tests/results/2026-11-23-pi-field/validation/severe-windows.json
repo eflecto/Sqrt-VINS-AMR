@@ -1,0 +1,30 @@
+[
+  {
+    "reason": "quarter 3 peak vertical",
+    "pair": [
+      1795452960.5055785,
+      1795452961.0057037
+    ]
+  },
+  {
+    "reason": "quarter 4 peak vertical",
+    "pair": [
+      1795452991.280017,
+      1795452991.7801392
+    ]
+  },
+  {
+    "reason": "one second before lowest z",
+    "pair": [
+      1795452961.272439,
+      1795452962.2393503
+    ]
+  },
+  {
+    "reason": "one second before highest z",
+    "pair": [
+      1795452905.0916328,
+      1795452906.0585396
+    ]
+  }
+]

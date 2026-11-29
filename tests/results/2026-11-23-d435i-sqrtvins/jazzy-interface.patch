@@ -1,0 +1,78 @@
+diff --git a/ov_srvins/src/initializer/dynamic/DynamicInitializer.cpp b/ov_srvins/src/initializer/dynamic/DynamicInitializer.cpp
+index 8a9ad36..1e573ab 100644
+--- a/ov_srvins/src/initializer/dynamic/DynamicInitializer.cpp
++++ b/ov_srvins/src/initializer/dynamic/DynamicInitializer.cpp
+@@ -27,6 +27,7 @@
+ 
+ 
+ 
++#include <fstream>
+ #include "DynamicInitializer.h"
+ 
+ #include "cpi/CpiV1.h"
+diff --git a/ov_srvins/src/ros/ROS2Visualizer.cpp b/ov_srvins/src/ros/ROS2Visualizer.cpp
+index 491d1ab..1c70fd4 100644
+--- a/ov_srvins/src/ros/ROS2Visualizer.cpp
++++ b/ov_srvins/src/ros/ROS2Visualizer.cpp
+@@ -205,7 +205,7 @@ void ROS2Visualizer::setup_subscribers(
+     _node->declare_parameter<std::string>("topic_camera" + std::to_string(1),
+                                           "/cam" + std::to_string(1) +
+                                               "/image_raw");
+-    _node->get_parameter("topic_camera" + std::to_string(1), cam_topic0);
++    _node->get_parameter("topic_camera" + std::to_string(1), cam_topic1);
+     parser->parse_external("relative_config_imucam", "cam" + std::to_string(0),
+                            "rostopic", cam_topic0);
+     parser->parse_external("relative_config_imucam", "cam" + std::to_string(1),
+diff --git a/ov_srvins/src/ros/ROS2Visualizer.h b/ov_srvins/src/ros/ROS2Visualizer.h
+index f958580..f495941 100644
+--- a/ov_srvins/src/ros/ROS2Visualizer.h
++++ b/ov_srvins/src/ros/ROS2Visualizer.h
+@@ -33,7 +33,7 @@
+ #include <geometry_msgs/msg/pose_stamped.hpp>
+ #include <geometry_msgs/msg/pose_with_covariance_stamped.hpp>
+ #include <geometry_msgs/msg/transform_stamped.hpp>
+-#include <image_transport/image_transport.h>
++#include <image_transport/image_transport.hpp>
+ #include <message_filters/subscriber.h>
+ #include <message_filters/sync_policies/approximate_time.h>
+ #include <message_filters/time_synchronizer.h>
+@@ -50,7 +50,7 @@
+ #include <std_msgs/msg/float64.hpp>
+ #include <tf2/LinearMath/Quaternion.h>
+ #include <tf2/transform_datatypes.h>
+-#include <tf2_geometry_msgs/tf2_geometry_msgs.h>
++#include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
+ #include <tf2_ros/transform_broadcaster.h>
+ 
+ #include <atomic>
+@@ -62,7 +62,7 @@
+ #include <Eigen/Eigen>
+ #include <boost/date_time/posix_time/posix_time.hpp>
+ #include <boost/filesystem.hpp>
+-#include <cv_bridge/cv_bridge.h>
++#include <cv_bridge/cv_bridge.hpp>
+ 
+ namespace ov_core {
+ class YamlParser;
+diff --git a/ov_srvins/src/ros/ROSVisualizerHelper.h b/ov_srvins/src/ros/ROSVisualizerHelper.h
+index cbcecf1..d0d8fe5 100644
+--- a/ov_srvins/src/ros/ROSVisualizerHelper.h
++++ b/ov_srvins/src/ros/ROSVisualizerHelper.h
+@@ -44,7 +44,7 @@
+ #include <sensor_msgs/msg/point_cloud2.hpp>
+ #include <sensor_msgs/point_cloud2_iterator.hpp>
+ #include <tf2/transform_datatypes.h>
+-#include <tf2_geometry_msgs/tf2_geometry_msgs.h>
++#include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
+ #endif
+ 
+ namespace ov_type {
+@@ -119,7 +119,7 @@ public:
+    * @param seconds Time in seconds
+    * @return Return ROS2 header timestamp
+    */
+-  static rclcpp::Time get_time_from_seconds(DataType seconds) {
++  static rclcpp::Time get_time_from_seconds(double seconds) {
+ 
+     // ROS2 time class has no DataType constructor
+     // Extract compatible time from timestamp using ros1 implementation for now

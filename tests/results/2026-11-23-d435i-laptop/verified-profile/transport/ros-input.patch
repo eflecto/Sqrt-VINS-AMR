@@ -1,0 +1,78 @@
+--- a/ov_srvins/src/run_subscribe_msckf.cpp
++++ b/ov_srvins/src/run_subscribe_msckf.cpp
+@@ -89,8 +89,8 @@
+ 
+   // Create our VIO system
+   VioManagerOptions params;
++  params.use_multi_threading_subs = true;
+   params.print_and_load(parser);
+-  params.use_multi_threading_subs = true;
+   sys = std::make_shared<VioManager>(params);
+ #if ROS_AVAILABLE == 1
+   viz = std::make_shared<ROS1Visualizer>(nh, sys);
+--- a/ov_srvins/src/ros/ROS2Visualizer.cpp
++++ b/ov_srvins/src/ros/ROS2Visualizer.cpp
+@@ -187,8 +187,13 @@
+   _node->declare_parameter<std::string>("topic_imu", "/imu0");
+   _node->get_parameter("topic_imu", topic_imu);
+   parser->parse_external("relative_config_imu", "imu0", "rostopic", topic_imu);
++  int imu_queue_depth = 5;
++  parser->parse_config("ros_imu_queue_depth", imu_queue_depth, false);
++  if (imu_queue_depth < 1) throw std::invalid_argument("ros_imu_queue_depth must be positive");
++  auto imu_qos = rclcpp::SensorDataQoS();
++  imu_qos.keep_last(imu_queue_depth);
+   sub_imu = _node->create_subscription<sensor_msgs::msg::Imu>(
+-      topic_imu, rclcpp::SensorDataQoS(),
++      topic_imu, imu_qos,
+       std::bind(&ROS2Visualizer::callback_inertial, this,
+                 std::placeholders::_1));
+   PRINT_INFO("subscribing to IMU: %s\n", topic_imu.c_str());
+@@ -220,6 +225,11 @@
+             _node, cam_topic1);
+     auto sync = std::make_shared<message_filters::Synchronizer<sync_pol>>(
+         sync_pol(10), *image_sub0, *image_sub1);
++    double stereo_max_interval = 0.0;
++    parser->parse_config("ros_stereo_max_interval_s", stereo_max_interval, false);
++    if (stereo_max_interval < 0.0) throw std::invalid_argument("ros_stereo_max_interval_s must be nonnegative");
++    if (stereo_max_interval > 0.0)
++      sync->setMaxIntervalDuration(rclcpp::Duration::from_seconds(stereo_max_interval));
+     sync->registerCallback(std::bind(&ROS2Visualizer::callback_stereo, this,
+                                      std::placeholders::_1,
+                                      std::placeholders::_2, 0, 1));
+@@ -492,7 +502,7 @@
+   if (thread_update_running)
+     return;
+   thread_update_running = true;
+-  std::thread thread([&] {
++  auto process_queue = [this, imu_timestamp = message.timestamp] {
+     // Lock on the queue (prevents new images from appending)
+     std::lock_guard<std::mutex> lck(camera_queue_mtx);
+ 
+@@ -515,7 +525,7 @@
+       // camera measurements We are able to process if we have at least one IMU
+       // measurement greater than the camera time
+       double timestamp_imu_inC =
+-          message.timestamp - _app->get_state()->calib_dt_CAMtoIMU->value()(0);
++          imu_timestamp - _app->get_state()->calib_dt_CAMtoIMU->value()(0);
+       while (!camera_queue.empty() &&
+              camera_queue.at(0).timestamp < timestamp_imu_inC) {
+         auto rT0_1 = boost::posix_time::microsec_clock::local_time();
+@@ -532,14 +542,11 @@
+       }
+     }
+     thread_update_running = false;
+-  });
+-
+-  // If we are single threaded, then run single threaded
+-  // Otherwise detach this thread so it runs in the background!
+-  if (!_app->get_params().use_multi_threading_subs) {
+-    thread.join();
++  };
++  if (_app->get_params().use_multi_threading_subs) {
++    std::thread(process_queue).detach();
+   } else {
+-    thread.detach();
++    process_queue();
+   }
+ }
+ 

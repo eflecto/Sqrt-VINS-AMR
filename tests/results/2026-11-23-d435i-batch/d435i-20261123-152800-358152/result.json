@@ -1,0 +1,13 @@
+{
+  "stem": "d435i-20261123-152800-358152",
+  "source_db3": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-152800-358152.db3",
+  "bag": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/results/d435i-20261123-152800-358152/stereo-imu",
+  "logdir": "/home/sirius_robot/sqrtvins_ws/replay-20261123-160828-9JWt",
+  "clock": {
+    "offset_ms": -2,
+    "basis": "Stereo-PnP angular increments vs gyro, 92 frame intervals, identical optimum at steps 1 and 3"
+  },
+  "n": 0,
+  "source_span_s": 42.2362984,
+  "wall_s": 51.829972526999995
+}

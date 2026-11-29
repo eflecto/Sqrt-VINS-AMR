@@ -1,0 +1,38 @@
+{
+  "verified_files": 36,
+  "same_inputs": [
+    "-1-initializer_seed.txt",
+    "0-H.txt",
+    "0-H_input.txt",
+    "0-S.txt",
+    "0-U.txt",
+    "0-UH.txt",
+    "0-r.txt",
+    "0-r_input.txt",
+    "0-x.txt",
+    "selected-observations.csv"
+  ],
+  "spectrum_reconstructed_fp64_min": 0.9999999944607122,
+  "spectrum_recorded_fp32_min": -0.201480669842383,
+  "negative_eigenvalues": 1,
+  "first_five_FP32": [
+    -0.201480669842383,
+    0.8091386171141686,
+    0.936816738485031,
+    0.997247885865096,
+    0.9999572323018519
+  ],
+  "first_five_FP64": [
+    0.9999999944607122,
+    0.9999999993023858,
+    0.9999999996384938,
+    1.0,
+    1.0
+  ],
+  "float32_recorded_relative_error": 0.8307609833059658,
+  "mixed_precision_recorded_relative_error": 1.8581284926658313e-08,
+  "svd64_vs_qr64": 5.949148397199094e-14,
+  "llt64_vs_qr64": 6.474641314694156e-10,
+  "frobenius_relative_formation_error": 1.4746082170693794e-07,
+  "source": "Retained 45x45 first-step matrices; comparison on identical ARM64 inputs, offline NumPy reconstruction"
+}

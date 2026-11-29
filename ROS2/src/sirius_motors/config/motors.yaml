@@ -1,0 +1,42 @@
+motor_uart_node:
+  ros__parameters:
+    # Preview only: no port is opened and no UART bytes are written.
+    dry_run: true
+    rc_topic: /rc/state
+    send_rate_hz: 40.0
+    baudrate: 115200
+    # CH340 adapters on motor hub ports 1, 3 and 4.
+    # /dev/serial/by-path is preferable if adapters have identical serial numbers.
+    ports:
+      - /dev/serial/by-path/platform-xhci-hcd.0-usb-0:2.1:1.0-port0
+      - /dev/serial/by-path/platform-xhci-hcd.0-usb-0:2.3:1.0-port0
+      - /dev/serial/by-path/platform-xhci-hcd.0-usb-0:2.4:1.0-port0
+    # One sign broadcasts to all boards, or provide one per entry in ports.
+    left_signs: [1]
+    right_signs: [1]
+    forward_channel: 3
+    turn_channel: 1
+    # 0 = no enable switch configured. Optional CH1..CH16 + threshold.
+    enable_channel: 0
+    emergency_channel: 8
+    enable_threshold: 1500
+    # /rc/state contains raw CRSF, NOT the 1000..2000 display on the transmitter.
+    rc_min: 172
+    rc_center: 992
+    rc_max: 1811
+    deadband: 0.08
+    forward_sign: 1
+    turn_sign: 1
+    # Normalized SPD_MODE requests, not RPM (full firmware range is +/-1000).
+    max_forward_command: 1000
+    max_turn_command: 1000
+    # Fallback arc mode only. Ignored when independent_steering is true.
+    arc_min_inner_ratio: 0.2
+    # Independent throttle/yaw mixing; permits opposite wheel directions.
+    independent_steering: true
+    rc_timeout_sec: 0.25
+    # Current controllers receive commands without returning telemetry.
+    require_feedback: false
+    feedback_timeout_sec: 0.25
+    reconnect_interval_sec: 1.0
+    write_timeout_sec: 0.005

@@ -1,0 +1,402 @@
+[
+  {
+    "name": "ort-t2-short-1",
+    "frames": 35,
+    "processing_s": 4.8811,
+    "tracking_frames": 20,
+    "tracking_s": 2.1696999999999997,
+    "tracking_fps": 9.217864220860028,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ]
+    ],
+    "peak_temperature": 54.55,
+    "median_ms": {
+      "YOLO": 278.75,
+      "KCF": 24.1
+    }
+  },
+  {
+    "name": "ort-t2-short-2",
+    "frames": 35,
+    "processing_s": 4.8953,
+    "tracking_frames": 20,
+    "tracking_s": 2.2328,
+    "tracking_fps": 8.957362952346829,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ]
+    ],
+    "peak_temperature": 55.65,
+    "median_ms": {
+      "YOLO": 296.1,
+      "KCF": 24.15
+    }
+  },
+  {
+    "name": "ort-t2-full-1",
+    "frames": 183,
+    "processing_s": 11.2271,
+    "tracking_frames": 105,
+    "tracking_s": 8.4556,
+    "tracking_fps": 12.41780595108567,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ],
+      [
+        120,
+        "LOST"
+      ]
+    ],
+    "peak_temperature": 56.75,
+    "median_ms": {
+      "YOLO": 252.2,
+      "KCF": 25.4
+    }
+  },
+  {
+    "name": "ort-t2-full-2",
+    "frames": 183,
+    "processing_s": 11.216899999999999,
+    "tracking_frames": 105,
+    "tracking_s": 8.5417,
+    "tracking_fps": 12.292634955570904,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ],
+      [
+        120,
+        "LOST"
+      ]
+    ],
+    "peak_temperature": 56.75,
+    "median_ms": {
+      "YOLO": 261.1,
+      "KCF": 25.25
+    }
+  },
+  {
+    "name": "ort-t3-short-1",
+    "frames": 35,
+    "processing_s": 4.5797,
+    "tracking_frames": 20,
+    "tracking_s": 2.1284,
+    "tracking_fps": 9.396729937981583,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ]
+    ],
+    "peak_temperature": 56.75,
+    "median_ms": {
+      "YOLO": 286.65,
+      "KCF": 23.4
+    }
+  },
+  {
+    "name": "ort-t3-short-2",
+    "frames": 35,
+    "processing_s": 4.5581000000000005,
+    "tracking_frames": 20,
+    "tracking_s": 2.1124,
+    "tracking_fps": 9.467903806097329,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ]
+    ],
+    "peak_temperature": 56.75,
+    "median_ms": {
+      "YOLO": 283.0,
+      "KCF": 23.200000000000003
+    }
+  },
+  {
+    "name": "ort-t3-full-1",
+    "frames": 183,
+    "processing_s": 10.5187,
+    "tracking_frames": 105,
+    "tracking_s": 8.021,
+    "tracking_fps": 13.090637077671111,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ],
+      [
+        120,
+        "LOST"
+      ]
+    ],
+    "peak_temperature": 58.95,
+    "median_ms": {
+      "YOLO": 239.1,
+      "KCF": 24.700000000000003
+    }
+  },
+  {
+    "name": "ort-t3-full-2",
+    "frames": 183,
+    "processing_s": 10.065299999999999,
+    "tracking_frames": 105,
+    "tracking_s": 7.6187,
+    "tracking_fps": 13.78187879822017,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ],
+      [
+        120,
+        "LOST"
+      ]
+    ],
+    "peak_temperature": 58.4,
+    "median_ms": {
+      "YOLO": 220.4,
+      "KCF": 24.6
+    }
+  },
+  {
+    "name": "ncnn-t2-short-1",
+    "frames": 35,
+    "processing_s": 3.8468,
+    "tracking_frames": 20,
+    "tracking_s": 1.7262,
+    "tracking_fps": 11.586142973004288,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ]
+    ],
+    "peak_temperature": 56.75,
+    "median_ms": {
+      "YOLO": 173.2,
+      "KCF": 19.8
+    }
+  },
+  {
+    "name": "ncnn-t2-short-2",
+    "frames": 35,
+    "processing_s": 3.8715,
+    "tracking_frames": 20,
+    "tracking_s": 1.7327000000000001,
+    "tracking_fps": 11.542679055808852,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ]
+    ],
+    "peak_temperature": 57.3,
+    "median_ms": {
+      "YOLO": 176.14999999999998,
+      "KCF": 19.2
+    }
+  },
+  {
+    "name": "ncnn-t2-full-1",
+    "frames": 183,
+    "processing_s": 8.3431,
+    "tracking_frames": 105,
+    "tracking_s": 6.1448,
+    "tracking_fps": 17.087618799635464,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ],
+      [
+        120,
+        "LOST"
+      ]
+    ],
+    "peak_temperature": 57.3,
+    "median_ms": {
+      "YOLO": 148.7,
+      "KCF": 23.45
+    }
+  },
+  {
+    "name": "ncnn-t2-full-2",
+    "frames": 183,
+    "processing_s": 8.097100000000001,
+    "tracking_frames": 105,
+    "tracking_s": 5.9528,
+    "tracking_fps": 17.638758231420507,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ],
+      [
+        120,
+        "LOST"
+      ]
+    ],
+    "peak_temperature": 57.85,
+    "median_ms": {
+      "YOLO": 145.6,
+      "KCF": 21.25
+    }
+  },
+  {
+    "name": "arm-tNone-short-1",
+    "frames": 35,
+    "processing_s": 3.4057,
+    "tracking_frames": 20,
+    "tracking_s": 1.3862999999999999,
+    "tracking_fps": 14.426891726177596,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ]
+    ],
+    "peak_temperature": 57.85,
+    "median_ms": {
+      "YOLO": 103.4,
+      "KCF": 19.4
+    }
+  },
+  {
+    "name": "arm-tNone-short-2",
+    "frames": 35,
+    "processing_s": 3.3555,
+    "tracking_frames": 20,
+    "tracking_s": 1.3735,
+    "tracking_fps": 14.56133964324718,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ]
+    ],
+    "peak_temperature": 57.3,
+    "median_ms": {
+      "YOLO": 104.9,
+      "KCF": 19.05
+    }
+  },
+  {
+    "name": "arm-tNone-full-1",
+    "frames": 183,
+    "processing_s": 7.05,
+    "tracking_frames": 105,
+    "tracking_s": 5.0471,
+    "tracking_fps": 20.804026074379344,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ],
+      [
+        120,
+        "LOST"
+      ]
+    ],
+    "peak_temperature": 58.95,
+    "median_ms": {
+      "YOLO": 89.7,
+      "KCF": 24.6
+    }
+  },
+  {
+    "name": "arm-tNone-full-2",
+    "frames": 183,
+    "processing_s": 7.1812,
+    "tracking_frames": 105,
+    "tracking_s": 5.1806,
+    "tracking_fps": 20.267922634443888,
+    "transitions": [
+      [
+        0,
+        "SEARCHING"
+      ],
+      [
+        15,
+        "TRACKING"
+      ],
+      [
+        120,
+        "LOST"
+      ]
+    ],
+    "peak_temperature": 58.95,
+    "median_ms": {
+      "YOLO": 96.9,
+      "KCF": 23.6
+    }
+  }
+]

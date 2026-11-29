@@ -1,0 +1,66 @@
+{
+  "verified_at_utc": "2026-11-23T14:05:29.8342089Z",
+  "status": "complete",
+  "originals_remaining_on_pi": true,
+  "local_free_before_bytes": 11972788224,
+  "logical_bytes_removed": 15712628307,
+  "files": [
+    {
+      "name": "d435i-20261123-133156-993227.db3",
+      "bytes": 85725184,
+      "sha256": "6512ab508b5061577c518b604f6d51a728c7a3fa7f053d9f13e621c3f2fe9fab",
+      "pi_path": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-133156-993227.db3",
+      "local_path": "C:\\Users\\Sosun\\Videos\\Sirius\\d435i-20261123-133156-993227.db3",
+      "local_write_ticks": 639310267238310357,
+      "status": "removed"
+    },
+    {
+      "name": "d435i-20261123-133234-608180.db3",
+      "bytes": 1218297856,
+      "sha256": "a5779101d27dd3a4b7bfc23fadf4c6e33823c5f606feb9d1ed10efa39a435854",
+      "pi_path": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-133234-608180.db3",
+      "local_path": "C:\\Users\\Sosun\\Videos\\Sirius\\d435i-20261123-133234-608180.db3",
+      "local_write_ticks": 639310268258538606,
+      "status": "removed"
+    },
+    {
+      "name": "d435i-20261123-152800-358152.db3",
+      "bytes": 724791296,
+      "sha256": "e925e89557a39498d40dc8d2539f52101f4c8637d55f45aa7cc10af9d7a993a8",
+      "pi_path": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-152800-358152.db3",
+      "local_path": "C:\\Users\\Sosun\\Videos\\Sirius\\d435i-20261123-152800-358152.db3",
+      "local_write_ticks": 639310337240363738,
+      "status": "removed"
+    },
+    {
+      "name": "d435i-20261123-153258-554030.db3",
+      "bytes": 5444079616,
+      "sha256": "96b2e591f02f86f0a4384cff2b574139d9666249027a378267dacdfd1387d28f",
+      "pi_path": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-153258-554030.db3",
+      "local_path": "C:\\Users\\Sosun\\Videos\\Sirius\\d435i-20261123-153258-554030.db3",
+      "local_write_ticks": 639310343373950438,
+      "status": "removed"
+    },
+    {
+      "name": "d435i-20261123-154128-020646.db3",
+      "bytes": 8235003904,
+      "sha256": "a52704a700f2b327b8558ce8d0ead6fa593f2e67072bd8f6ee4562f019d47829",
+      "pi_path": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-154128-020646.db3",
+      "local_path": "C:\\Users\\Sosun\\Videos\\Sirius\\d435i-20261123-154128-020646.db3",
+      "local_write_ticks": 639310349768570781,
+      "status": "removed"
+    },
+    {
+      "name": "d435i-20261123-133234-608180-stereo.mp4",
+      "bytes": 4730451,
+      "sha256": "7b3c0e7e49e928608bdc0a697068d1a7b76dd9a6bca7d2f31d499e61b19c44e3",
+      "pi_path": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-133234-608180-stereo.mp4",
+      "local_path": "C:\\Users\\Sosun\\Videos\\Sirius\\d435i-20261123-133234-608180-stereo.mp4",
+      "local_write_ticks": 639310271259499368,
+      "status": "removed"
+    }
+  ],
+  "completed_at_utc": "2026-11-23T14:05:30.9311280Z",
+  "local_free_after_bytes": 27685429248,
+  "observed_volume_free_delta_bytes": 15712641024
+}

@@ -1,0 +1,9 @@
+{
+  "commit": "30fafc89d89cfb896d06fdaa68fbda8545e02e9f",
+  "script": "ov_srvins/python/plot_matrix.py",
+  "script_sha256": "f3a70a846066fc683e20c9a229e21d8ce06951eb30c2292528fba5c97398a489",
+  "input": "Retained 45x45 triangular prior factor (nonzero pattern).",
+  "output": "unmodified external plotter rendered the local pattern exactly; this is not a reproduction of external trajectory accuracy",
+  "nonzero": 687,
+  "matplotlib": "3.11.1"
+}

@@ -1,0 +1,46 @@
+{
+  "fixedbase": {
+    "_input": "fixed16.bin"
+  },
+  "fixedcond": {
+    "fi_max_cond_number": 100000,
+    "_input": "fixed16.bin"
+  },
+  "fixed300": {
+    "fi_max_cond_number": 300000,
+    "_input": "fixed16.bin"
+  },
+  "fixed30slam": {
+    "fi_max_cond_number": 300000,
+    "max_slam": 30,
+    "dt_slam_delay": 1,
+    "_input": "fixed16.bin"
+  },
+  "fixed30ref": {
+    "fi_max_cond_number": 300000,
+    "fi_max_baseline": 200,
+    "fi_refine_features": "true",
+    "_input": "fixed16.bin"
+  },
+  "fixed30rslam": {
+    "fi_max_cond_number": 300000,
+    "fi_max_baseline": 200,
+    "fi_refine_features": "true",
+    "max_slam": 30,
+    "dt_slam_delay": 1,
+    "_input": "fixed16.bin"
+  },
+  "fixedsmaller": {
+    "fi_max_cond_number": 100000,
+    "max_slam": 15,
+    "dt_slam_delay": 1,
+    "_input": "fixed16.bin"
+  },
+  "fixedcam15": {
+    "fi_max_cond_number": 300000,
+    "up_msckf_sigma_px": 1.5,
+    "max_slam": 15,
+    "dt_slam_delay": 1,
+    "_input": "fixed16.bin"
+  }
+}

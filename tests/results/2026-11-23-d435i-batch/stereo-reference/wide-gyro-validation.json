@@ -1,0 +1,218 @@
+[
+  {
+    "t_a": 116.92546248435974,
+    "t_b": 119.12746238708496,
+    "gyro_max_gap_s": 0.004990100860595703,
+    "stereo_vs_gyro_angle_deg": 0.17047051048287992,
+    "gyro_rotation_deg": 10.069129452739666,
+    "n_distinct_visual_points": 422
+  },
+  {
+    "t_a": 115.62646245956421,
+    "t_b": 119.36146235466003,
+    "gyro_max_gap_s": 0.004990100860595703,
+    "stereo_vs_gyro_angle_deg": 0.10551167646125913,
+    "gyro_rotation_deg": 20.125591812548706,
+    "n_distinct_visual_points": 96
+  },
+  {
+    "t_a": 116.92546248435974,
+    "t_b": 119.99346232414246,
+    "gyro_max_gap_s": 0.004990100860595703,
+    "stereo_vs_gyro_angle_deg": 0.34870616738918636,
+    "gyro_rotation_deg": 13.139567721112938,
+    "n_distinct_visual_points": 84
+  },
+  {
+    "t_a": 116.92546248435974,
+    "t_b": 120.82646250724792,
+    "gyro_max_gap_s": 0.004990100860595703,
+    "stereo_vs_gyro_angle_deg": 0.3566903963320735,
+    "gyro_rotation_deg": 30.13458738327301,
+    "n_distinct_visual_points": 84
+  },
+  {
+    "t_a": 116.92546248435974,
+    "t_b": 121.76046252250671,
+    "gyro_max_gap_s": 0.004990100860595703,
+    "stereo_vs_gyro_angle_deg": 0.41747315782728744,
+    "gyro_rotation_deg": 27.278896765607822,
+    "n_distinct_visual_points": 57
+  },
+  {
+    "t_a": 115.62646245956421,
+    "t_b": 120.82646250724792,
+    "gyro_max_gap_s": 0.004990100860595703,
+    "stereo_vs_gyro_angle_deg": 0.25892328695428574,
+    "gyro_rotation_deg": 32.717686628554134,
+    "n_distinct_visual_points": 41
+  },
+  {
+    "t_a": 268.4294624328613,
+    "t_b": 270.29646253585815,
+    "gyro_max_gap_s": 0.01995396614074707,
+    "stereo_vs_gyro_angle_deg": 0.09270548057099384,
+    "gyro_rotation_deg": 8.704893470257824,
+    "n_distinct_visual_points": 294
+  },
+  {
+    "t_a": 269.16246247291565,
+    "t_b": 270.29646253585815,
+    "gyro_max_gap_s": 0.004990100860595703,
+    "stereo_vs_gyro_angle_deg": 0.05562759277005241,
+    "gyro_rotation_deg": 2.173344759813932,
+    "n_distinct_visual_points": 291
+  },
+  {
+    "t_a": 266.32946252822876,
+    "t_b": 270.29646253585815,
+    "gyro_max_gap_s": 0.01995396614074707,
+    "stereo_vs_gyro_angle_deg": 0.06414242123767412,
+    "gyro_rotation_deg": 5.463416149698064,
+    "n_distinct_visual_points": 279
+  },
+  {
+    "t_a": 267.6284623146057,
+    "t_b": 270.29646253585815,
+    "gyro_max_gap_s": 0.01995396614074707,
+    "stereo_vs_gyro_angle_deg": 0.06462452953954113,
+    "gyro_rotation_deg": 0.6855253819513032,
+    "n_distinct_visual_points": 248
+  },
+  {
+    "t_a": 266.32946252822876,
+    "t_b": 271.5294623374939,
+    "gyro_max_gap_s": 0.01995396614074707,
+    "stereo_vs_gyro_angle_deg": 0.08490919504853439,
+    "gyro_rotation_deg": 5.051281266690638,
+    "n_distinct_visual_points": 127
+  },
+  {
+    "t_a": 266.32946252822876,
+    "t_b": 272.8304624557495,
+    "gyro_max_gap_s": 0.02993154525756836,
+    "stereo_vs_gyro_angle_deg": 0.085516150321445,
+    "gyro_rotation_deg": 5.573663344299677,
+    "n_distinct_visual_points": 120
+  },
+  {
+    "t_a": 94.88646245002747,
+    "t_b": 101.321462392807,
+    "gyro_max_gap_s": 0.004990100860595703,
+    "stereo_vs_gyro_angle_deg": 0.33620923726321456,
+    "gyro_rotation_deg": 11.39827294215877,
+    "n_distinct_visual_points": 278
+  },
+  {
+    "t_a": 94.88646245002747,
+    "t_b": 100.25646233558655,
+    "gyro_max_gap_s": 0.004990100860595703,
+    "stereo_vs_gyro_angle_deg": 0.2496810579472769,
+    "gyro_rotation_deg": 12.931069025065579,
+    "n_distinct_visual_points": 137
+  },
+  {
+    "t_a": 94.88646245002747,
+    "t_b": 98.821462392807,
+    "gyro_max_gap_s": 0.004990100860595703,
+    "stereo_vs_gyro_angle_deg": 0.1949857332930598,
+    "gyro_rotation_deg": 13.572636426142422,
+    "n_distinct_visual_points": 104
+  },
+  {
+    "t_a": 97.88746237754822,
+    "t_b": 101.321462392807,
+    "gyro_max_gap_s": 0.0049898624420166016,
+    "stereo_vs_gyro_angle_deg": 0.396738010715962,
+    "gyro_rotation_deg": 60.57297231648185,
+    "n_distinct_visual_points": 20
+  },
+  {
+    "t_a": 123.69346237182617,
+    "t_b": 127.72946238517761,
+    "gyro_max_gap_s": 0.004990339279174805,
+    "stereo_vs_gyro_angle_deg": 0.5271227606327666,
+    "gyro_rotation_deg": 9.870321905335176,
+    "n_distinct_visual_points": 198
+  },
+  {
+    "t_a": 123.69346237182617,
+    "t_b": 125.62746238708496,
+    "gyro_max_gap_s": 0.004990100860595703,
+    "stereo_vs_gyro_angle_deg": 0.659674872828044,
+    "gyro_rotation_deg": 13.716414568371297,
+    "n_distinct_visual_points": 195
+  },
+  {
+    "t_a": 123.69346237182617,
+    "t_b": 126.42846250534058,
+    "gyro_max_gap_s": 0.004990339279174805,
+    "stereo_vs_gyro_angle_deg": 0.5860007304326017,
+    "gyro_rotation_deg": 6.582082544270075,
+    "n_distinct_visual_points": 191
+  },
+  {
+    "t_a": 123.99546241760254,
+    "t_b": 124.89446234703064,
+    "gyro_max_gap_s": 0.0049898624420166016,
+    "stereo_vs_gyro_angle_deg": 0.29073441429882707,
+    "gyro_rotation_deg": 19.874282277947692,
+    "n_distinct_visual_points": 175
+  },
+  {
+    "t_a": 123.26046252250671,
+    "t_b": 124.89446234703064,
+    "gyro_max_gap_s": 0.0049898624420166016,
+    "stereo_vs_gyro_angle_deg": 0.4509889418376278,
+    "gyro_rotation_deg": 8.857889245030208,
+    "n_distinct_visual_points": 34
+  },
+  {
+    "t_a": 77.34946250915527,
+    "t_b": 79.74946236610413,
+    "gyro_max_gap_s": 0.0049898624420166016,
+    "stereo_vs_gyro_angle_deg": 0.13082045444132442,
+    "gyro_rotation_deg": 7.352712674351137,
+    "n_distinct_visual_points": 79
+  },
+  {
+    "t_a": 78.18346238136292,
+    "t_b": 79.5844624042511,
+    "gyro_max_gap_s": 0.0049898624420166016,
+    "stereo_vs_gyro_angle_deg": 0.15665125729235369,
+    "gyro_rotation_deg": 12.711763061895015,
+    "n_distinct_visual_points": 61
+  },
+  {
+    "t_a": 77.34946250915527,
+    "t_b": 80.5164623260498,
+    "gyro_max_gap_s": 0.004990100860595703,
+    "stereo_vs_gyro_angle_deg": 0.42921416977199184,
+    "gyro_rotation_deg": 45.93534086854964,
+    "n_distinct_visual_points": 56
+  },
+  {
+    "t_a": 77.34946250915527,
+    "t_b": 81.28446245193481,
+    "gyro_max_gap_s": 0.004990100860595703,
+    "stereo_vs_gyro_angle_deg": 0.31773922711416164,
+    "gyro_rotation_deg": 26.05512998311797,
+    "n_distinct_visual_points": 55
+  },
+  {
+    "t_a": 76.0824625492096,
+    "t_b": 79.74946236610413,
+    "gyro_max_gap_s": 0.004990339279174805,
+    "stereo_vs_gyro_angle_deg": 0.20330192625235546,
+    "gyro_rotation_deg": 5.0806719237761735,
+    "n_distinct_visual_points": 49
+  },
+  {
+    "t_a": 77.34946250915527,
+    "t_b": 82.65046238899231,
+    "gyro_max_gap_s": 0.004990100860595703,
+    "stereo_vs_gyro_angle_deg": 0.4091319345511607,
+    "gyro_rotation_deg": 5.340083666555416,
+    "n_distinct_visual_points": 35
+  }
+]

@@ -1,0 +1,30 @@
+%YAML:1.0
+# Rectified 640x480 infrared pair. T_imu_cam maps camera coordinates into the IMU optical frame.
+cam0:
+  T_imu_cam:
+    - [1, 0, 0, -0.00552000012249]
+    - [0, 1, 0, 0.00510000018403]
+    - [0, 0, 1, 0.0117399999872]
+    - [0, 0, 0, 1]
+  cam_overlaps: [1]
+  camera_model: pinhole
+  distortion_model: radtan
+  distortion_coeffs: [0., 0., 0., 0.]
+  intrinsics: [384.845703125, 384.845703125, 315.533721924, 242.486587524]
+  resolution: [640, 480]
+  timeshift_cam_imu: 0.0 # unmeasured starting value
+  rostopic: /camera/camera/infra1/image_rect_raw
+cam1:
+  T_imu_cam:
+    - [1, 0, 0, 0.0448144050315]
+    - [0, 1, 0, 0.00510000018403]
+    - [0, 0, 1, 0.0117399999872]
+    - [0, 0, 0, 1]
+  cam_overlaps: [0]
+  camera_model: pinhole
+  distortion_model: radtan
+  distortion_coeffs: [0., 0., 0., 0.]
+  intrinsics: [384.845703125, 384.845703125, 315.533721924, 242.486587524]
+  resolution: [640, 480]
+  timeshift_cam_imu: 0.0 # unmeasured starting value
+  rostopic: /camera/camera/infra2/image_rect_raw

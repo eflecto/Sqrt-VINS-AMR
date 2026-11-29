@@ -1,0 +1,35 @@
+{
+  "stem": "d435i-20261123-133234-608180",
+  "source_db3": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-23/originals/d435i-20261123-133234-608180.db3",
+  "bag": "/home/sirius_robot/sqrtvins_ws/laptop-20261123-133234/vio-mcap-backend-m14",
+  "logdir": "/home/sirius_robot/sqrtvins_ws/replay-20261123-155723-xcbS",
+  "clock": {
+    "offset_ms": -14,
+    "basis": "previously measured on this capture; using verified converted bag"
+  },
+  "n": 1843,
+  "source_span_s": 69.9647798,
+  "wall_s": 76.6493168069992,
+  "finite": true,
+  "monotonic": true,
+  "span_s": 65.749000073,
+  "end_m": [
+    1.5358277914056089,
+    0.43665230180340586,
+    0.28054148845876625
+  ],
+  "end_distance_m": 1.6211526036344337,
+  "max_abs_xyz_m": [
+    1.5752563831338193,
+    0.44890758301335154,
+    0.37196392708028725
+  ],
+  "path_length_m": 2.3942845506571246,
+  "max_step_m": 0.038457632155455605,
+  "pose_rate_hz": 28.015635187681312,
+  "qnorm_range": [
+    0.9999999343450484,
+    1.0000001051296914
+  ],
+  "max_output_gap_s": 0.3009998799999991
+}

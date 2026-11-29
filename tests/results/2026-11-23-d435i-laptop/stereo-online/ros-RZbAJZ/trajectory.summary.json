@@ -1,0 +1,62 @@
+{
+  "status": {
+    "origin": 1,
+    "tracked": 1935,
+    "no_pose": 5,
+    "reverse_pnp": 2
+  },
+  "pairs": 1943,
+  "source_pairs": 1957,
+  "input_times_not_processed": 14,
+  "different_segments": 1,
+  "poses": 1938,
+  "effective_pose_hz": 27.730851863201433,
+  "max_gap_between_valid_poses_s": 0.30099987983703613,
+  "keyframes": 56,
+  "compute_ms": {
+    "median": 8.896721000382968,
+    "p95": 13.605181099592293,
+    "p99": 31.34412893989063,
+    "max": 42.07047099953343
+  },
+  "replay_lag_relative_first_ms": {
+    "median": 7.904281201263075,
+    "p95": 14.40693211825417,
+    "p99": 30.46693293197676,
+    "max": 44.61771762908029
+  },
+  "median_inliers": 218,
+  "first_stamp_s": 1795429955.946,
+  "last_stamp_s": 1795430025.796,
+  "from_55s_same_segment": {
+    "final_forward_left_up_m": [
+      1.5977781755073661,
+      0.4861782618828722,
+      0.18348453715974936
+    ],
+    "peak_abs_forward_left_up_m": [
+      1.6306775926620027,
+      0.4945600348082393,
+      0.2494406541271447
+    ]
+  },
+  "direct_pnp": {
+    "n": 61,
+    "rms_forward_left_up_m": [
+      0.08288920502856535,
+      0.09597672327320672,
+      0.07749443873659034
+    ],
+    "last_recorder_s": 69.4962097,
+    "online_last": [
+      1.5984214780066661,
+      0.4809314624126531,
+      0.18027025601319827
+    ],
+    "offline_last": [
+      1.474410539738238,
+      0.2745528510238689,
+      0.23012447267681727
+    ]
+  }
+}

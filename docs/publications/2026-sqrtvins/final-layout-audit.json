@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-23",
+  "status": "render_review_passed_external_submission_conditions_pending",
+  "pages": 9,
+  "all_pages_visually_checked": true,
+  "render_directory": "tmp/publications/it-author-final-v2",
+  "author_record_inserted": true,
+  "abstract_ru_chars": 505,
+  "abstract_en_chars": 513,
+  "modified_template_parts": [
+    "word/document.xml",
+    "docProps/core.xml"
+  ],
+  "empty_omml_bases": 0,
+  "files_sha256": {
+    "it-standard-2026-sqrtvins.docx": "b8c2f2c63b3674e1abff1181319376decd771ff314121f0776e1b8d6c8c2404e",
+    "it-standard-2026-sqrtvins.pdf": "5c3f223628b199ce234945e89e55d1a48c8b6bb12fb6bc27b5052c733c0ac36a",
+    "it-standard-manuscript.md": "f428cf5ce613e00babdc2f7cca0c459a2a62acc11af23f3f1efcbef01e9e4163",
+    "author-data.json": "9e2cdb0887bede9f9efbea1494df8c53b50aa6f6a15ba4a1fc0055cc07ba8dec"
+  },
+  "remaining": [
+    "Complete authorship confirmation",
+    "MNN supervisor details and author-written text or organizer policy clarification",
+    "MNN signed originality report",
+    "IT-Standard organizational clearance"
+  ]
+}

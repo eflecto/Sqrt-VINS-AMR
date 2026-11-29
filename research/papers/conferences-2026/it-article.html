@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ru" lang="ru">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=1024, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="robots" content="index, follow" />
+<meta name="keywords" content="ИТ, стандарт, центр компетенций, РСПП, Группа ИТ-Стандарт" />
+<meta name="description" content="Основные задачи центра компетенций в области ИТ стандартизации" />
+<style type="text/css">.bx-composite-btn {background: url(/bitrix/images/main/composite/sprite-1x.png) no-repeat right 0 #e94524;border-radius: 15px;color: #fff !important;display: inline-block;line-height: 30px;font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;font-size: 12px !important;font-weight: bold !important;height: 31px !important;padding: 0 42px 0 17px !important;vertical-align: middle !important;text-decoration: none !important;}@media screen   and (min-device-width: 1200px)   and (max-device-width: 1600px)   and (-webkit-min-device-pixel-ratio: 2)  and (min-resolution: 192dpi) {.bx-composite-btn {background-image: url(/bitrix/images/main/composite/sprite-2x.png);background-size: 42px 124px;}}.bx-composite-btn-fixed {position: absolute;top: -45px;right: 15px;z-index: 10;}.bx-btn-white {background-position: right 0;color: #fff !important;}.bx-btn-black {background-position: right -31px;color: #000 !important;}.bx-btn-red {background-position: right -62px;color: #555 !important;}.bx-btn-grey {background-position: right -93px;color: #657b89 !important;}.bx-btn-border {border: 1px solid #d4d4d4;height: 29px !important;line-height: 29px !important;}.bx-composite-loading {display: block;width: 40px;height: 40px;background: url(/bitrix/images/main/composite/loading.gif);}</style>
+<script data-skip-moving="true">(function(w, d) {var v = w.frameCacheVars = {"CACHE_MODE":"HTMLCACHE","banner":{"url":"https:\/\/www.1c-bitrix.ru\/composite\/","text":"Быстро с 1С-Битрикс","bgcolor":"#E94524","style":"white"},"storageBlocks":[],"dynamicBlocks":{"LkGdQn":"25ff53d5e364","XEVOpk":"2434a9eecd07","7DqYyc":"7b1e093af77a","Yt7gcC":"5aa119811d63","g8taYv":"495b02460746"},"AUTO_UPDATE":true,"AUTO_UPDATE_TTL":120,"version":2};var inv = false;if (v.AUTO_UPDATE === false){if (v.AUTO_UPDATE_TTL && v.AUTO_UPDATE_TTL > 0){var lm = Date.parse(d.lastModified);if (!isNaN(lm)){var td = new Date().getTime();if ((lm + v.AUTO_UPDATE_TTL * 1000) >= td){w.frameRequestStart = false;w.preventAutoUpdate = true;return;}inv = true;}}else{w.frameRequestStart = false;w.preventAutoUpdate = true;return;}}var r = w.XMLHttpRequest ? new XMLHttpRequest() : (w.ActiveXObject ? new w.ActiveXObject("Microsoft.XMLHTTP") : null);if (!r) { return; }w.frameRequestStart = true;var m = v.CACHE_MODE; var l = w.location; var x = new Date().getTime();var q = "?bxrand=" + x + (l.search.length > 0 ? "&" + l.search.substring(1) : "");var u = l.protocol + "//" + l.host + l.pathname + q;r.open("GET", u, true);r.setRequestHeader("BX-ACTION-TYPE", "get_dynamic");r.setRequestHeader("X-Bitrix-Composite", "get_dynamic");r.setRequestHeader("BX-CACHE-MODE", m);r.setRequestHeader("BX-CACHE-BLOCKS", v.dynamicBlocks ? JSON.stringify(v.dynamicBlocks) : "");if (inv){r.setRequestHeader("BX-INVALIDATE-CACHE", "Y");}try { r.setRequestHeader("BX-REF", d.referrer || "");} catch(e) {}if (m === "APPCACHE"){r.setRequestHeader("BX-APPCACHE-PARAMS", JSON.stringify(v.PARAMS));r.setRequestHeader("BX-APPCACHE-URL", v.PAGE_URL ? v.PAGE_URL : "");}r.onreadystatechange = function() {if (r.readyState != 4) { return; }var a = r.getResponseHeader("BX-RAND");var b = w.BX && w.BX.frameCache ? w.BX.frameCache : false;if (a != x || !((r.status >= 200 && r.status < 300) || r.status === 304 || r.status === 1223 || r.status === 0)){var f = {error:true, reason:a!=x?"bad_rand":"bad_status", url:u, xhr:r, status:r.status};if (w.BX && w.BX.ready && b){BX.ready(function() {setTimeout(function(){BX.onCustomEvent("onFrameDataRequestFail", [f]);}, 0);});}w.frameRequestFail = f;return;}if (b){b.onFrameDataReceived(r.responseText);if (!w.frameUpdateInvoked){b.update(false);}w.frameUpdateInvoked = true;}else{w.frameDataString = r.responseText;}};r.send();var p = w.performance;if (p && p.addEventListener && p.getEntries && p.setResourceTimingBufferSize){var e = 'resourcetimingbufferfull';var h = function() {if (w.BX && w.BX.frameCache && w.BX.frameCache.frameDataInserted){p.removeEventListener(e, h);}else {p.setResourceTimingBufferSize(p.getEntries().length + 50);}};p.addEventListener(e, h);}})(window, document);</script>
+
+
+<link href="/bitrix/css/dbogdanoff.cookie/style.css?17518775221367" type="text/css" rel="stylesheet"/>
+<link href="/bitrix/templates/furniture_blue/js/jquery.fancybox.min.css?167653787814065" type="text/css" rel="stylesheet" data-template-style="true"/>
+<link href="/bitrix/templates/furniture_blue/components/bitrix/menu/main/style.css?16765378784414" type="text/css" rel="stylesheet" data-template-style="true"/>
+<link href="/bitrix/components/bitrix/news.list/templates/.default/style.css?1676537806150" type="text/css" rel="stylesheet" data-template-style="true"/>
+<link href="/bitrix/templates/furniture_blue/components/bitrix/news.list/partners/style.css?1676537878150" type="text/css" rel="stylesheet" data-template-style="true"/>
+<link href="/bitrix/templates/furniture_blue/styles.css?1710833603935" type="text/css" rel="stylesheet" data-template-style="true"/>
+<link href="/bitrix/templates/furniture_blue/template_styles.css?178973995923969" type="text/css" rel="stylesheet" data-template-style="true"/>
+<script>if(!window.BX)window.BX={};if(!window.BX.message)window.BX.message=function(mess){if(typeof mess==='object'){for(let i in mess) {BX.message[i]=mess[i];} return true;}};</script>
+<script>(window.BX||top.BX).message({"MAIN_BASELINE_BROWSER_OUTDATED":"Вы используете устаревшую версию браузера. Обновите его для безопасной и стабильной работы","MAIN_BASELINE_DETAILS":"Подробнее","MAIN_BASELINE_CLOSE":"Закрыть"});</script>
+
+<script type="extension/settings" data-extension="main.baseline">{"collectData":false,"helpUrl":"https:\/\/helpdesk.bitrix24.ru\/open\/code_27229654\/","helpCode":"redirect=detail\u0026code=27229654"}</script>
+<script src="/bitrix/js/main/baseline/dist/baseline.bundle.js?17948205067190"></script>
+
+<script>(window.BX||top.BX).message({"JS_CORE_LOADING":"Загрузка...","JS_CORE_NO_DATA":"- Нет данных -","JS_CORE_WINDOW_CLOSE":"Закрыть","JS_CORE_WINDOW_EXPAND":"Развернуть","JS_CORE_WINDOW_NARROW":"Свернуть в окно","JS_CORE_WINDOW_SAVE":"Сохранить","JS_CORE_WINDOW_CANCEL":"Отменить","JS_CORE_WINDOW_CONTINUE":"Продолжить","JS_CORE_H":"ч","JS_CORE_M":"м","JS_CORE_S":"с","JSADM_AI_HIDE_EXTRA":"Скрыть лишние","JSADM_AI_ALL_NOTIF":"Показать все","JSADM_AUTH_REQ":"Требуется авторизация!","JS_CORE_WINDOW_AUTH":"Войти","JS_CORE_IMAGE_FULL":"Полный размер"});</script>
+
+<script src="/bitrix/js/main/core/core.js?1794922518381433"></script>
+
+<script type="extension/registered">{"main.core":"BX"}</script>
+<script>BX.setJSList(["\/bitrix\/js\/main\/core\/core_ajax.js","\/bitrix\/js\/main\/core\/core_promise.js","\/bitrix\/js\/main\/loadext\/loadext.js","\/bitrix\/js\/main\/loadext\/extension.js","\/bitrix\/js\/main\/polyfill\/find\/js\/find.js","\/bitrix\/js\/main\/polyfill\/includes\/js\/includes.js","\/bitrix\/js\/main\/polyfill\/matches\/js\/matches.js","\/bitrix\/js\/ui\/polyfill\/closest\/js\/closest.js","\/bitrix\/js\/main\/polyfill\/fill\/main.polyfill.fill.js","\/bitrix\/js\/main\/polyfill\/find\/js\/find.js","\/bitrix\/js\/main\/polyfill\/matches\/js\/matches.js","\/bitrix\/js\/main\/polyfill\/core\/dist\/polyfill.bundle.js","\/bitrix\/js\/main\/core\/core.js","\/bitrix\/js\/main\/lazyload\/dist\/lazyload.bundle.js","\/bitrix\/js\/main\/polyfill\/core\/dist\/polyfill.bundle.js","\/bitrix\/js\/main\/parambag\/dist\/parambag.bundle.js","\/bitrix\/js\/main\/core\/core.js","\/bitrix\/js\/main\/fixfontsize\/dist\/fixfontsize.bundle.js"]);
+BX.setCSSList(["\/bitrix\/js\/main\/fixfontsize\/dist\/fixfontsize.bundle.css"]);</script>
+<script type="extension/registered">{"ui.dexie":"BX.DexieExport","fc":"window"}</script>
+<script>(window.BX||top.BX).message({"LANGUAGE_ID":"ru","FORMAT_DATE":"DD.MM.YYYY","FORMAT_DATETIME":"DD.MM.YYYY HH:MI:SS","COOKIE_PREFIX":"BITRIX_SM","SERVER_TZ_OFFSET":"10800","UTF_MODE":"Y","SITE_ID":"s1","SITE_DIR":"\/"});</script>
+
+
+<script src="/bitrix/js/ui/dexie/dist/dexie.bundle.js?1750693751218847"></script>
+<script src="/bitrix/js/main/core/core_frame_cache.js?179492251816590"></script>
+<script src="/bitrix/js/dbogdanoff.cookie/script.js?17779795923196"></script>
+<script type='text/javascript'>window['recaptchaFreeOptions']={'size':'normal','theme':'light','badge':'bottomright','version':'','action':'','lang':'ru','key':'6LcRJ0MrAAAAAPEhisDQoU72OknlQMO7UkhGbOQx'};</script>
+<script type="text/javascript">/**
+*   ReCaptcha 2.0 Google js
+*	Shevtcoff S.V. 
+*	date 25.08.19
+*	time 12:10
+*/
+;
+"use strict";
+
+(function(window, document){
+    
+    var Recaptchafree = Recaptchafree || {};
+    Recaptchafree.form_submit;
+    var settigs = window['recaptchaFreeOptions'];
+    Recaptchafree.loadApi = function(){
+        var detectRecaptchaApi = document.getElementById("recaptchaApi");
+        if(!detectRecaptchaApi){
+            var script = document.createElement('script');
+            script.async = true;
+            script.id = "recaptchaApi";
+            script.src = "//www.google.com/recaptcha/api.js?onload=RecaptchafreeLoaded&render=explicit&hl=" + settigs["lang"];
+            script.onerror = function() {
+              console.error("Failed to load \"www.google.com/recaptcha/api.js\"");
+            };
+            document.getElementsByTagName("head")[0].appendChild(script); 
+        } 
+        return true;
+    };
+
+    Recaptchafree.loaded = function(){
+        Recaptchafree.renderById = Recaptchafree.renderByIdAfterLoad;
+        Recaptchafree.renderAll();
+        /* If invisible recaptcha on the page */
+        if(settigs["size"] === "invisible") {
+            document.addEventListener('submit',function(e){
+                if(e.target && e.target.tagName === "FORM"){
+                    var g_recaptcha = e.target.querySelector('div.g-recaptcha');
+                    var widget_id = g_recaptcha.getAttribute("data-widget");
+                    grecaptcha.execute(widget_id);
+                    Recaptchafree.form_submit = e.target;
+                    e.preventDefault();    
+                } 
+            }, false);
+            /* hide grecaptcha-badge, if multi invisible recaptcha */
+            var badges = document.querySelectorAll('.grecaptcha-badge'); 
+            for (var i = 1; i < badges.length; i++) {
+                badges[i].style.display="none";
+            }
+        }
+        /* update after ajax jQuery */
+        if (window.jQuery){
+            jQuery(document).ajaxComplete(function() {
+                Recaptchafree.reset();
+            });
+        }
+        /* update after ajax BX  */
+        if (typeof window.BX.addCustomEvent !== "undefined"){
+            window.BX.addCustomEvent('onAjaxSuccess', function () {
+                Recaptchafree.reset();   
+            });
+        }
+    };
+
+    Recaptchafree.renderAll = function() { 
+        var elements = document.querySelectorAll('div.g-recaptcha');
+        for (var i = 0; i < elements.length; i++) {
+            if(!elements[i].hasAttribute("data-widget")) {
+                Recaptchafree.renderById(elements[i].getAttribute("id"));
+            } 
+        }
+    };
+
+    Recaptchafree.renderByIdAfterLoad = function(id) { 
+        var el = document.getElementById(id);
+        var widget = grecaptcha.render(el, {
+            'sitekey'   : el.hasAttribute("data-sitekey") ? el.getAttribute("data-sitekey") : settigs["key"],
+            'theme'     : el.hasAttribute("data-theme") ? el.getAttribute("data-theme") : settigs["theme"],
+            'size'      : el.hasAttribute("data-size") ? el.getAttribute("data-size") : settigs["size"],
+            'callback'  : el.hasAttribute("data-callback") ? el.getAttribute("data-callback") : settigs["callback"],
+            'badge'     : el.hasAttribute("data-badge") ? el.getAttribute("data-badge") : settigs["badge"]
+        });
+        el.setAttribute("data-widget", widget);
+    };
+
+    Recaptchafree.reset = function() { 
+        Recaptchafree.renderAll(); 
+        var elements = document.querySelectorAll('div.g-recaptcha[data-widget]');
+        for (var i = 0; i < elements.length; i++) {
+            var id = elements[i].getAttribute('data-widget');
+            if(window.grecaptcha){
+                grecaptcha.reset(id);
+            }
+        }
+    };
+
+    Recaptchafree.submitForm = function(token){
+        if(Recaptchafree.form_submit !== undefined){
+            var x = document.createElement("INPUT"); /* create token input  */
+            x.setAttribute("type", "hidden");  
+            x.name = "g-recaptcha-response";
+            x.value = token;
+            Recaptchafree.form_submit.appendChild(x);  /* append current form  */
+            var elements = Recaptchafree.form_submit.elements;
+            for (var i = 0; i < elements.length; i++) {
+                if(elements[i].getAttribute("type") === "submit")  {
+                    var submit_hidden = document.createElement("INPUT"); /* create submit input hidden  */
+                    submit_hidden.setAttribute("type", "hidden");  
+                    submit_hidden.name = elements[i].name;
+                    submit_hidden.value = elements[i].value;
+                    Recaptchafree.form_submit.appendChild(submit_hidden);  /* append current form  */
+                }
+            }
+            document.createElement('form').submit.call(Recaptchafree.form_submit); /* submit form  */
+        }       
+    };
+
+    Recaptchafree.throttle = function(func, wait, options) {
+        var context, args, result;
+        var timeout = null;
+        var previous = 0;
+        if (!options) options = {};
+        var later = function() {
+          previous = options.leading === false ? 0 : new Date().getTime();
+          timeout = null;
+          result = func.apply(context, args);
+          if (!timeout) context = args = null;
+        };
+        return function() {
+          var now = new Date().getTime();
+          if (!previous && options.leading === false) previous = now;
+          var remaining = wait - (now - previous);
+          context = this;
+          args = arguments;
+          if (remaining <= 0 || remaining > wait) {
+            if (timeout) {
+              clearTimeout(timeout);
+              timeout = null;
+            }
+            previous = now;
+            result = func.apply(context, args);
+            if (!timeout) context = args = null;
+          } else if (!timeout && options.trailing !== false) {
+            timeout = setTimeout(later, remaining);
+          }
+          return result;
+        };
+    };
+
+    Recaptchafree.replaceCaptchaBx = function(){
+        var images = document.body.querySelectorAll('form img');
+        var src = 'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==';
+        Recaptchafree.renderAll();
+        for (var i = 0; i < images.length; i++) {
+            var img = images[i];
+            if (/\/bitrix\/tools\/captcha\.php\?(captcha_code|captcha_sid)=[0-9a-z]+/i.test(img.src)) {
+                img['src'] = src;
+                img.removeAttribute("width");
+                img.removeAttribute('height');
+                img.style.display = 'none';
+                if(!img.parentNode.querySelector(".g-recaptcha")){
+                    var recaptchaId = 'd_recaptcha_' +Math.floor(Math.random()*16777215).toString(16);
+                    var replacement = document.createElement('div');
+                    replacement['id'] = recaptchaId;
+                    replacement['className'] = 'g-recaptcha';
+                    img.parentNode.appendChild(replacement);
+                    Recaptchafree.renderById(recaptchaId);
+                }    
+            }
+        }
+        var inputs = document.querySelectorAll('form input[name="captcha_word"]');
+        for (var i = 0; i < inputs.length; i++) {
+            var inp = inputs[i];
+            if (inp.style.display !== "none") {
+                inp.style.display = "none";
+            } 
+            inp.value = "";
+        }  
+    };
+
+    Recaptchafree.init = function(){
+        Recaptchafree.renderById = Recaptchafree.loadApi;
+        document.addEventListener("DOMContentLoaded", function () {
+            Recaptchafree.renderAll();
+            Recaptchafree.replaceCaptchaBx();
+            var throttled = Recaptchafree.throttle(Recaptchafree.replaceCaptchaBx, 200);
+            var MutationObserver = window.MutationObserver
+                || window.WebKitMutationObserver
+                || window.MozMutationObserver;
+
+            if (!!MutationObserver) {
+                var observer = new MutationObserver(function(mutations) {
+                    mutations.forEach(function(mutation) {
+                       if(mutation.type === 'childList' && mutation.addedNodes.length > 0 && mutation.addedNodes[0].tagName !== "IFRAME"){
+                        throttled();  
+                       }
+                    });
+                });
+                observer.observe(document.body, {
+                    attributes: false,
+                    characterData: false,
+                    childList: true,
+                    subtree: true,
+                    attributeOldValue: false,
+                    characterDataOldValue: false
+                });
+            } else {
+                document.addEventListener('DOMNodeInserted', function(mutation) {
+                    throttled();
+                });
+            }
+        });
+    };
+    
+    Recaptchafree.init(); 
+    window.Recaptchafree = Recaptchafree;
+    window.RecaptchafreeLoaded = Recaptchafree.loaded;
+    window.RecaptchafreeSubmitForm = Recaptchafree.submitForm;
+
+})(window, document);</script>
+
+
+
+<script src="/bitrix/templates/furniture_blue/js/jquery-3.3.1.min.js?167653787886927"></script>
+<script src="/bitrix/templates/furniture_blue/js/jquery.fancybox.min.js?167653787861486"></script>
+<script src="/bitrix/templates/furniture_blue/js/script.js?1676537878936"></script>
+<script src="/bitrix/templates/furniture_blue/components/bitrix/menu/main/script.js?1676537878470"></script>
+
+<link href="/bitrix/templates/furniture_blue/common.css" type="text/css" rel="stylesheet" />
+<link href="/bitrix/templates/furniture_blue/colors.css" type="text/css" rel="stylesheet" />
+<link href="/bitrix/templates/furniture_blue/css/font-awesome.min.css" type="text/css" rel="stylesheet" />
+
+
+
+
+
+	<!--[if lte IE 6]>
+	<style type="text/css">
+		
+		#banner-overlay { 
+			background-image: none;
+			filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/bitrix/templates/furniture_blueimages/overlay.png', sizingMethod = 'crop'); 
+		}
+		
+		div.product-overlay {
+			background-image: none;
+			filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='/bitrix/templates/furniture_blueimages/product-overlay.png', sizingMethod = 'crop');
+		}
+		
+	</style>
+	<![endif]-->
+
+	<title>Статья на конференцию</title>
+</head>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript" >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(54392632, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/54392632" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<body>
+	<div id="panel"></div>
+	<div id="page-wrapper">
+		<div id="header">
+			
+			<table id="logo">
+				<tr>
+					<td><a href="/" title="На главную страницу"><img src="/include/logo.gif"  /></a>
+					</td>
+				</tr>
+			</table>
+			
+			
+			
+			<div id="top-icons">
+				<a href="/" class="home-icon-" title="На главную страницу"><i class="fa fa-home" aria-hidden="true"></i></a>
+				<a href="/search/" class="search-icon-" title="Поиск"><i class="fa fa-search" aria-hidden="true"></i></a>
+				<a href="/contacts/" class="feedback-icon-" title="Обратная связь"><i class="fa fa-envelope-o" aria-hidden="true"></i></a>
+				<a href="/ajax/form.php?FORM_ID=1" class="form-fos" title="Обратная связь"><i class="fa fa-phone" aria-hidden="true"></i></a><!--http://www.cksit-rspp.ru/ajax/form.php?FORM_ID=1-->
+			</div>
+			<div id="top-login">
+				<p><a href="/login/">Авторизация</a></p><br>
+									<a href="/personal/subscribe/subscr_edit.php" class="btn">Подписаться</a>
+							</div>
+			<div id="top-menu">
+				<div id="top-menu-inner">
+					<div id="bxdynamic_LkGdQn_start" style="display:none"></div>
+<ul id="horizontal-multilevel-menu">
+
+
+	
+	
+					<li><a href="/products/" class="root-item">Направления работы</a>
+				<ul>
+		
+	
+	
+
+	
+	
+		
+							<li><a href="/products/rtu/">РТУ</a></li>
+			
+		
+	
+	
+
+	
+	
+		
+							<li><a href="/products/373/">Межотраслевая координация в области ИТ стандартизации</a></li>
+			
+		
+	
+	
+
+	
+	
+		
+							<li><a href="/products/380/">Стандартизация</a></li>
+			
+		
+	
+	
+
+	
+	
+		
+							<li><a href="/products/372/">Популяризация</a></li>
+			
+		
+	
+	
+
+	
+	
+		
+							<li><a href="/products/368/">Научные исследования</a></li>
+			
+		
+	
+	
+
+	
+	
+		
+							<li><a href="/products/369/">Подготовка кадров</a></li>
+			
+		
+	
+	
+
+	
+	
+		
+							<li><a href="/products/370/">Международное взаимодействие</a></li>
+			
+		
+	
+	
+
+	
+	
+		
+							<li><a href="/products/371/">Законодательные и нормативные предложения</a></li>
+			
+		
+	
+	
+
+			</ul></li>	
+	
+		
+							<li><a href="/services/" class="root-item"></a></li>
+			
+		
+	
+	
+
+	
+	
+		
+							<li><a href="/contacts/" class="root-item">Контакты</a></li>
+			
+		
+	
+	
+
+	
+	
+		
+							<li><a href="/obyavleniya/" class="root-item">Объявления</a></li>
+			
+		
+	
+	
+
+
+</ul>
+<div class="menu-clear-left"></div>
+<div id="bxdynamic_LkGdQn_end" style="display:none"></div>				</div>
+			</div>
+		</div>
+		
+		<div id="content" >
+		
+			<div id="sidebar">
+				<div id="bxdynamic_XEVOpk_start" style="display:none"></div>Р—Р°РіСЂСѓР·РєР°...<div id="bxdynamic_XEVOpk_end" style="display:none"></div>			<div class="content-block sidebar_news">
+				<div class="content-block-inner">
+					<h3 class="content-block-title">Новости в области ИТ стандартизации</h3>
+					<div id="bxdynamic_7DqYyc_start" style="display:none"></div><div class="news-list">
+<dl class="block-list">
+		<dt>11.11.2026</dt>
+		<dd><a href="/news/4018/">Новые проекты международных ИТ стандартов, поступившие на рассмотрение в ТК-22 с 1 по 10 ноября 2026...</a></dd>
+		<dt>03.11.2026</dt>
+		<dd><a href="/news/3973/">Отчет о работе Комитета РСПП по техническому регулированию за октябрь 2026 года</a></dd>
+		<dt>03.11.2026</dt>
+		<dd><a href="/news/3972/">Национальные стандарты в области ИТ за октябрь 2026 года</a></dd>
+		<dt>02.11.2026</dt>
+		<dd><a href="/news/3968/">Выпуск №3 &#40;2026&#41; журнала &quot;ИТ-Стандарт&quot;</a></dd>
+		<dt>02.11.2026</dt>
+		<dd><a href="/news/3967/">Участие в открытом совместном заседании Комитета РСПП и ТК 711 &quot;Умные &#40;SMART&#41; документы...</a></dd>
+		<dt>02.11.2026</dt>
+		<dd><a href="/news/3965/">Новые проекты международных ИТ стандартов, поступившие на рассмотрение в ТК-22 с 21 по 31 октября 20...</a></dd>
+		<dt>21.10.2026</dt>
+		<dd><a href="/news/3942/">Новые проекты международных ИТ стандартов, поступившие на рассмотрение в ТК-22 с 11 по 20 октября 20...</a></dd>
+</dl>
+</div>
+<div id="bxdynamic_7DqYyc_end" style="display:none"></div>				</div>
+			</div>
+				
+			<div class="content-block">
+				<div class="content-block-inner">
+					
+					<div id="bxdynamic_Yt7gcC_start" style="display:none"></div><div id="search">
+	<form action="/search/">
+		<div class="rounded-box">
+			<div class="search-inner-box"><input type="text" name="q" maxlength="50" /></div>
+		</div>
+		<div id="search-button">
+			<input type="submit" name="s" onfocus="this.blur();" value="Поиск" id="search-submit-button">
+		</div>
+	</form>
+</div><div id="bxdynamic_Yt7gcC_end" style="display:none"></div>				</div>
+			</div>
+							</div>
+		
+			<div id="workarea">
+        <div id="banner">
+          <img src="/bitrix/templates/furniture_blue/images/banner2.jpg" alt="" />
+          <!--<table id="banner-layout" cellspacing="0">
+				<tr>
+
+					<td id="banner-slogan">
+						<span style="font-size: 14pt;"><span style="text-align: center; font-size: 14pt;"></span></span><span style="text-align: center; font-family: Arial, Helvetica; font-size: 14pt;"></span><span style="text-align: center; font-size: 14pt;"><span style="font-family: Arial, Helvetica;"></span></span><span style="text-align: center; font-size: 14pt;">Комитет РСПП по техническому регулированию, стандартизации и оценке соответствия</span>					</td>
+					<td id="banner-image">
+						<div id="banner-overlay"></div>
+						<div class="banner-text">Р¦РµРЅС‚СЂ РєРѕРјРїРµС‚РµРЅС†РёРё РІ РѕР±Р»Р°СЃС‚Рё СЃС‚Р°РЅРґР°СЂС‚РёР·Р°С†РёРё РёРЅС„РѕСЂРјР°С†РёРѕРЅРЅС‹С… С‚РµС…РЅРѕР»РѕРіРёР№.</div>
+					</td>
+				</tr>
+			</table>-->
+
+        </div>
+				<h1 id="pagetitle">Статья на конференцию</h1><p style="text-align: center;">
+ <img width="307" alt="Эмблема ИТС 2026 юбилейная итог.jpg" src="/upload/medialibrary/be5/aokef2xvc2nmrq0s06a5lfk66k67oeru.jpg" height="304" title="Эмблема ИТС 2026 юбилейная итог.jpg">
+</p>
+<p style="text-align: justify;">
+</p>
+<p style="text-align: justify;">
+</p>
+<p style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"><b><span style="font-size: 16pt;"><br>
+ </span></b></span>
+</p>
+<p style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"><b><span style="font-size: 18pt;">Уважаемые участники конференции!</span></b></span>
+</p>
+<p style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"><b>По итогам конференции ИТ-Стандарт 2026 года будет издан сборник статей.</b></span>
+</p>
+<p style="text-align: justify;">
+</p>
+<p style="text-align: justify;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times;"><span style="color: #ee1d24; font-size: 16pt;">&nbsp; &nbsp;<b>С</b></span><span style="color: #ee1d24; font-size: 16pt;"><b>борник трудов не рецензируется в РИНЦ.</b></span></span>
+</p>
+<p style="text-align: justify;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"><b><span style="color: #ee1d24; font-size: 16pt;">&nbsp; &nbsp;</span></b></span><span style="font-family: &quot;Times New Roman&quot;, Times;"><b><span style="color: #ee1d24; font-size: 16pt;">Приём статей в сборник трудов конференции проводится до 25 декабря 2026 года.</span></b><span style="font-size: 16pt;"> </span><span style="font-size: 14pt;">Статью можно прислать и после проведения конференции, но </span><b><span style="font-size: 14pt;">не позднее установленных сроков</span></b><span style="font-size: 14pt;">.</span></span>
+</p>
+<p style="text-align: justify;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"><b><span style="color: #ee1d24;">&nbsp; &nbsp;<span style="color: #000000;">При приеме статей Оргкомитет имеет право принять следующее решение:</span></span></b></span>
+</p>
+<p style="text-align: justify;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">1. Принять статью к публикации в сборник трудов конференции.</span>
+</p>
+<p style="text-align: justify;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">2. Отказать в публикации статьи.</span>
+</p>
+<p style="text-align: justify;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp; &nbsp;Отправляю статью в сборник трудов конференции автор дает согласие на публикацию всех материалов.</span>
+</p>
+<p style="text-align: justify;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp; &nbsp;Статьи присылать <b><span style="color: #ee1d24;">Андриановой Елене Гельевне</span></b> по адрес<span style="font-family: &quot;Times New Roman&quot;, Times;">у:&nbsp;</span></span><span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"> </span><a href="mailto:dtghmflysq@gmail.com"><span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">dtghmflysq@gmail.com</span></a><span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp;с указанием в копии&nbsp;</span><a href="mailto:tk22@itstandard.ru"><span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">tk22@itstandard.ru</span></a><span style="font-size: 18.6667px;">&nbsp;.&nbsp;</span><span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">Тексты докладов не рецензируются и не редактируются.</span>
+</p>
+<p style="text-align: justify;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"><b><span style="color: #ee1d24;">&nbsp;Присланные для публикации статьи </span></b>будут включены<b><span style="color: #ee1d24;"> </span></b>в электронную и печатную версии Сборника трудов конференции<b><span style="color: #ee1d24;"> ТОЛЬКО при наличии&nbsp;</span></b></span><span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"><b><span style="color: #ee1d24;">Экспертного заключения о возможности открытого опубликования материалов статьи, </span></b>полученное в организации, где работают авторы статьи.<b><span style="color: #ee1d24;"> </span>Экспертное заключение присылать<span style="color: #ee1d24;">&nbsp;Андриановой Елене Гельевне.</span></b></span>
+</p>
+<p style="text-align: justify;">
+ <b style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp; <span style="color: #ee1d24;">&nbsp;</span><span style="color: #ee1d24;">Шаблон статьи</span> </b><span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">для конференции ИТ-Стандарт 2026 <b>доступен</b></span><b style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp;<a href="https://disk.yandex.ru/i/fNP7dOMOzhXt3g" target="_blank">по ссылке</a><span style="color: #0000ff;">.</span> </b><span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">Статью необходимо оформлять непосредственно в шаблоне</span><b style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">. &nbsp;&nbsp;</b>
+</p>
+<p style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"><b>&nbsp; &nbsp;<a href="https://disk.yandex.ru/i/fNP7dOMOzhXt3g" target="_blank"><img width="102" alt="word.png" src="/upload/medialibrary/6d8/5aze9qy2blbkotxza32dunp16umpdfnc.png" height="102" title="word.png"></a></b></span>
+</p>
+<p style="text-align: justify;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"><b>&nbsp; &nbsp;Все принятые к публикации статьи в сборник трудов конференции&nbsp;будут отображаться в списке статей</b><b>, расположенном ниже.</b></span><span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"><b>&nbsp;</b></span>
+</p>
+<p style="text-align: justify;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp; &nbsp;Версия </span><b style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">АКТУАЛЬНА на 12.11.2026 года</b><span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"><span style="color: #0000ff;">.</span> Список обновляется раз неделю по мере поступления статей.</span>
+</p>
+<table border="1" cellpadding="1" cellspacing="1" align="center">
+<tbody>
+<tr>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"><b>№</b></span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"><b>ФИО авторов статьи</b>&nbsp; &nbsp;</span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"><b>Название статьи</b>&nbsp; &nbsp;</span>
+	</td>
+	<td>
+		<p style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;"><b>Экспертное заключение о возможности опубликования</b></span>
+		</p>
+	</td>
+</tr>
+<tr>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">1</span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp;Лихота М.П.</span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp;Информационная безопасность информационно-телекоммуникационной системы оператора подвижной связи как важный фактор интероперабельности</span>
+	</td>
+	<td>
+		<p style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">Есть</span>
+		</p>
+	</td>
+</tr>
+<tr>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">2</span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp;Брындин Е.Г.</span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">Технологические аспекты стандартизации ИИ для синхротронов&nbsp;</span>
+	</td>
+	<td>
+		<p style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">Есть</span>
+		</p>
+	</td>
+</tr>
+<tr>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">3</span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp;Сорокин А.В., Гайнаншина Л.А.</span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">Интеграция автоматизированных систем: проблемы и решения&nbsp;</span>
+	</td>
+	<td>
+		<p style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">Нет</span>
+		</p>
+	</td>
+</tr>
+<tr>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">4</span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp;Ахмадишин И.Н.</span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">Перспективнй подход к обеспечению взаимодейсвия информационных систем&nbsp;</span>
+	</td>
+	<td>
+		<p style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">Нет</span>
+		</p>
+	</td>
+</tr>
+<tr>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">5</span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp;Богаенко Е.К.</span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">Автоматизация сквозной трассировки требований и артефактов разработки цифровых продуктов&nbsp;</span>
+	</td>
+	<td>
+		<p style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">Нет</span>
+		</p>
+	</td>
+</tr>
+<tr>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">6</span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp;</span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp;</span>
+	</td>
+	<td>
+		 &nbsp;
+	</td>
+</tr>
+<tr>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">7</span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp;</span>
+	</td>
+	<td style="text-align: center;">
+ <span style="font-family: &quot;Times New Roman&quot;, Times; font-size: 14pt;">&nbsp;</span>
+	</td>
+	<td>
+		 &nbsp;
+	</td>
+</tr>
+</tbody>
+</table>
+ <br>			</div>
+			<div id="sidebar-right" class=" ">
+					<div class="content-block">
+	<div class="content-block-inner">
+		<h3 class="content-block-title">Объявления</h3>
+		 <div class="news-list">
+		<p class="news-item" id="bx_651765591_3867">
+							<span class="news-date-time">06.08.2026</span>
+											<a href="/obyavleniya/vi-mezhdunarodnyy-tekhnologicheskiy-forum-rossiyskaya-nedelya-standartizatsii-2026/"><b>VI Международный технологический форум «Российская неделя стандартизации 2026»</b></a><br />
+														</p>
+</div>
+	</div>
+</div>
+<div class="content-block">
+	<div class="content-block-inner">
+		<h3 class="content-block-title">Наши партнёры</h3>
+		<div class="news-list">
+		<p class="news-item" id="bx_1373509569_540">
+		Комитет РСПП по техническому регулированию<br><br>
+		<a href="http://www.rgtr.ru/"><img src="/upload/iblock/c56/c56755242e90ed5fe6175326a430e3c9.jpg" /></a>
+	</p>
+		<p class="news-item" id="bx_1373509569_528">
+		ФА &quot;Росстандарт&quot;<br><br>
+		<a href="https://www.gost.ru/portal/gost/"><img src="/upload/iblock/dcd/dcd6b8776435b48f619faf7de4ffa470.jpg" /></a>
+	</p>
+		<p class="news-item" id="bx_1373509569_524">
+		Сайт национальной программы ЦЭ<br><br>
+		<a href="https://digital.ac.gov.ru/"><img src="/upload/iblock/2cb/2cb6c3f007a4a02865f3c02caccd97ce.jpg" /></a>
+	</p>
+		<p class="news-item" id="bx_1373509569_525">
+		Совместный технический комитет ИСО/МЭК &quot;Информационные технологии&quot;<br><br>
+		<a href="https://www.iso.org/committee/45020.html"><img src="/upload/iblock/985/985ac21c0c1998916171f86d3c7dd7c4.gif" /></a>
+	</p>
+		<p class="news-item" id="bx_1373509569_527">
+		Евразийская экономическая комиссия<br><br>
+		<a href="http://www.eurasiancommission.org/"><img src="/upload/iblock/b68/b682bc06126d3a463ac082bbe52da331.jpg" /></a>
+	</p>
+		<p class="news-item" id="bx_1373509569_526">
+		Международный союз электросвязи<br><br>
+		<a href="https://www.itu.int/ru/Pages/default.aspx"><img src="/upload/iblock/f95/f957f19a993057bd41d37968caefd24d.jpg" /></a>
+	</p>
+		<p class="news-item" id="bx_1373509569_718">
+		Международная электротехническая комиссия<br><br>
+		<a href="https://www.iec.ch/#%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0"><img src="/upload/iblock/699/699ae04d24562b2bc89201d146326f68.jpg" /></a>
+	</p>
+		<p class="news-item" id="bx_1373509569_2496">
+		Российский институт стандартизации<br><br>
+		<a href="https://www.standards.ru/registration.aspx?Action=Activation&ActivationCode=4c3bc18c-2bda-4664-9850-5a0f95ddcbf5"><img src="/upload/iblock/639/b14hf1zedobwxhz7n7hmq9zt07dodvde.jpg" /></a>
+	</p>
+		<p class="news-item" id="bx_1373509569_2498">
+		IEEE<br><br>
+		<a href=" https://standards.ieee.org/standard/"><img src="/upload/iblock/a8b/13cqn7iirb3jx9am71hsgkdsmn8mawwg.jpg" /></a>
+	</p>
+
+</div>
+	</div>
+</div>			</div><!--/#sidebar-right-->
+		</div>
+		<div id="space-for-footer"></div>
+	</div>
+	
+	<div id="footer">
+	
+		<div id="copyright">
+© ИСИТ(Институт стандартизации информационных технологий)&nbsp; Все права зарегистрированы.		</div>
+		<div class="footer-links">	
+<div id="bxdynamic_g8taYv_start" style="display:none"></div>			<ul id="footer-links">
+				<li>
+					<a href="/contacts/">Контакты</a>
+				</li>
+			</ul>
+<div id="bxdynamic_g8taYv_end" style="display:none"></div>		</div>
+		<div id="footer-design"><a href="http://www.1c-bitrix.ru" title="Работает на &laquo;1С-Битрикс: Управление сайтом&raquo;">Работает на &laquo;1С-Битрикс: Управление сайтом&raquo;</a></div>
+	</div>
+	<script>
+		(function(){
+			var not_lsb = "";
+			function hideSidebars(){
+				if(document.body.clientWidth < 1725){
+					document.querySelector("#sidebar").style.display = "none";
+					document.querySelector("#workarea").style.width = "100%";
+				}else{
+					document.querySelector("#sidebar").style.display = "";
+					document.querySelector("#workarea").style.width = "80%";
+				}
+				
+				document.querySelector("#sidebar-right").style.display = "none";
+			}
+			if(not_lsb == "Y"){
+				console.log("NLSB");
+				hideSidebars();
+				window.addEventListener("resize", function(){
+					console.log("NLSB RESIZE");
+					hideSidebars();
+				});
+			}
+		})();
+		
+	</script>
+</body>
+</html><!--edf29919e7fd40cc54009bc9df360424-->

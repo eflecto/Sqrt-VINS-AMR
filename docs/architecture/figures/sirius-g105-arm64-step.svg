@@ -1,0 +1,4325 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="648pt" viewBox="0 0 1152 648" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-21T01:15:53.858546</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 648 
+L 1152 648 
+L 1152 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 129.024 469.152 
+L 533.376 469.152 
+L 533.376 336.96 
+L 129.024 336.96 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m1a2add2e92" d="M 0 0 
+L 0 4 
+" style="stroke: #19242a; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m1a2add2e92" x="148.824742" y="469.152" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <!-- 1 -->
+      <g style="fill: #19242a" transform="translate(146.348649 489.736) scale(0.13 -0.13)">
+       <defs>
+        <path id="Montserrat-SemiBold-846" d="M 998 0 
+L 998 3782 
+L 51 3782 
+L 51 4480 
+L 1830 4480 
+L 1830 0 
+L 998 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Montserrat-SemiBold-846"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m1a2add2e92" x="200.931959" y="469.152" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <!-- 2 -->
+      <g style="fill: #19242a" transform="translate(197.148756 489.736) scale(0.13 -0.13)">
+       <defs>
+        <path id="Montserrat-SemiBold-847" d="M 224 0 
+L 224 557 
+L 2003 2246 
+Q 2330 2560 2422 2774 
+Q 2515 2989 2515 3174 
+Q 2515 3482 2304 3651 
+Q 2093 3821 1683 3821 
+Q 1357 3821 1088 3709 
+Q 819 3597 634 3354 
+L 51 3802 
+Q 314 4147 758 4345 
+Q 1203 4544 1754 4544 
+Q 2240 4544 2598 4387 
+Q 2957 4230 3155 3942 
+Q 3354 3654 3354 3258 
+Q 3354 3040 3296 2825 
+Q 3238 2611 3078 2371 
+Q 2918 2131 2611 1843 
+L 1408 704 
+L 3526 704 
+L 3526 0 
+L 224 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Montserrat-SemiBold-847"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m1a2add2e92" x="253.039175" y="469.152" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <!-- 3 -->
+      <g style="fill: #19242a" transform="translate(249.255972 489.736) scale(0.13 -0.13)">
+       <defs>
+        <path id="Montserrat-SemiBold-848" d="M 1690 -64 
+Q 1216 -64 765 70 
+Q 314 205 6 454 
+L 365 1101 
+Q 602 902 950 780 
+Q 1299 659 1677 659 
+Q 2125 659 2374 841 
+Q 2624 1024 2624 1338 
+Q 2624 1645 2390 1824 
+Q 2157 2003 1651 2003 
+L 1242 2003 
+L 1242 2573 
+L 2253 3782 
+L 224 3782 
+L 224 4480 
+L 3277 4480 
+L 3277 3923 
+L 2189 2630 
+Q 2822 2547 3142 2198 
+Q 3462 1850 3462 1344 
+Q 3462 966 3270 646 
+Q 3078 326 2684 131 
+Q 2291 -64 1690 -64 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Montserrat-SemiBold-848"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m1a2add2e92" x="305.146392" y="469.152" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <!-- 4 -->
+      <g style="fill: #19242a" transform="translate(300.732486 489.736) scale(0.13 -0.13)">
+       <defs>
+        <path id="Montserrat-SemiBold-849" d="M 218 1018 
+L 218 1594 
+L 2426 4480 
+L 3315 4480 
+L 1235 1722 
+L 2701 1722 
+L 2701 2624 
+L 3482 2624 
+L 3482 1722 
+L 4275 1722 
+L 4275 1018 
+L 3482 1018 
+L 3482 0 
+L 2675 0 
+L 2675 1018 
+L 218 1018 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Montserrat-SemiBold-849"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m1a2add2e92" x="357.253608" y="469.152" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <!-- 5 -->
+      <g style="fill: #19242a" transform="translate(353.457202 489.736) scale(0.13 -0.13)">
+       <defs>
+        <path id="Montserrat-SemiBold-84a" d="M 1766 -64 
+Q 1293 -64 841 70 
+Q 390 205 83 454 
+L 435 1101 
+Q 678 902 1024 780 
+Q 1370 659 1754 659 
+Q 2202 659 2451 841 
+Q 2701 1024 2701 1344 
+Q 2701 1555 2592 1715 
+Q 2483 1875 2220 1958 
+Q 1958 2042 1498 2042 
+L 416 2042 
+L 646 4480 
+L 3277 4480 
+L 3277 3782 
+L 1350 3782 
+L 1254 2746 
+L 1683 2746 
+Q 2342 2746 2752 2570 
+Q 3162 2394 3350 2083 
+Q 3539 1773 3539 1376 
+Q 3539 986 3347 656 
+Q 3155 326 2761 131 
+Q 2368 -64 1766 -64 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Montserrat-SemiBold-84a"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m1a2add2e92" x="409.360825" y="469.152" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <!-- 6 -->
+      <g style="fill: #19242a" transform="translate(405.285122 489.736) scale(0.13 -0.13)">
+       <defs>
+        <path id="Montserrat-SemiBold-84b" d="M 2221 -64 
+Q 1306 -64 794 509 
+Q 282 1082 282 2163 
+Q 282 2931 560 3462 
+Q 838 3994 1334 4269 
+Q 1830 4544 2477 4544 
+Q 2816 4544 3123 4473 
+Q 3430 4403 3654 4256 
+L 3347 3629 
+Q 3168 3750 2950 3798 
+Q 2733 3846 2496 3846 
+Q 1862 3846 1491 3459 
+Q 1120 3072 1120 2304 
+Q 1120 2298 1120 2298 
+Q 1318 2528 1628 2646 
+Q 1939 2765 2317 2765 
+Q 2758 2765 3107 2595 
+Q 3456 2426 3657 2115 
+Q 3859 1805 3859 1389 
+Q 3859 941 3638 617 
+Q 3418 294 3046 115 
+Q 2675 -64 2221 -64 
+z
+M 2176 589 
+Q 2566 589 2809 793 
+Q 3053 998 3053 1350 
+Q 3053 1702 2809 1907 
+Q 2566 2112 2157 2112 
+Q 1754 2112 1501 1894 
+Q 1248 1677 1248 1344 
+Q 1248 1030 1488 809 
+Q 1728 589 2176 589 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Montserrat-SemiBold-84b"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m1a2add2e92" x="461.468041" y="469.152" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <!-- 7 -->
+      <g style="fill: #19242a" transform="translate(457.516244 489.736) scale(0.13 -0.13)">
+       <defs>
+        <path id="Montserrat-SemiBold-84c" d="M 1030 0 
+L 2720 3776 
+L 954 3776 
+L 954 3014 
+L 179 3014 
+L 179 4480 
+L 3661 4480 
+L 3661 3923 
+L 1920 0 
+L 1030 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Montserrat-SemiBold-84c"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m1a2add2e92" x="513.575258" y="469.152" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <!-- 8 -->
+      <g style="fill: #19242a" transform="translate(509.337055 489.736) scale(0.13 -0.13)">
+       <defs>
+        <path id="Montserrat-SemiBold-84d" d="M 2080 -64 
+Q 1523 -64 1113 99 
+Q 704 262 480 566 
+Q 256 870 256 1286 
+Q 256 1658 441 1926 
+Q 627 2195 973 2355 
+Q 704 2502 560 2742 
+Q 416 2982 416 3296 
+Q 416 3680 624 3958 
+Q 832 4237 1206 4390 
+Q 1581 4544 2080 4544 
+Q 2579 4544 2956 4390 
+Q 3334 4237 3545 3958 
+Q 3757 3680 3757 3296 
+Q 3757 2982 3609 2742 
+Q 3462 2502 3194 2355 
+Q 3539 2195 3728 1926 
+Q 3917 1658 3917 1286 
+Q 3917 870 3689 566 
+Q 3462 262 3049 99 
+Q 2637 -64 2080 -64 
+z
+M 2080 589 
+Q 2541 589 2809 781 
+Q 3078 973 3078 1312 
+Q 3078 1645 2809 1837 
+Q 2541 2029 2080 2029 
+Q 1619 2029 1356 1837 
+Q 1094 1645 1094 1312 
+Q 1094 973 1356 781 
+Q 1619 589 2080 589 
+z
+M 2080 2630 
+Q 2477 2630 2707 2800 
+Q 2938 2970 2938 3258 
+Q 2938 3558 2701 3724 
+Q 2464 3891 2080 3891 
+Q 1696 3891 1465 3724 
+Q 1235 3558 1235 3258 
+Q 1235 2970 1462 2800 
+Q 1690 2630 2080 2630 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Montserrat-SemiBold-84d"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_9">
+     <!-- Индекс $i$ по возрастанию $\lambda_i$ -->
+     <g style="fill: #19242a" transform="translate(228.72 510.551) scale(0.14 -0.14)">
+      <defs>
+       <path id="Montserrat-SemiBold-6dd" d="M 634 0 
+L 634 4480 
+L 1453 4480 
+L 1453 1299 
+L 3859 4480 
+L 4634 4480 
+L 4634 0 
+L 3814 0 
+L 3814 3174 
+L 1408 0 
+L 634 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-78b" d="M 538 0 
+L 538 3418 
+L 1338 3418 
+L 1338 2029 
+L 3059 2029 
+L 3059 3418 
+L 3859 3418 
+L 3859 0 
+L 3059 0 
+L 3059 1350 
+L 1338 1350 
+L 1338 0 
+L 538 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-77d" d="M 58 -762 
+L 58 678 
+L 224 678 
+Q 461 691 582 915 
+Q 704 1139 752 1494 
+Q 800 1850 819 2246 
+L 864 3418 
+L 3680 3418 
+L 3680 678 
+L 4186 678 
+L 4186 -762 
+L 3437 -762 
+L 3437 0 
+L 800 0 
+L 800 -762 
+L 58 -762 
+z
+M 2880 678 
+L 2880 2739 
+L 1568 2739 
+L 1549 2189 
+Q 1536 1869 1507 1574 
+Q 1478 1280 1404 1046 
+Q 1331 813 1197 678 
+L 2880 678 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-77e" d="M 2131 -45 
+Q 1562 -45 1136 182 
+Q 710 410 476 803 
+Q 243 1197 243 1709 
+Q 243 2221 470 2614 
+Q 698 3008 1098 3232 
+Q 1498 3456 2010 3456 
+Q 2509 3456 2899 3238 
+Q 3290 3021 3514 2621 
+Q 3738 2221 3738 1690 
+Q 3738 1638 3734 1574 
+Q 3731 1510 3725 1453 
+L 1043 1453 
+Q 1114 1082 1408 858 
+Q 1702 634 2150 634 
+Q 2720 634 3078 1005 
+L 3507 512 
+Q 3034 -45 2131 -45 
+z
+M 1037 1984 
+L 2976 1984 
+Q 2925 2355 2662 2585 
+Q 2400 2816 2010 2816 
+Q 1619 2816 1356 2589 
+Q 1094 2362 1037 1984 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-787" d="M 2989 0 
+L 1958 1370 
+L 1338 1370 
+L 1338 0 
+L 538 0 
+L 538 3418 
+L 1338 3418 
+L 1338 2035 
+L 1971 2035 
+L 2989 3418 
+L 3846 3418 
+L 2605 1779 
+L 3930 0 
+L 2989 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-78f" d="M 2093 -45 
+Q 1555 -45 1136 182 
+Q 717 410 480 803 
+Q 243 1197 243 1709 
+Q 243 2221 480 2614 
+Q 717 3008 1136 3232 
+Q 1555 3456 2093 3456 
+Q 2592 3456 2973 3254 
+Q 3354 3053 3552 2662 
+L 2938 2304 
+Q 2784 2547 2563 2662 
+Q 2342 2778 2086 2778 
+Q 1645 2778 1347 2490 
+Q 1050 2202 1050 1709 
+Q 1050 1210 1347 925 
+Q 1645 640 2086 640 
+Q 2342 640 2563 755 
+Q 2784 870 2938 1114 
+L 3552 755 
+Q 3354 371 2973 163 
+Q 2592 -45 2093 -45 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-8bd" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBoldItalic-2d7" d="M 186 0 
+L 864 3418 
+L 1664 3418 
+L 986 0 
+L 186 0 
+z
+M 1440 3981 
+Q 1229 3981 1097 4112 
+Q 966 4243 966 4429 
+Q 966 4640 1116 4790 
+Q 1267 4941 1504 4941 
+Q 1721 4941 1855 4816 
+Q 1990 4691 1990 4512 
+Q 1990 4275 1839 4128 
+Q 1689 3981 1440 3981 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-78d" d="M 538 0 
+L 538 3418 
+L 3814 3418 
+L 3814 0 
+L 3021 0 
+L 3021 2739 
+L 1338 2739 
+L 1338 0 
+L 538 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-78c" d="M 2061 -45 
+Q 1536 -45 1126 182 
+Q 717 410 480 803 
+Q 243 1197 243 1709 
+Q 243 2221 480 2614 
+Q 717 3008 1126 3232 
+Q 1536 3456 2061 3456 
+Q 2592 3456 3005 3232 
+Q 3418 3008 3651 2614 
+Q 3885 2221 3885 1709 
+Q 3885 1197 3651 803 
+Q 3418 410 3005 182 
+Q 2592 -45 2061 -45 
+z
+M 2061 640 
+Q 2502 640 2790 928 
+Q 3078 1216 3078 1709 
+Q 3078 2202 2790 2490 
+Q 2502 2778 2061 2778 
+Q 1773 2778 1545 2646 
+Q 1318 2515 1184 2275 
+Q 1050 2035 1050 1709 
+Q 1050 1382 1184 1142 
+Q 1318 902 1545 771 
+Q 1773 640 2061 640 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-776" d="M 538 0 
+L 538 3418 
+L 2208 3418 
+Q 2829 3418 3184 3187 
+Q 3539 2957 3539 2534 
+Q 3539 2272 3401 2080 
+Q 3264 1888 3014 1779 
+Q 3648 1594 3648 960 
+Q 3648 506 3309 253 
+Q 2970 0 2278 0 
+L 538 0 
+z
+M 1299 582 
+L 2214 582 
+Q 2874 582 2874 1011 
+Q 2874 1459 2240 1459 
+L 1299 1459 
+L 1299 582 
+z
+M 1299 1990 
+L 2138 1990 
+Q 2758 1990 2758 2419 
+Q 2758 2835 2138 2835 
+L 1299 2835 
+L 1299 1990 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-782" d="M 1619 -58 
+Q 1222 -58 841 35 
+Q 461 128 160 301 
+L 384 896 
+Q 634 755 947 678 
+Q 1261 602 1574 602 
+Q 1978 602 2208 726 
+Q 2438 851 2438 1069 
+Q 2438 1274 2262 1379 
+Q 2086 1485 1760 1485 
+L 979 1485 
+L 979 2022 
+L 1696 2022 
+Q 2003 2022 2172 2124 
+Q 2342 2227 2342 2413 
+Q 2342 2598 2137 2707 
+Q 1933 2816 1568 2816 
+Q 1056 2816 486 2566 
+L 282 3155 
+Q 928 3456 1536 3469 
+Q 1997 3488 2365 3373 
+Q 2733 3258 2944 3040 
+Q 3155 2822 3155 2528 
+Q 3155 2278 2998 2080 
+Q 2842 1882 2579 1779 
+Q 2899 1690 3075 1491 
+Q 3251 1293 3251 1005 
+Q 3251 691 3040 451 
+Q 2829 211 2461 76 
+Q 2093 -58 1619 -58 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-78e" d="M 2432 -45 
+Q 2106 -45 1824 70 
+Q 1543 186 1338 416 
+L 1338 -1242 
+L 538 -1242 
+L 538 3418 
+L 1299 3418 
+L 1299 2970 
+Q 1504 3219 1795 3337 
+Q 2087 3456 2432 3456 
+Q 2931 3456 3321 3241 
+Q 3712 3027 3939 2633 
+Q 4167 2240 4167 1709 
+Q 4167 1178 3939 784 
+Q 3712 390 3321 172 
+Q 2931 -45 2432 -45 
+z
+M 2343 640 
+Q 2631 640 2858 771 
+Q 3085 902 3219 1142 
+Q 3354 1382 3354 1709 
+Q 3354 2035 3219 2275 
+Q 3085 2515 2858 2646 
+Q 2631 2778 2343 2778 
+Q 2055 2778 1824 2646 
+Q 1594 2515 1459 2275 
+Q 1325 2035 1325 1709 
+Q 1325 1382 1459 1142 
+Q 1594 902 1824 771 
+Q 2055 640 2343 640 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-774" d="M 2611 0 
+L 2611 410 
+Q 2304 -45 1536 -45 
+Q 947 -45 605 243 
+Q 263 531 263 979 
+Q 263 1267 400 1497 
+Q 538 1728 851 1862 
+Q 1165 1997 1683 1997 
+L 2567 1997 
+L 2567 2048 
+Q 2567 2400 2355 2595 
+Q 2144 2790 1715 2790 
+Q 1427 2790 1149 2700 
+Q 871 2611 679 2451 
+L 365 3034 
+Q 640 3245 1021 3350 
+Q 1402 3456 1811 3456 
+Q 2554 3456 2960 3101 
+Q 3367 2746 3367 2003 
+L 3367 0 
+L 2611 0 
+z
+M 2567 1069 
+L 2567 1466 
+L 1741 1466 
+Q 1331 1466 1190 1331 
+Q 1050 1197 1050 1011 
+Q 1050 794 1222 666 
+Q 1395 538 1703 538 
+Q 1997 538 2230 672 
+Q 2464 806 2567 1069 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-790" d="M 1248 0 
+L 1248 2739 
+L 45 2739 
+L 45 3418 
+L 3245 3418 
+L 3245 2739 
+L 2048 2739 
+L 2048 0 
+L 1248 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-783" d="M 538 0 
+L 538 3418 
+L 1338 3418 
+L 1338 1165 
+L 3226 3418 
+L 3955 3418 
+L 3955 0 
+L 3155 0 
+L 3155 2253 
+L 1274 0 
+L 538 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-7a6" d="M 3661 -45 
+Q 3206 -45 2838 134 
+Q 2470 314 2230 634 
+Q 1990 954 1914 1370 
+L 1338 1370 
+L 1338 0 
+L 538 0 
+L 538 3418 
+L 1338 3418 
+L 1338 2093 
+L 1926 2093 
+Q 2003 2502 2246 2809 
+Q 2490 3117 2851 3286 
+Q 3213 3456 3661 3456 
+Q 4179 3456 4579 3235 
+Q 4979 3014 5209 2617 
+Q 5440 2221 5440 1709 
+Q 5440 1197 5209 803 
+Q 4979 410 4579 182 
+Q 4179 -45 3661 -45 
+z
+M 3661 634 
+Q 4083 634 4364 925 
+Q 4646 1216 4646 1709 
+Q 4646 2202 4364 2490 
+Q 4083 2778 3661 2778 
+Q 3245 2778 2963 2490 
+Q 2682 2202 2682 1709 
+Q 2682 1216 2963 925 
+Q 3245 634 3661 634 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBoldItalic-858" d="M 2605 0 
+L 2042 2502 
+L 454 0 
+L -352 0 
+L 1818 3360 
+L 1741 3667 
+Q 1677 3930 1577 4038 
+Q 1478 4147 1261 4147 
+Q 922 4147 627 3910 
+L 422 4474 
+Q 621 4627 883 4707 
+Q 1146 4787 1402 4787 
+Q 1830 4787 2108 4572 
+Q 2387 4358 2522 3782 
+L 3405 0 
+L 2605 0 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#Montserrat-SemiBold-6dd" transform="translate(0 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(82.199921 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-77d" transform="translate(150.899857 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(219.099792 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-787" transform="translate(282.799728 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(344.59967 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(402.699615 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBoldItalic-2d7" transform="translate(430.299591 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(459.19957 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(486.799545 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(554.899475 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(619.49942 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-776" transform="translate(647.099396 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(708.999344 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-782" transform="translate(773.599289 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(828.899231 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-774" transform="translate(897.999161 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(957.699097 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-790" transform="translate(1015.799042 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1067.19899 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(1126.898926 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-783" transform="translate(1195.598862 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-7a6" transform="translate(1265.798798 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1354.698715 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBoldItalic-858" transform="translate(1382.298691 0.796875)"/>
+      <use xlink:href="#Montserrat-SemiBoldItalic-2d7" transform="translate(1440.998642 -15.225) scale(0.7)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9">
+      <path d="M 129.024 438.51147 
+L 533.376 438.51147 
+" clip-path="url(#p1db7d4004d)" style="fill: none; stroke: #ccd2d4; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <defs>
+       <path id="mc13811317d" d="M 0 0 
+L -4 0 
+" style="stroke: #19242a; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mc13811317d" x="129.024" y="438.51147" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <!-- 0 -->
+      <g style="fill: #19242a" transform="translate(112.275406 444.80347) scale(0.13 -0.13)">
+       <defs>
+        <path id="Montserrat-SemiBold-845" d="M 2150 -64 
+Q 1619 -64 1196 205 
+Q 774 474 528 989 
+Q 282 1504 282 2240 
+Q 282 2976 528 3491 
+Q 774 4006 1196 4275 
+Q 1619 4544 2150 4544 
+Q 2688 4544 3110 4275 
+Q 3533 4006 3779 3491 
+Q 4026 2976 4026 2240 
+Q 4026 1504 3779 989 
+Q 3533 474 3110 205 
+Q 2688 -64 2150 -64 
+z
+M 2150 659 
+Q 2611 659 2899 1043 
+Q 3187 1427 3187 2240 
+Q 3187 3053 2899 3437 
+Q 2611 3821 2150 3821 
+Q 1696 3821 1408 3437 
+Q 1120 3053 1120 2240 
+Q 1120 1427 1408 1043 
+Q 1696 659 2150 659 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Montserrat-SemiBold-845"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_11">
+      <path d="M 129.024 394.739285 
+L 533.376 394.739285 
+" clip-path="url(#p1db7d4004d)" style="fill: none; stroke: #ccd2d4; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mc13811317d" x="129.024" y="394.739285" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <!-- 0,5 -->
+      <g style="fill: #19242a" transform="translate(101.666188 401.031285) scale(0.13 -0.13)">
+       <defs>
+        <path id="Montserrat-SemiBold-8c9" d="M 314 -966 
+L 570 13 
+Q 435 70 352 192 
+Q 269 314 269 486 
+Q 269 723 416 870 
+Q 563 1018 787 1018 
+Q 1011 1018 1158 870 
+Q 1306 723 1306 486 
+Q 1306 384 1277 272 
+Q 1248 160 1158 -64 
+L 832 -966 
+L 314 -966 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Montserrat-SemiBold-845"/>
+       <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(66.09375 0)"/>
+       <use xlink:href="#Montserrat-SemiBold-84a" transform="translate(90.5 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13">
+      <path d="M 129.024 350.967099 
+L 533.376 350.967099 
+" clip-path="url(#p1db7d4004d)" style="fill: none; stroke: #ccd2d4; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#mc13811317d" x="129.024" y="350.967099" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <!-- 1 -->
+      <g style="fill: #19242a" transform="translate(116.071813 357.259099) scale(0.13 -0.13)">
+       <use xlink:href="#Montserrat-SemiBold-846"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_13">
+     <!-- Собственное значение $\lambda_i$ -->
+     <g style="fill: #19242a" transform="translate(94.403188 491.066) rotate(-90) scale(0.13 -0.13)">
+      <defs>
+       <path id="Montserrat-SemiBold-6e9" d="M 2688 -64 
+Q 2176 -64 1737 105 
+Q 1299 275 976 585 
+Q 653 896 474 1318 
+Q 295 1741 295 2240 
+Q 295 2739 474 3161 
+Q 653 3584 976 3894 
+Q 1299 4205 1737 4374 
+Q 2176 4544 2695 4544 
+Q 3245 4544 3699 4352 
+Q 4154 4160 4467 3795 
+L 3930 3290 
+Q 3443 3814 2733 3814 
+Q 2266 3814 1904 3612 
+Q 1543 3411 1338 3056 
+Q 1133 2701 1133 2240 
+Q 1133 1779 1338 1424 
+Q 1543 1069 1904 867 
+Q 2266 666 2733 666 
+Q 3450 666 3930 1197 
+L 4467 685 
+Q 4154 320 3699 128 
+Q 3245 -64 2688 -64 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-775" d="M 2170 -64 
+Q 1331 -64 838 457 
+Q 346 979 346 2106 
+Q 346 3123 784 3724 
+Q 1222 4326 2138 4518 
+L 3725 4858 
+L 3840 4141 
+L 2400 3846 
+Q 2253 3814 2054 3756 
+Q 1856 3699 1657 3568 
+Q 1459 3437 1308 3193 
+Q 1158 2950 1120 2554 
+Q 1344 2829 1667 2976 
+Q 1990 3123 2387 3123 
+Q 2867 3123 3238 2921 
+Q 3610 2720 3821 2365 
+Q 4032 2010 4032 1555 
+Q 4032 1082 3801 717 
+Q 3571 352 3152 144 
+Q 2733 -64 2170 -64 
+z
+M 2234 582 
+Q 2522 582 2742 707 
+Q 2963 832 3088 1049 
+Q 3213 1267 3213 1536 
+Q 3213 1933 2941 2192 
+Q 2669 2451 2221 2451 
+Q 1779 2451 1504 2201 
+Q 1229 1952 1229 1555 
+Q 1229 1286 1357 1065 
+Q 1485 845 1712 713 
+Q 1939 582 2234 582 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-795" d="M 1606 1088 
+Q 960 1088 601 1385 
+Q 243 1683 243 2323 
+L 243 3418 
+L 1043 3418 
+L 1043 2374 
+Q 1043 2035 1238 1881 
+Q 1434 1728 1779 1728 
+Q 1990 1728 2208 1779 
+Q 2426 1830 2637 1920 
+L 2637 3418 
+L 3437 3418 
+L 3437 0 
+L 2637 0 
+L 2637 1325 
+Q 2406 1216 2147 1152 
+Q 1888 1088 1606 1088 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#Montserrat-SemiBold-6e9" transform="translate(0 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(72.09993 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-775" transform="translate(136.699875 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(203.399811 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-790" transform="translate(261.499756 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-776" transform="translate(312.899704 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(374.799652 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(438.499588 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(507.199524 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(575.89946 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(640.499405 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(704.199341 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-782" transform="translate(731.799316 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(787.099258 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-774" transform="translate(855.799194 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-795" transform="translate(915.49913 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(977.599075 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(1041.299011 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-783" transform="translate(1109.998947 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(1180.198883 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1243.898819 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBoldItalic-858" transform="translate(1271.498795 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBoldItalic-2d7" transform="translate(1330.198746 -15.928125) scale(0.7)"/>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_15">
+    <path d="M 129.024 350.967099 
+L 533.376 350.967099 
+" clip-path="url(#p1db7d4004d)" style="fill: none; stroke-dasharray: 2.85,2.85; stroke-dashoffset: 0; stroke: #19242a; stroke-width: 0.95"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 129.024 438.51147 
+L 533.376 438.51147 
+" clip-path="url(#p1db7d4004d)" style="fill: none; stroke: #656e72; stroke-width: 0.75; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 129.024 469.152 
+L 129.024 336.96 
+" style="fill: none; stroke: #19242a; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 129.024 469.152 
+L 533.376 469.152 
+" style="fill: none; stroke: #19242a; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_14">
+    <!-- −0,2015 -->
+    <g style="fill: #9d4027" transform="translate(159.824742 461.168969) scale(0.14 -0.14)">
+     <defs>
+      <path id="Montserrat-SemiBold-95a" d="M 416 1920 
+L 416 2560 
+L 3366 2560 
+L 3366 1920 
+L 416 1920 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Montserrat-SemiBold-95a"/>
+     <use xlink:href="#Montserrat-SemiBold-845" transform="translate(59.5 0)"/>
+     <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(125.59375 0)"/>
+     <use xlink:href="#Montserrat-SemiBold-847" transform="translate(151 0)"/>
+     <use xlink:href="#Montserrat-SemiBold-845" transform="translate(209.203125 0)"/>
+     <use xlink:href="#Montserrat-SemiBold-846" transform="translate(276.40625 0)"/>
+     <use xlink:href="#Montserrat-SemiBold-84a" transform="translate(314.5 0)"/>
+    </g>
+   </g>
+   <g id="line2d_17">
+    <defs>
+     <path id="m7893a7a1f3" d="M -3.15 3.15 
+L 3.15 3.15 
+L 3.15 -3.15 
+L -3.15 -3.15 
+z
+" style="stroke: #9d4027; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#p1db7d4004d)">
+     <use xlink:href="#m7893a7a1f3" x="148.824742" y="456.149969" style="fill: #9d4027; stroke: #9d4027; stroke-linejoin: miter"/>
+     <use xlink:href="#m7893a7a1f3" x="200.931959" y="367.675939" style="fill: #9d4027; stroke: #9d4027; stroke-linejoin: miter"/>
+     <use xlink:href="#m7893a7a1f3" x="253.039175" y="356.498438" style="fill: #9d4027; stroke: #9d4027; stroke-linejoin: miter"/>
+     <use xlink:href="#m7893a7a1f3" x="305.146392" y="351.208031" style="fill: #9d4027; stroke: #9d4027; stroke-linejoin: miter"/>
+     <use xlink:href="#m7893a7a1f3" x="357.253608" y="350.970843" style="fill: #9d4027; stroke: #9d4027; stroke-linejoin: miter"/>
+     <use xlink:href="#m7893a7a1f3" x="409.360825" y="350.967226" style="fill: #9d4027; stroke: #9d4027; stroke-linejoin: miter"/>
+     <use xlink:href="#m7893a7a1f3" x="461.468041" y="350.967104" style="fill: #9d4027; stroke: #9d4027; stroke-linejoin: miter"/>
+     <use xlink:href="#m7893a7a1f3" x="513.575258" y="350.967104" style="fill: #9d4027; stroke: #9d4027; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_18">
+    <defs>
+     <path id="m6edb9ccf3f" d="M 0 4.5 
+C 1.193414 4.5 2.338109 4.025852 3.181981 3.181981 
+C 4.025852 2.338109 4.5 1.193414 4.5 0 
+C 4.5 -1.193414 4.025852 -2.338109 3.181981 -3.181981 
+C 2.338109 -4.025852 1.193414 -4.5 0 -4.5 
+C -1.193414 -4.5 -2.338109 -4.025852 -3.181981 -3.181981 
+C -4.025852 -2.338109 -4.5 -1.193414 -4.5 0 
+C -4.5 1.193414 -4.025852 2.338109 -3.181981 3.181981 
+C -2.338109 4.025852 -1.193414 4.5 0 4.5 
+z
+" style="stroke: #19242a; stroke-width: 1.2"/>
+    </defs>
+    <g clip-path="url(#p1db7d4004d)">
+     <use xlink:href="#m6edb9ccf3f" x="148.824742" y="350.9671" style="fill-opacity: 0; stroke: #19242a; stroke-width: 1.2"/>
+     <use xlink:href="#m6edb9ccf3f" x="200.931959" y="350.967099" style="fill-opacity: 0; stroke: #19242a; stroke-width: 1.2"/>
+     <use xlink:href="#m6edb9ccf3f" x="253.039175" y="350.967099" style="fill-opacity: 0; stroke: #19242a; stroke-width: 1.2"/>
+     <use xlink:href="#m6edb9ccf3f" x="305.146392" y="350.967099" style="fill-opacity: 0; stroke: #19242a; stroke-width: 1.2"/>
+     <use xlink:href="#m6edb9ccf3f" x="357.253608" y="350.967099" style="fill-opacity: 0; stroke: #19242a; stroke-width: 1.2"/>
+     <use xlink:href="#m6edb9ccf3f" x="409.360825" y="350.967099" style="fill-opacity: 0; stroke: #19242a; stroke-width: 1.2"/>
+     <use xlink:href="#m6edb9ccf3f" x="461.468041" y="350.967099" style="fill-opacity: 0; stroke: #19242a; stroke-width: 1.2"/>
+     <use xlink:href="#m6edb9ccf3f" x="513.575258" y="350.967099" style="fill-opacity: 0; stroke: #19242a; stroke-width: 1.2"/>
+    </g>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_19">
+     <g>
+      <use xlink:href="#m7893a7a1f3" x="132.18696" y="322.46462" style="fill: #9d4027; stroke: #9d4027; stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="text_15">
+     <!-- Сохранённая $S$, FP32 -->
+     <g style="fill: #19242a" transform="translate(148.43696 326.83962) scale(0.125 -0.125)">
+      <defs>
+       <path id="Montserrat-SemiBold-794" d="M 32 0 
+L 1369 1741 
+L 89 3418 
+L 979 3418 
+L 1811 2304 
+L 2656 3418 
+L 3520 3418 
+L 2240 1747 
+L 3577 0 
+L 2675 0 
+L 1804 1178 
+L 915 0 
+L 32 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-780" d="M 2131 -45 
+Q 1562 -45 1136 182 
+Q 710 410 476 803 
+Q 243 1197 243 1709 
+Q 243 2221 470 2614 
+Q 698 3008 1098 3232 
+Q 1498 3456 2010 3456 
+Q 2509 3456 2899 3238 
+Q 3290 3021 3514 2621 
+Q 3738 2221 3738 1690 
+Q 3738 1638 3734 1574 
+Q 3731 1510 3725 1453 
+L 1043 1453 
+Q 1114 1082 1408 858 
+Q 1702 634 2150 634 
+Q 2720 634 3078 1005 
+L 3507 512 
+Q 3034 -45 2131 -45 
+z
+M 1037 1984 
+L 2976 1984 
+Q 2925 2355 2662 2585 
+Q 2400 2816 2010 2816 
+Q 1619 2816 1356 2589 
+Q 1094 2362 1037 1984 
+z
+M 2618 3955 
+Q 2458 3955 2346 4064 
+Q 2234 4173 2234 4339 
+Q 2234 4512 2346 4621 
+Q 2458 4730 2618 4730 
+Q 2778 4730 2890 4621 
+Q 3002 4512 3002 4339 
+Q 3002 4173 2890 4064 
+Q 2778 3955 2618 3955 
+z
+M 1376 3955 
+Q 1216 3955 1104 4064 
+Q 992 4173 992 4339 
+Q 992 4512 1104 4621 
+Q 1216 4730 1376 4730 
+Q 1536 4730 1648 4621 
+Q 1760 4512 1760 4339 
+Q 1760 4173 1648 4064 
+Q 1536 3955 1376 3955 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-7a7" d="M 2707 0 
+L 2707 1030 
+L 1805 1030 
+L 1107 0 
+L 250 0 
+L 1056 1139 
+Q 691 1267 492 1532 
+Q 294 1798 294 2189 
+Q 294 2790 716 3104 
+Q 1139 3418 1856 3418 
+L 3424 3418 
+L 3424 0 
+L 2707 0 
+z
+M 2707 1587 
+L 2707 2746 
+L 1882 2746 
+Q 1510 2746 1308 2608 
+Q 1107 2470 1107 2163 
+Q 1107 1587 1856 1587 
+L 2707 1587 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBoldItalic-10c" d="M 1728 -64 
+Q 1203 -64 732 86 
+Q 262 237 -6 461 
+L 346 1114 
+Q 627 883 1014 755 
+Q 1402 627 1805 627 
+Q 2298 627 2589 793 
+Q 2880 960 2880 1261 
+Q 2880 1440 2758 1552 
+Q 2637 1664 2435 1737 
+Q 2234 1811 1994 1878 
+Q 1754 1946 1510 2032 
+Q 1267 2118 1065 2249 
+Q 864 2381 742 2585 
+Q 621 2790 621 3098 
+Q 621 3539 867 3862 
+Q 1114 4186 1552 4365 
+Q 1990 4544 2573 4544 
+Q 3008 4544 3395 4445 
+Q 3782 4346 4070 4166 
+L 3744 3507 
+Q 3494 3674 3177 3763 
+Q 2861 3853 2528 3853 
+Q 2029 3853 1741 3670 
+Q 1453 3488 1446 3194 
+Q 1446 3008 1574 2893 
+Q 1702 2778 1913 2701 
+Q 2125 2624 2368 2554 
+Q 2605 2483 2838 2400 
+Q 3072 2317 3270 2192 
+Q 3469 2067 3587 1872 
+Q 3706 1677 3706 1389 
+Q 3706 941 3456 617 
+Q 3206 294 2761 115 
+Q 2317 -64 1728 -64 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-6b" d="M 602 0 
+L 602 4480 
+L 3872 4480 
+L 3872 3782 
+L 1434 3782 
+L 1434 2419 
+L 3597 2419 
+L 3597 1715 
+L 1434 1715 
+L 1434 0 
+L 602 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-f8" d="M 602 0 
+L 602 4480 
+L 2445 4480 
+Q 3034 4480 3462 4288 
+Q 3891 4096 4121 3737 
+Q 4352 3379 4352 2886 
+Q 4352 2394 4121 2035 
+Q 3891 1677 3462 1485 
+Q 3034 1293 2445 1293 
+L 1434 1293 
+L 1434 0 
+L 602 0 
+z
+M 1434 1997 
+L 2406 1997 
+Q 2957 1997 3235 2230 
+Q 3514 2464 3514 2886 
+Q 3514 3309 3235 3542 
+Q 2957 3776 2406 3776 
+L 1434 3776 
+L 1434 1997 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#Montserrat-SemiBold-6e9" transform="translate(0 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(72.09993 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-794" transform="translate(136.699875 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(193.099823 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-774" transform="translate(262.199753 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(321.899689 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-780" transform="translate(390.599625 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(454.299561 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(522.999496 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-774" transform="translate(591.699432 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(651.399368 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(713.299316 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBoldItalic-10c" transform="translate(740.899292 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(803.799225 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(828.199203 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-6b" transform="translate(855.799179 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-f8" transform="translate(919.499115 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-848" transform="translate(992.099045 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-847" transform="translate(1050.298996 0.09375)"/>
+     </g>
+    </g>
+    <g id="line2d_20">
+     <g>
+      <use xlink:href="#m6edb9ccf3f" x="307.68696" y="322.46462" style="fill-opacity: 0; stroke: #19242a; stroke-width: 1.2"/>
+     </g>
+    </g>
+    <g id="text_16">
+     <!-- Пересчёт $S$, FP64 -->
+     <g style="fill: #19242a" transform="translate(323.93696 326.83962) scale(0.125 -0.125)">
+      <defs>
+       <path id="Montserrat-SemiBold-6e7" d="M 634 0 
+L 634 4480 
+L 4595 4480 
+L 4595 0 
+L 3776 0 
+L 3776 3776 
+L 1453 3776 
+L 1453 0 
+L 634 0 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#Montserrat-SemiBold-6e7" transform="translate(0 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(81.699921 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(145.399857 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(214.499786 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(278.199722 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-795" transform="translate(336.299667 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-780" transform="translate(398.399612 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-790" transform="translate(462.099548 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(513.499496 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBoldItalic-10c" transform="translate(541.099472 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(603.999405 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(628.399384 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-6b" transform="translate(655.999359 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-f8" transform="translate(719.699295 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-84b" transform="translate(792.299225 0.09375)"/>
+      <use xlink:href="#Montserrat-SemiBold-849" transform="translate(854.999161 0.09375)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 685.44 469.152 
+L 1088.64 469.152 
+L 1088.64 336.96 
+L 685.44 336.96 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_9">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m1a2add2e92" x="752.64" y="469.152" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <!-- $\delta\theta_x$ -->
+      <g style="fill: #19242a" transform="translate(743.15 489.736) scale(0.13 -0.13)">
+       <defs>
+        <path id="STIXNonUnicode-Italic-58" d="M 3437 3923 
+L 3098 3565 
+L 3002 3565 
+Q 2803 3917 2221 3917 
+Q 2016 3917 1805 3814 
+Q 1594 3712 1594 3520 
+Q 1594 3411 1750 3289 
+Q 1907 3168 2131 3037 
+Q 2355 2906 2582 2739 
+Q 2810 2573 2966 2310 
+Q 3123 2048 3123 1728 
+Q 3123 1472 3004 1171 
+Q 2886 870 2668 588 
+Q 2451 307 2089 121 
+Q 1728 -64 1293 -64 
+Q 781 -64 486 224 
+Q 192 512 192 973 
+Q 192 1594 589 2077 
+Q 986 2560 1626 2746 
+Q 1075 3014 1075 3392 
+Q 1075 3859 1484 4115 
+Q 1894 4371 2400 4371 
+Q 3181 4371 3437 3923 
+z
+M 2294 806 
+Q 2618 1222 2618 1708 
+Q 2618 2195 2099 2419 
+Q 1536 2413 1123 2029 
+Q 710 1645 710 1101 
+Q 710 794 899 592 
+Q 1088 390 1414 390 
+Q 1971 390 2294 806 
+z
+" transform="scale(0.015625)"/>
+        <path id="STIXNonUnicode-Italic-5c" d="M 3270 3136 
+Q 3270 2432 3017 1696 
+Q 2765 960 2304 448 
+Q 1843 -64 1318 -64 
+Q 858 -64 637 272 
+Q 416 608 416 1178 
+Q 416 1574 553 2102 
+Q 691 2630 931 3145 
+Q 1171 3661 1571 4016 
+Q 1971 4371 2426 4371 
+Q 2861 4371 3065 4028 
+Q 3270 3686 3270 3136 
+z
+M 1107 2387 
+L 2682 2387 
+Q 2765 2784 2765 3104 
+Q 2765 3917 2304 3917 
+Q 1952 3917 1625 3462 
+Q 1299 3008 1107 2387 
+z
+M 2573 1933 
+L 998 1933 
+Q 922 1555 922 1235 
+Q 922 390 1427 390 
+Q 1779 390 2076 822 
+Q 2374 1254 2573 1933 
+z
+" transform="scale(0.015625)"/>
+        <path id="Montserrat-SemiBoldItalic-3b2" d="M -294 0 
+L 1421 1766 
+L 493 3418 
+L 1325 3418 
+L 1946 2298 
+L 3014 3418 
+L 3910 3418 
+L 2272 1715 
+L 3245 0 
+L 2400 0 
+L 1747 1184 
+L 627 0 
+L -294 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#STIXNonUnicode-Italic-58" transform="translate(0 0.703125)"/>
+       <use xlink:href="#STIXNonUnicode-Italic-5c" transform="translate(49.699951 0.703125)"/>
+       <use xlink:href="#Montserrat-SemiBoldItalic-3b2" transform="translate(102.434518 -15.31875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m1a2add2e92" x="887.04" y="469.152" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <!-- $\delta\theta_y$ -->
+      <g style="fill: #19242a" transform="translate(877.55 489.736) scale(0.13 -0.13)">
+       <defs>
+        <path id="Montserrat-SemiBoldItalic-3b5" d="M 275 -1286 
+Q 19 -1286 -227 -1206 
+Q -474 -1126 -621 -986 
+L -224 -403 
+Q -122 -499 19 -560 
+Q 160 -621 339 -621 
+Q 538 -621 694 -515 
+Q 851 -410 1011 -154 
+L 1120 13 
+L 314 3418 
+L 1114 3418 
+L 1690 877 
+L 3270 3418 
+L 4070 3418 
+L 1715 -301 
+Q 1478 -678 1260 -892 
+Q 1043 -1107 809 -1196 
+Q 576 -1286 275 -1286 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#STIXNonUnicode-Italic-58" transform="translate(0 0.703125)"/>
+       <use xlink:href="#STIXNonUnicode-Italic-5c" transform="translate(49.699951 0.703125)"/>
+       <use xlink:href="#Montserrat-SemiBoldItalic-3b5" transform="translate(102.434518 -15.31875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m1a2add2e92" x="1021.44" y="469.152" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <!-- $\delta\theta_z$ -->
+      <g style="fill: #19242a" transform="translate(1012.145 489.736) scale(0.13 -0.13)">
+       <defs>
+        <path id="Montserrat-SemiBoldItalic-3c3" d="M -102 0 
+L -6 506 
+L 2298 2778 
+L 506 2778 
+L 634 3418 
+L 3482 3418 
+L 3379 2912 
+L 1082 640 
+L 2976 640 
+L 2848 0 
+L -102 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#STIXNonUnicode-Italic-58" transform="translate(0 0.703125)"/>
+       <use xlink:href="#STIXNonUnicode-Italic-5c" transform="translate(49.699951 0.703125)"/>
+       <use xlink:href="#Montserrat-SemiBoldItalic-3c3" transform="translate(102.434518 -15.31875) scale(0.7)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_20">
+     <!-- Компонента вектора малого поворота -->
+     <g style="fill: #19242a" transform="translate(743.186719 511.318) scale(0.14 -0.14)">
+      <defs>
+       <path id="Montserrat-SemiBold-6e1" d="M 3590 0 
+L 2278 1888 
+L 1446 1888 
+L 1446 0 
+L 627 0 
+L 627 4480 
+L 1446 4480 
+L 1446 2605 
+L 2304 2605 
+L 3590 4480 
+L 4474 4480 
+L 2944 2317 
+L 4531 0 
+L 3590 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-78a" d="M 538 0 
+L 538 3418 
+L 1376 3418 
+L 2592 1274 
+L 3866 3418 
+L 4614 3418 
+L 4621 0 
+L 3898 0 
+L 3898 2259 
+L 2746 358 
+L 2400 358 
+L 1267 2278 
+L 1267 0 
+L 538 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-789" d="M 480 -64 
+Q 384 -64 272 -45 
+Q 160 -26 38 6 
+L 77 678 
+Q 166 659 230 659 
+Q 429 659 537 780 
+Q 646 902 700 1110 
+Q 755 1318 777 1574 
+Q 800 1830 813 2099 
+L 870 3418 
+L 3635 3418 
+L 3635 0 
+L 2835 0 
+L 2835 2739 
+L 1555 2739 
+L 1523 2061 
+Q 1491 1453 1401 973 
+Q 1312 493 1097 214 
+Q 883 -64 480 -64 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-777" d="M 538 0 
+L 538 3418 
+L 3162 3418 
+L 3162 2739 
+L 1338 2739 
+L 1338 0 
+L 538 0 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#Montserrat-SemiBold-6e1"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(69.203125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78a" transform="translate(133.796875 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(214.390625 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(282.484375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(347.078125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(415.78125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(479.484375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-790" transform="translate(548.1875 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-774" transform="translate(599.59375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(659.296875 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-776" transform="translate(686.890625 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(748.796875 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-787" transform="translate(812.5 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-790" transform="translate(873.59375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(922.703125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(987.296875 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1055.6875 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1115.390625 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78a" transform="translate(1142.984375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1223.578125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-789" transform="translate(1283.28125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1348.484375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-777" transform="translate(1413.078125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1460.875 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1525.46875 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(1553.0625 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1621.15625 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-776" transform="translate(1685.75 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1747.65625 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(1812.25 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1881.34375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-790" transform="translate(1943.9375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1995.34375 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_4">
+     <g id="line2d_24">
+      <path d="M 685.44 461.034947 
+L 1088.64 461.034947 
+" clip-path="url(#p6a3ab25846)" style="fill: none; stroke: #ccd2d4; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#mc13811317d" x="685.44" y="461.034947" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <!-- −0,75 -->
+      <g style="fill: #19242a" transform="translate(642.872187 467.326947) scale(0.13 -0.13)">
+       <use xlink:href="#Montserrat-SemiBold-95a"/>
+       <use xlink:href="#Montserrat-SemiBold-845" transform="translate(59.5 0)"/>
+       <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(125.59375 0)"/>
+       <use xlink:href="#Montserrat-SemiBold-84c" transform="translate(148.5 0)"/>
+       <use xlink:href="#Montserrat-SemiBold-84a" transform="translate(207.5 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_26">
+      <path d="M 685.44 432.045474 
+L 1088.64 432.045474 
+" clip-path="url(#p6a3ab25846)" style="fill: none; stroke: #ccd2d4; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#mc13811317d" x="685.44" y="432.045474" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <!-- −0,50 -->
+      <g style="fill: #19242a" transform="translate(641.598594 438.337474) scale(0.13 -0.13)">
+       <use xlink:href="#Montserrat-SemiBold-95a"/>
+       <use xlink:href="#Montserrat-SemiBold-845" transform="translate(59.5 0)"/>
+       <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(125.59375 0)"/>
+       <use xlink:href="#Montserrat-SemiBold-84a" transform="translate(150 0)"/>
+       <use xlink:href="#Montserrat-SemiBold-845" transform="translate(208.40625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_28">
+      <path d="M 685.44 403.056 
+L 1088.64 403.056 
+" clip-path="url(#p6a3ab25846)" style="fill: none; stroke: #ccd2d4; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#mc13811317d" x="685.44" y="403.056" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <!-- −0,25 -->
+      <g style="fill: #19242a" transform="translate(642.650781 409.348) scale(0.13 -0.13)">
+       <use xlink:href="#Montserrat-SemiBold-95a"/>
+       <use xlink:href="#Montserrat-SemiBold-845" transform="translate(59.5 0)"/>
+       <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(125.59375 0)"/>
+       <use xlink:href="#Montserrat-SemiBold-847" transform="translate(151 0)"/>
+       <use xlink:href="#Montserrat-SemiBold-84a" transform="translate(209.203125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_30">
+      <path d="M 685.44 374.066526 
+L 1088.64 374.066526 
+" clip-path="url(#p6a3ab25846)" style="fill: none; stroke: #ccd2d4; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#mc13811317d" x="685.44" y="374.066526" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <!-- 0 -->
+      <g style="fill: #19242a" transform="translate(668.691406 380.358526) scale(0.13 -0.13)">
+       <use xlink:href="#Montserrat-SemiBold-845"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_32">
+      <path d="M 685.44 345.077053 
+L 1088.64 345.077053 
+" clip-path="url(#p6a3ab25846)" style="fill: none; stroke: #ccd2d4; stroke-width: 0.6; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_33">
+      <g>
+       <use xlink:href="#mc13811317d" x="685.44" y="345.077053" style="fill: #19242a; stroke: #19242a; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <!-- 0,25 -->
+      <g style="fill: #19242a" transform="translate(650.385781 351.369053) scale(0.13 -0.13)">
+       <use xlink:href="#Montserrat-SemiBold-845"/>
+       <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(66.09375 0)"/>
+       <use xlink:href="#Montserrat-SemiBold-847" transform="translate(91.5 0)"/>
+       <use xlink:href="#Montserrat-SemiBold-84a" transform="translate(149.703125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_26">
+     <!-- Угловая поправка, ° -->
+     <g style="fill: #19242a" transform="translate(634.084594 477.234125) rotate(-90) scale(0.14 -0.14)">
+      <defs>
+       <path id="Montserrat-SemiBold-6eb" d="M 486 51 
+L 691 704 
+Q 1043 582 1315 640 
+Q 1587 698 1792 1030 
+L 1862 1133 
+L 77 4480 
+L 966 4480 
+L 2291 1850 
+L 3654 4480 
+L 4474 4480 
+L 2528 864 
+Q 2170 186 1626 -9 
+Q 1082 -205 486 51 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-92a" d="M 1338 2387 
+Q 1030 2387 784 2531 
+Q 538 2675 394 2918 
+Q 250 3162 250 3456 
+Q 250 3757 394 4000 
+Q 538 4243 784 4387 
+Q 1030 4531 1338 4531 
+Q 1638 4531 1884 4387 
+Q 2131 4243 2278 4000 
+Q 2426 3757 2426 3456 
+Q 2426 3162 2278 2918 
+Q 2131 2675 1884 2531 
+Q 1638 2387 1338 2387 
+z
+M 1338 2810 
+Q 1613 2810 1795 2995 
+Q 1978 3181 1978 3456 
+Q 1978 3738 1795 3923 
+Q 1613 4109 1338 4109 
+Q 1062 4109 876 3923 
+Q 691 3738 691 3456 
+Q 691 3174 876 2992 
+Q 1062 2810 1338 2810 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#Montserrat-SemiBold-6eb"/>
+      <use xlink:href="#Montserrat-SemiBold-777" transform="translate(67.09375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-789" transform="translate(113.59375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(178.796875 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-776" transform="translate(243.390625 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-774" transform="translate(305.296875 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(365 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(426.90625 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(454.5 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(522.59375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(587.1875 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(655.28125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-774" transform="translate(723.671875 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-776" transform="translate(783.375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-787" transform="translate(845.28125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-774" transform="translate(906.078125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(965.78125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(990.1875 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-92a" transform="translate(1017.78125 0)"/>
+     </g>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 716.352 374.066526 
+L 752.64 374.066526 
+L 752.64 344.657109 
+L 716.352 344.657109 
+z
+" clip-path="url(#p6a3ab25846)" style="fill: #9d4027"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 850.752 374.066526 
+L 887.04 374.066526 
+L 887.04 389.079901 
+L 850.752 389.079901 
+z
+" clip-path="url(#p6a3ab25846)" style="fill: #9d4027"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 985.152 374.066526 
+L 1021.44 374.066526 
+L 1021.44 365.525099 
+L 985.152 365.525099 
+z
+" clip-path="url(#p6a3ab25846)" style="fill: #9d4027"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 752.64 374.066526 
+L 788.928 374.066526 
+L 788.928 368.764252 
+L 752.64 368.764252 
+z
+" clip-path="url(#p6a3ab25846)" style="fill: #006f73"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 887.04 374.066526 
+L 923.328 374.066526 
+L 923.328 455.539113 
+L 887.04 455.539113 
+z
+" clip-path="url(#p6a3ab25846)" style="fill: #006f73"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 1021.44 374.066526 
+L 1057.728 374.066526 
+L 1057.728 370.921345 
+L 1021.44 370.921345 
+z
+" clip-path="url(#p6a3ab25846)" style="fill: #006f73"/>
+   </g>
+   <g id="line2d_34">
+    <path d="M 685.44 374.066526 
+L 1088.64 374.066526 
+" clip-path="url(#p6a3ab25846)" style="fill: none; stroke: #656e72; stroke-width: 0.75; stroke-linecap: square"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 685.44 469.152 
+L 685.44 336.96 
+" style="fill: none; stroke: #19242a; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 685.44 469.152 
+L 1088.64 469.152 
+" style="fill: none; stroke: #19242a; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_27">
+    <!-- −0,129° -->
+    <g style="fill: #9d4027" transform="translate(820.473187 406.663901) scale(0.13 -0.13)">
+     <defs>
+      <path id="Montserrat-SemiBold-84e" d="M 1536 -64 
+Q 1197 -64 889 6 
+Q 582 77 358 224 
+L 666 851 
+Q 845 730 1062 682 
+Q 1280 634 1517 634 
+Q 2150 634 2521 1021 
+Q 2893 1408 2893 2176 
+Q 2893 2182 2893 2182 
+Q 2694 1952 2384 1833 
+Q 2074 1715 1696 1715 
+Q 1254 1715 905 1884 
+Q 557 2054 355 2364 
+Q 154 2675 154 3091 
+Q 154 3539 374 3862 
+Q 595 4186 966 4365 
+Q 1338 4544 1792 4544 
+Q 2707 4544 3219 3971 
+Q 3731 3398 3731 2317 
+Q 3731 1549 3452 1017 
+Q 3174 486 2678 211 
+Q 2182 -64 1536 -64 
+z
+M 1856 2368 
+Q 2259 2368 2512 2585 
+Q 2765 2803 2765 3136 
+Q 2765 3450 2525 3670 
+Q 2285 3891 1837 3891 
+Q 1453 3891 1206 3686 
+Q 960 3482 960 3130 
+Q 960 2778 1203 2573 
+Q 1446 2368 1856 2368 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#Montserrat-SemiBold-95a"/>
+     <use xlink:href="#Montserrat-SemiBold-845" transform="translate(59.5 0)"/>
+     <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(125.59375 0)"/>
+     <use xlink:href="#Montserrat-SemiBold-846" transform="translate(148.5 0)"/>
+     <use xlink:href="#Montserrat-SemiBold-847" transform="translate(186.59375 0)"/>
+     <use xlink:href="#Montserrat-SemiBold-84e" transform="translate(244.796875 0)"/>
+     <use xlink:href="#Montserrat-SemiBold-92a" transform="translate(307.5 0)"/>
+    </g>
+   </g>
+   <g id="text_28">
+    <!-- −0,703° -->
+    <g style="fill: #006f73" transform="translate(927.184 460.199613) scale(0.13 -0.13)">
+     <use xlink:href="#Montserrat-SemiBold-95a"/>
+     <use xlink:href="#Montserrat-SemiBold-845" transform="translate(59.5 0)"/>
+     <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(125.59375 0)"/>
+     <use xlink:href="#Montserrat-SemiBold-84c" transform="translate(148.5 0)"/>
+     <use xlink:href="#Montserrat-SemiBold-845" transform="translate(207.296875 0)"/>
+     <use xlink:href="#Montserrat-SemiBold-848" transform="translate(273.59375 0)"/>
+     <use xlink:href="#Montserrat-SemiBold-92a" transform="translate(330.296875 0)"/>
+    </g>
+   </g>
+   <g id="line2d_35">
+    <defs>
+     <path id="mc65e84293f" d="M 11.5 0 
+L -11.5 -0 
+" style="stroke: #19242a; stroke-width: 1.8"/>
+    </defs>
+    <g clip-path="url(#p6a3ab25846)">
+     <use xlink:href="#mc65e84293f" x="770.784" y="368.764252" style="fill: #19242a; stroke: #19242a; stroke-width: 1.8"/>
+     <use xlink:href="#mc65e84293f" x="905.184" y="455.539111" style="fill: #19242a; stroke: #19242a; stroke-width: 1.8"/>
+     <use xlink:href="#mc65e84293f" x="1039.584" y="370.921345" style="fill: #19242a; stroke: #19242a; stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="legend_2">
+    <g id="patch_14">
+     <path d="M 682.376 326.83962 
+L 696.126 326.83962 
+L 696.126 318.08962 
+L 682.376 318.08962 
+z
+" style="fill: #9d4027"/>
+    </g>
+    <g id="text_29">
+     <!-- Исходный шаг -->
+     <g style="fill: #19242a" transform="translate(706.126 326.83962) scale(0.125 -0.125)">
+      <defs>
+       <path id="Montserrat-SemiBold-79b" d="M 2086 -6 
+L 538 0 
+L 538 3418 
+L 1338 3418 
+L 1338 2298 
+L 2202 2291 
+Q 2861 2291 3203 1996 
+Q 3546 1702 3546 1165 
+Q 3546 608 3165 297 
+Q 2784 -13 2086 -6 
+z
+M 3987 0 
+L 3987 3418 
+L 4787 3418 
+L 4787 0 
+L 3987 0 
+z
+M 2016 582 
+Q 2739 576 2739 1178 
+Q 2739 1466 2556 1600 
+Q 2374 1734 2016 1741 
+L 1338 1747 
+L 1338 589 
+L 2016 582 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-784" d="M 538 0 
+L 538 3418 
+L 1338 3418 
+L 1338 1165 
+L 3226 3418 
+L 3955 3418 
+L 3955 0 
+L 3155 0 
+L 3155 2253 
+L 1274 0 
+L 538 0 
+z
+M 2196 3821 
+Q 1677 3821 1402 4057 
+Q 1127 4294 1127 4762 
+L 1658 4762 
+Q 1664 4531 1802 4396 
+Q 1940 4262 2189 4262 
+Q 2432 4262 2576 4396 
+Q 2720 4531 2727 4762 
+L 3271 4762 
+Q 3258 4294 2983 4057 
+Q 2708 3821 2196 3821 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-797" d="M 538 0 
+L 538 3418 
+L 1338 3418 
+L 1338 678 
+L 2662 678 
+L 2662 3418 
+L 3462 3418 
+L 3462 678 
+L 4774 678 
+L 4774 3418 
+L 5574 3418 
+L 5574 0 
+L 538 0 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#Montserrat-SemiBold-6dd"/>
+      <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(82.203125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-794" transform="translate(138.796875 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(193.703125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-77d" transform="translate(257.703125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(325.90625 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-79b" transform="translate(394.609375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-784" transform="translate(477.8125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(548.015625 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-797" transform="translate(575.609375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-774" transform="translate(671.109375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-777" transform="translate(730.8125 0)"/>
+     </g>
+    </g>
+    <g id="patch_15">
+     <path d="M 817.489281 326.83962 
+L 831.239281 326.83962 
+L 831.239281 318.08962 
+L 817.489281 318.08962 
+z
+" style="fill: #006f73"/>
+    </g>
+    <g id="text_30">
+     <!-- QR -->
+     <g style="fill: #19242a" transform="translate(841.239281 326.83962) scale(0.125 -0.125)">
+      <defs>
+       <path id="Montserrat-SemiBold-fe" d="M 4160 -979 
+Q 3859 -979 3590 -892 
+Q 3322 -806 3043 -601 
+Q 2765 -397 2438 -51 
+Q 1811 6 1321 316 
+Q 832 627 557 1123 
+Q 282 1619 282 2240 
+Q 282 2739 461 3158 
+Q 640 3578 966 3888 
+Q 1293 4198 1734 4371 
+Q 2176 4544 2694 4544 
+Q 3219 4544 3657 4371 
+Q 4096 4198 4422 3888 
+Q 4749 3578 4928 3158 
+Q 5107 2739 5107 2240 
+Q 5107 1696 4896 1248 
+Q 4685 800 4307 486 
+Q 3930 173 3430 32 
+Q 3622 -173 3804 -259 
+Q 3987 -346 4179 -346 
+Q 4621 -346 4947 13 
+L 5331 -448 
+Q 4883 -979 4160 -979 
+z
+M 2694 666 
+Q 3149 666 3504 867 
+Q 3859 1069 4064 1427 
+Q 4269 1786 4269 2240 
+Q 4269 2694 4064 3052 
+Q 3859 3411 3504 3612 
+Q 3149 3814 2694 3814 
+Q 2240 3814 1885 3612 
+Q 1530 3411 1325 3052 
+Q 1120 2694 1120 2240 
+Q 1120 1786 1325 1427 
+Q 1530 1069 1885 867 
+Q 2240 666 2694 666 
+z
+" transform="scale(0.015625)"/>
+       <path id="Montserrat-SemiBold-100" d="M 602 0 
+L 602 4480 
+L 2438 4480 
+Q 3334 4480 3843 4054 
+Q 4352 3629 4352 2886 
+Q 4352 2374 4102 2012 
+Q 3853 1651 3398 1466 
+L 4429 0 
+L 3533 0 
+L 2618 1312 
+Q 2534 1306 2445 1306 
+L 1434 1306 
+L 1434 0 
+L 602 0 
+z
+M 1434 1990 
+L 2406 1990 
+Q 2957 1990 3235 2227 
+Q 3514 2464 3514 2886 
+Q 3514 3309 3235 3542 
+Q 2957 3776 2406 3776 
+L 1434 3776 
+L 1434 1990 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#Montserrat-SemiBold-fe"/>
+      <use xlink:href="#Montserrat-SemiBold-100" transform="translate(84.203125 0)"/>
+     </g>
+    </g>
+    <g id="line2d_36">
+     <g>
+      <use xlink:href="#mc65e84293f" x="881.526391" y="322.46462" style="fill: #19242a; stroke: #19242a; stroke-width: 1.8"/>
+     </g>
+    </g>
+    <g id="text_31">
+     <!-- Эталон FP64 -->
+     <g style="fill: #19242a" transform="translate(898.401391 326.83962) scale(0.125 -0.125)">
+      <defs>
+       <path id="Montserrat-SemiBold-6fb" d="M 1958 -64 
+Q 1389 -64 925 128 
+Q 461 320 154 685 
+L 678 1197 
+Q 1171 666 1914 666 
+Q 2298 666 2608 829 
+Q 2918 992 3120 1277 
+Q 3322 1562 3379 1946 
+L 1376 1946 
+L 1376 2605 
+L 3366 2605 
+Q 3264 3142 2870 3478 
+Q 2477 3814 1914 3814 
+Q 1171 3814 678 3283 
+L 154 3795 
+Q 461 4160 925 4352 
+Q 1389 4544 1958 4544 
+Q 2451 4544 2867 4374 
+Q 3283 4205 3593 3894 
+Q 3904 3584 4073 3161 
+Q 4243 2739 4243 2240 
+Q 4243 1741 4073 1318 
+Q 3904 896 3593 585 
+Q 3283 275 2867 105 
+Q 2451 -64 1958 -64 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#Montserrat-SemiBold-6fb"/>
+      <use xlink:href="#Montserrat-SemiBold-790" transform="translate(70 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-774" transform="translate(121.40625 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-789" transform="translate(181.109375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(246.3125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(310.90625 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(379.609375 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-6b" transform="translate(407.203125 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-f8" transform="translate(470.90625 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-84b" transform="translate(543.5 0)"/>
+      <use xlink:href="#Montserrat-SemiBold-849" transform="translate(606.203125 0)"/>
+     </g>
+    </g>
+   </g>
+  </g>
+  <g id="line2d_37">
+   <path d="M 63.36 88.128 
+L 1101.312 88.128 
+" style="fill: none; stroke: #9da8ab; stroke-width: 0.8; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_38">
+   <path d="M 63.36 250.128 
+L 1101.312 250.128 
+" style="fill: none; stroke: #9da8ab; stroke-width: 0.8; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_39">
+   <path d="M 63.36 535.896 
+L 1101.312 535.896 
+" style="fill: none; stroke: #9da8ab; stroke-width: 0.8; stroke-linecap: square"/>
+  </g>
+  <g id="text_32">
+   <!-- Численная устойчивость первого шага инициализации -->
+   <g style="fill: #19242a" transform="translate(63.36 40.176) scale(0.27 -0.27)">
+    <defs>
+     <path id="Montserrat-SemiBold-6ef" d="M 1965 1453 
+Q 1107 1453 643 1865 
+Q 179 2278 179 3053 
+L 179 4480 
+L 1005 4480 
+L 1005 3142 
+Q 1005 2669 1280 2419 
+Q 1555 2170 2067 2170 
+Q 2643 2170 3168 2406 
+L 3168 4480 
+L 3994 4480 
+L 3994 0 
+L 3168 0 
+L 3168 1696 
+Q 2534 1453 1965 1453 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-791" d="M 844 -1286 
+Q 595 -1286 345 -1203 
+Q 96 -1120 -71 -973 
+L 249 -384 
+Q 499 -621 838 -621 
+Q 1049 -621 1186 -512 
+Q 1324 -403 1440 -147 
+L 1497 -6 
+L 6 3418 
+L 838 3418 
+L 1913 883 
+L 2995 3418 
+L 3763 3418 
+L 2163 -275 
+Q 1926 -858 1599 -1072 
+Q 1273 -1286 844 -1286 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-79a" d="M 2138 -6 
+L 538 0 
+L 538 3418 
+L 1338 3418 
+L 1338 2298 
+L 2253 2291 
+Q 2912 2291 3257 1996 
+Q 3603 1702 3603 1165 
+Q 3603 608 3219 297 
+Q 2835 -13 2138 -6 
+z
+M 2067 582 
+Q 2790 576 2790 1178 
+Q 2790 1466 2608 1600 
+Q 2426 1734 2067 1741 
+L 1338 1747 
+L 1338 589 
+L 2067 582 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-796" d="M 538 0 
+L 538 3418 
+L 1338 3418 
+L 1338 678 
+L 2970 678 
+L 2970 3418 
+L 3770 3418 
+L 3770 678 
+L 4288 678 
+L 4288 -762 
+L 3539 -762 
+L 3539 0 
+L 2970 0 
+L 538 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Montserrat-SemiBold-6ef"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(72.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(142.40625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-789" transform="translate(199.296875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(264.5 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(328.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(396.90625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(465.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(525.3125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(587.21875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-791" transform="translate(614.8125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(672.40625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(730 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(779.109375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-784" transform="translate(843.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-795" transform="translate(913.90625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(976 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(1046.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1108.109375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(1172.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(1230.296875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-79a" transform="translate(1281.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1340.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(1368.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(1436.296875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(1500 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(1569.09375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1631 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-777" transform="translate(1695.59375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1743.390625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1807.984375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-797" transform="translate(1835.578125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1931.078125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-777" transform="translate(1990.78125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(2040.875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2100.578125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(2128.171875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(2198.375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(2267.078125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-796" transform="translate(2337.28125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(2406.984375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(2477.1875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-789" transform="translate(2536.890625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(2602.09375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-782" transform="translate(2672.296875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(2727.59375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-796" transform="translate(2787.296875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(2857 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(2927.203125 0)"/>
+   </g>
+  </g>
+  <g id="text_33">
+   <!-- G105   ·   ARM64   ·   45 компонент состояния   ·   одинаковые входные матрицы и вектор невязок в обоих запусках -->
+   <g style="fill: #46535a" transform="translate(63.36 71.928) scale(0.15 -0.15)">
+    <defs>
+     <path id="Montserrat-SemiBold-6e" d="M 2694 -64 
+Q 2170 -64 1731 105 
+Q 1293 275 966 585 
+Q 640 896 461 1318 
+Q 282 1741 282 2240 
+Q 282 2739 461 3161 
+Q 640 3584 966 3894 
+Q 1293 4205 1737 4374 
+Q 2182 4544 2707 4544 
+Q 3270 4544 3731 4358 
+Q 4192 4173 4506 3814 
+L 3981 3302 
+Q 3718 3565 3411 3689 
+Q 3104 3814 2746 3814 
+Q 2272 3814 1904 3612 
+Q 1536 3411 1328 3056 
+Q 1120 2701 1120 2240 
+Q 1120 1786 1328 1427 
+Q 1536 1069 1901 867 
+Q 2266 666 2739 666 
+Q 2982 666 3212 720 
+Q 3443 774 3661 896 
+L 3661 2291 
+L 4448 2291 
+L 4448 506 
+Q 4096 224 3632 80 
+Q 3168 -64 2694 -64 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-8d1" d="M 909 1248 
+Q 685 1248 534 1395 
+Q 384 1542 384 1786 
+Q 384 2022 534 2169 
+Q 685 2317 909 2317 
+Q 1133 2317 1283 2169 
+Q 1434 2022 1434 1786 
+Q 1434 1542 1283 1395 
+Q 1133 1248 909 1248 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-1" d="M -32 0 
+L 1984 4480 
+L 2803 4480 
+L 4826 0 
+L 3955 0 
+L 3507 1037 
+L 1267 1037 
+L 826 0 
+L -32 0 
+z
+M 1549 1690 
+L 3226 1690 
+L 2387 3648 
+L 1549 1690 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-b9" d="M 602 0 
+L 602 4480 
+L 1286 4480 
+L 3066 1517 
+L 4813 4480 
+L 5498 4480 
+L 5504 0 
+L 4717 0 
+L 4710 2963 
+L 3238 512 
+L 2867 512 
+L 1395 2931 
+L 1395 0 
+L 602 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Montserrat-SemiBold-6e"/>
+    <use xlink:href="#Montserrat-SemiBold-846" transform="translate(77.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-845" transform="translate(115.296875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-84a" transform="translate(182.59375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(241 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(268.59375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(296.1875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8d1" transform="translate(323.78125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(352.1875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(379.78125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(407.375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-1" transform="translate(434.96875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-100" transform="translate(509.875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-b9" transform="translate(582.96875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-84b" transform="translate(678.46875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-849" transform="translate(741.171875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(809.078125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(836.671875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(864.265625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8d1" transform="translate(891.859375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(920.265625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(947.859375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(975.453125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-849" transform="translate(1003.046875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-84a" transform="translate(1070.953125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1129.359375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(1156.953125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1217.25 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78a" transform="translate(1281.84375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(1362.4375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1430.53125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(1495.125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(1563.828125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(1627.53125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(1696.234375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1747.640625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(1775.234375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1832.53125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(1897.125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(1954.71875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(2003.828125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(2066.921875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(2128.828125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(2197.53125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(2267.734375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2329.640625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2357.234375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2384.828125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8d1" transform="translate(2412.421875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2440.828125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2468.421875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2496.015625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(2523.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77d" transform="translate(2587.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(2655.8125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(2726.015625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(2794.71875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(2854.421875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(2914.71875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(2979.3125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-79b" transform="translate(3041.21875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(3124.421875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(3188.125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(3215.71875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-794" transform="translate(3277.625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(3332.53125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77d" transform="translate(3396.53125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(3464.734375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-79b" transform="translate(3533.4375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(3616.640625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(3680.34375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78a" transform="translate(3707.9375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(3788.53125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(3848.234375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(3899.640625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(3968.734375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-796" transform="translate(4038.9375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-79b" transform="translate(4108.640625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(4191.84375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(4219.4375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(4289.640625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(4317.234375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(4379.140625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(4442.84375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(4503.9375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(4553.046875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(4617.640625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(4686.734375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(4714.328125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(4783.03125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(4846.734375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(4908.640625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-782" transform="translate(4970.546875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(5025.84375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(5090.4375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(5152.234375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(5179.828125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(5241.734375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(5269.328125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-775" transform="translate(5333.921875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(5400.625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(5465.21875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-794" transform="translate(5535.421875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(5591.828125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-782" transform="translate(5619.421875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(5674.71875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(5734.421875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-791" transform="translate(5802.515625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(5860.109375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(5918.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(5979 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-794" transform="translate(6038.703125 0)"/>
+   </g>
+  </g>
+  <g id="text_34">
+   <!-- Исходный шаг √VINS  ·  Холецкий, FP32 -->
+   <g style="fill: #19242a" transform="translate(63.36 118.584) scale(0.17 -0.17)">
+    <defs>
+     <path id="Montserrat-SemiBold-96f" d="M 2387 -1242 
+L 1254 1926 
+L 416 1926 
+L 416 2566 
+L 1843 2566 
+L 2797 -230 
+L 4474 4749 
+L 5222 4749 
+L 3213 -1242 
+L 2387 -1242 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-147" d="M 1926 0 
+L -32 4480 
+L 870 4480 
+L 2362 1030 
+L 3866 4480 
+L 4698 4480 
+L 2746 0 
+L 1926 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-87" d="M 602 0 
+L 602 4480 
+L 1434 4480 
+L 1434 0 
+L 602 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-bf" d="M 602 0 
+L 602 4480 
+L 1286 4480 
+L 3757 1446 
+L 3757 4480 
+L 4582 4480 
+L 4582 0 
+L 3898 0 
+L 1427 3034 
+L 1427 0 
+L 602 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-10c" d="M 1990 -64 
+Q 1466 -64 986 86 
+Q 506 237 224 474 
+L 512 1120 
+Q 781 902 1177 764 
+Q 1574 627 1990 627 
+Q 2515 627 2748 793 
+Q 2982 960 2982 1210 
+Q 2982 1414 2838 1539 
+Q 2694 1664 2457 1737 
+Q 2221 1811 1936 1875 
+Q 1651 1939 1366 2025 
+Q 1082 2112 845 2249 
+Q 608 2387 464 2617 
+Q 320 2848 320 3206 
+Q 320 3571 515 3875 
+Q 710 4179 1110 4361 
+Q 1510 4544 2125 4544 
+Q 2528 4544 2925 4441 
+Q 3322 4339 3616 4147 
+L 3354 3501 
+Q 3053 3680 2733 3766 
+Q 2413 3853 2118 3853 
+Q 1600 3853 1373 3673 
+Q 1146 3494 1146 3245 
+Q 1146 3040 1290 2918 
+Q 1434 2797 1670 2720 
+Q 1907 2643 2192 2582 
+Q 2477 2522 2758 2438 
+Q 3040 2355 3277 2214 
+Q 3514 2074 3658 1846 
+Q 3802 1619 3802 1267 
+Q 3802 909 3606 605 
+Q 3411 301 3008 118 
+Q 2605 -64 1990 -64 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-6ee" d="M 83 0 
+L 1702 2298 
+L 186 4480 
+L 1146 4480 
+L 2202 2982 
+L 3258 4480 
+L 4230 4480 
+L 2726 2330 
+L 4352 0 
+L 3366 0 
+L 2202 1632 
+L 1043 0 
+L 83 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Montserrat-SemiBold-6dd"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(82.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-794" transform="translate(138.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(193.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77d" transform="translate(257.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(325.90625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-79b" transform="translate(394.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-784" transform="translate(477.8125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(548.015625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-797" transform="translate(575.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(671.109375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-777" transform="translate(730.8125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(780.90625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-96f" transform="translate(808.5 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-147" transform="translate(889.59375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-87" transform="translate(961 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-bf" transform="translate(992.90625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-10c" transform="translate(1073.90625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1136.8125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1164.40625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8d1" transform="translate(1192 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1220.40625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1248 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-6ee" transform="translate(1275.59375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1341.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-789" transform="translate(1405.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(1471 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-796" transform="translate(1534.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(1604.40625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(1666.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-784" transform="translate(1736.40625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(1806.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1831.015625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-6b" transform="translate(1858.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-f8" transform="translate(1922.3125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-848" transform="translate(1993.40625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(2051.109375 0)"/>
+   </g>
+  </g>
+  <g id="text_35">
+   <!-- Модифицированный шаг √VINS++  ·  QR, FP64 -->
+   <g style="fill: #19242a" transform="translate(608.256 118.584) scale(0.17 -0.17)">
+    <defs>
+     <path id="Montserrat-SemiBold-6e4" d="M 634 0 
+L 634 4480 
+L 1318 4480 
+L 3091 1517 
+L 4845 4480 
+L 5523 4480 
+L 5536 0 
+L 4742 0 
+L 4736 2963 
+L 3264 512 
+L 2893 512 
+L 1421 2931 
+L 1421 0 
+L 634 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-793" d="M 2266 -1242 
+L 2266 -58 
+Q 1299 6 768 460 
+Q 237 915 237 1715 
+Q 237 2509 761 2953 
+Q 1286 3398 2266 3456 
+L 2266 4749 
+L 3021 4749 
+L 3021 3456 
+Q 3987 3398 4521 2953 
+Q 5056 2509 5056 1715 
+Q 5056 915 4521 464 
+Q 3987 13 3021 -51 
+L 3021 -1242 
+L 2266 -1242 
+z
+M 3021 2784 
+L 3021 614 
+Q 3661 672 3968 947 
+Q 4275 1222 4275 1715 
+Q 4275 2202 3968 2467 
+Q 3661 2733 3021 2784 
+z
+M 2266 614 
+L 2266 2784 
+Q 1626 2733 1325 2461 
+Q 1024 2189 1024 1715 
+Q 1024 1222 1325 947 
+Q 1626 672 2266 614 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-959" d="M 1549 800 
+L 1549 1920 
+L 416 1920 
+L 416 2560 
+L 1549 2560 
+L 1549 3680 
+L 2234 3680 
+L 2234 2560 
+L 3366 2560 
+L 3366 1920 
+L 2234 1920 
+L 2234 800 
+L 1549 800 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Montserrat-SemiBold-6e4"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(96.296875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77d" transform="translate(160.296875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(228.5 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-793" transform="translate(298.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(381.40625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-796" transform="translate(451.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(521.3125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(591.515625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(660.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(725.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(787.109375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(846.8125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(915.515625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-79b" transform="translate(984.21875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-784" transform="translate(1067.421875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1137.625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-797" transform="translate(1165.21875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1260.71875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-777" transform="translate(1320.421875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1370.515625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-96f" transform="translate(1398.109375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-147" transform="translate(1479.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-87" transform="translate(1550.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-bf" transform="translate(1582.515625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-10c" transform="translate(1663.515625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-959" transform="translate(1727.921875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-959" transform="translate(1787.015625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1846.015625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1873.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8d1" transform="translate(1901.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1929.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1957.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-fe" transform="translate(1984.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-100" transform="translate(2069 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(2142.09375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2166.5 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-6b" transform="translate(2194.09375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-f8" transform="translate(2257.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-84b" transform="translate(2330.390625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-849" transform="translate(2393.09375 0)"/>
+   </g>
+  </g>
+  <g id="text_36">
+   <!-- $S=I+AA^\top,\qquad Sz=r,\qquad \delta x=U^\top A^\top z$ -->
+   <g style="fill: #19242a" transform="translate(63.36 158.76) scale(0.19 -0.19)">
+    <defs>
+     <path id="Montserrat-SemiBold-95d" d="M 416 1146 
+L 416 1786 
+L 3366 1786 
+L 3366 1146 
+L 416 1146 
+z
+M 416 2694 
+L 416 3334 
+L 3366 3334 
+L 3366 2694 
+L 416 2694 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBoldItalic-87" d="M 262 0 
+L 1158 4480 
+L 1990 4480 
+L 1094 0 
+L 262 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBoldItalic-1" d="M -371 0 
+L 2541 4480 
+L 3366 4480 
+L 4480 0 
+L 3654 0 
+L 3411 1037 
+L 1165 1037 
+L 518 0 
+L -371 0 
+z
+M 1574 1690 
+L 3264 1690 
+L 2810 3661 
+L 1574 1690 
+z
+" transform="scale(0.015625)"/>
+     <path id="STIXGeneral-Regular-4b7" d="M 4077 3814 
+L 2400 3814 
+L 2400 0 
+L 1978 0 
+L 1978 3814 
+L 307 3814 
+L 307 4237 
+L 4077 4237 
+L 4077 3814 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBoldItalic-359" d="M 186 0 
+L 864 3418 
+L 1626 3418 
+L 1542 2976 
+Q 1773 3245 2096 3350 
+Q 2419 3456 2854 3456 
+L 2707 2694 
+Q 2656 2701 2611 2707 
+Q 2566 2714 2509 2714 
+Q 2042 2714 1734 2464 
+Q 1427 2214 1325 1683 
+L 986 0 
+L 186 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBoldItalic-126" d="M 2246 -64 
+Q 1606 -64 1187 182 
+Q 768 429 598 883 
+Q 429 1338 550 1952 
+L 1056 4480 
+L 1888 4480 
+L 1382 1965 
+Q 1254 1306 1507 986 
+Q 1760 666 2330 666 
+Q 2861 666 3187 976 
+Q 3514 1286 3648 1971 
+L 4154 4480 
+L 4966 4480 
+L 4461 1914 
+Q 4064 -64 2246 -64 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Montserrat-SemiBoldItalic-10c" transform="translate(0 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-95d" transform="translate(83.959912 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-87" transform="translate(164.01983 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-959" transform="translate(216.979773 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-1" transform="translate(297.039691 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-1" transform="translate(371.939624 0.273438)"/>
+    <use xlink:href="#STIXGeneral-Regular-4b7" transform="translate(468.266178 37.657812) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(533.628433 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-10c" transform="translate(789.688183 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3c3" transform="translate(852.588116 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-95d" transform="translate(926.848047 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-359" transform="translate(1006.907965 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(1048.907919 0.273438)"/>
+    <use xlink:href="#STIXNonUnicode-Italic-58" transform="translate(1304.967669 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3b2" transform="translate(1354.667621 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-95d" transform="translate(1433.027542 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-126" transform="translate(1513.08746 0.273438)"/>
+    <use xlink:href="#STIXGeneral-Regular-4b7" transform="translate(1611.414014 37.657812) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-1" transform="translate(1676.776269 0.273438)"/>
+    <use xlink:href="#STIXGeneral-Regular-4b7" transform="translate(1773.102823 37.657812) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3c3" transform="translate(1838.465078 0.273438)"/>
+   </g>
+  </g>
+  <g id="text_37">
+   <!-- $v^\top S v=\|v\|_2^2+\|A^\top v\|_2^2\quad\Rightarrow\quad\lambda_{\min}(S)\geq 1$ -->
+   <g style="fill: #19242a" transform="translate(63.36 195.696) scale(0.17 -0.17)">
+    <defs>
+     <path id="Montserrat-SemiBoldItalic-3a4" d="M 1101 0 
+L 314 3418 
+L 1101 3418 
+L 1670 877 
+L 3264 3418 
+L 4070 3418 
+L 1926 0 
+L 1101 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="STIXGeneral-Regular-31f" d="M 2522 -1210 
+L 2099 -1210 
+L 2099 4416 
+L 2522 4416 
+L 2522 -1210 
+z
+M 1248 -1210 
+L 826 -1210 
+L 826 4416 
+L 1248 4416 
+L 1248 -1210 
+z
+" transform="scale(0.015625)"/>
+     <path id="STIXGeneral-Regular-3ee" d="M 5542 1651 
+L 5542 1587 
+Q 5421 1498 4976 1171 
+Q 4531 845 4329 691 
+Q 4128 538 3795 256 
+Q 3462 -26 3200 -288 
+L 3066 -160 
+Q 3334 154 3539 358 
+Q 3686 506 3686 627 
+Q 3686 672 3641 720 
+Q 3597 768 3520 768 
+L 384 768 
+L 384 1190 
+L 4448 1190 
+Q 4819 1446 4819 1619 
+Q 4819 1830 4442 2048 
+L 384 2048 
+L 384 2470 
+L 3520 2470 
+Q 3597 2470 3641 2518 
+Q 3686 2566 3686 2611 
+Q 3686 2669 3664 2720 
+Q 3642 2771 3629 2784 
+Q 3616 2797 3546 2874 
+Q 3270 3162 3066 3398 
+L 3200 3526 
+Q 3462 3264 3788 2992 
+Q 4115 2720 4348 2544 
+Q 4582 2368 4969 2080 
+Q 5357 1792 5542 1651 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-312" d="M 525 0 
+L 525 3418 
+L 1286 3418 
+L 1286 2989 
+Q 1478 3219 1766 3337 
+Q 2054 3456 2406 3456 
+Q 2778 3456 3078 3315 
+Q 3379 3174 3558 2880 
+Q 3763 3149 4096 3302 
+Q 4429 3456 4838 3456 
+Q 5459 3456 5849 3091 
+Q 6240 2726 6240 1958 
+L 6240 0 
+L 5440 0 
+L 5440 1856 
+Q 5440 2310 5238 2534 
+Q 5037 2758 4672 2758 
+Q 4275 2758 4028 2502 
+Q 3782 2246 3782 1734 
+L 3782 0 
+L 2982 0 
+L 2982 1856 
+Q 2982 2310 2780 2534 
+Q 2579 2758 2214 2758 
+Q 1818 2758 1571 2502 
+Q 1325 2246 1325 1734 
+L 1325 0 
+L 525 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-2d7" d="M 525 0 
+L 525 3418 
+L 1325 3418 
+L 1325 0 
+L 525 0 
+z
+M 928 3981 
+Q 704 3981 560 4121 
+Q 416 4262 416 4461 
+Q 416 4659 560 4800 
+Q 704 4941 928 4941 
+Q 1152 4941 1296 4809 
+Q 1440 4678 1440 4480 
+Q 1440 4269 1296 4125 
+Q 1152 3981 928 3981 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-318" d="M 525 0 
+L 525 3418 
+L 1286 3418 
+L 1286 2976 
+Q 1485 3213 1789 3334 
+Q 2093 3456 2464 3456 
+Q 2874 3456 3197 3296 
+Q 3520 3136 3705 2803 
+Q 3891 2470 3891 1958 
+L 3891 0 
+L 3091 0 
+L 3091 1856 
+Q 3091 2310 2876 2534 
+Q 2662 2758 2278 2758 
+Q 1850 2758 1587 2499 
+Q 1325 2240 1325 1728 
+L 1325 0 
+L 525 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-8ee" d="M 1318 -1242 
+Q 941 -659 739 105 
+Q 538 870 538 1754 
+Q 538 2637 739 3408 
+Q 941 4179 1318 4749 
+L 2080 4749 
+Q 1683 4045 1504 3312 
+Q 1325 2579 1325 1754 
+Q 1325 928 1504 195 
+Q 1683 -538 2080 -1242 
+L 1318 -1242 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-8ef" d="M 141 -1242 
+Q 538 -538 720 195 
+Q 902 928 902 1754 
+Q 902 2579 720 3312 
+Q 538 4045 141 4749 
+L 902 4749 
+Q 1280 4179 1481 3408 
+Q 1683 2637 1683 1754 
+Q 1683 870 1481 105 
+Q 1280 -659 902 -1242 
+L 141 -1242 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-961" d="M 416 1171 
+L 416 1830 
+L 2509 2592 
+L 416 3360 
+L 416 4019 
+L 3366 2931 
+L 3366 2259 
+L 416 1171 
+z
+M 416 0 
+L 416 640 
+L 3366 640 
+L 3366 0 
+L 416 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3a4" transform="translate(0 0.575)"/>
+    <use xlink:href="#STIXGeneral-Regular-4b7" transform="translate(76.903438 37.959375) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-10c" transform="translate(142.265693 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3a4" transform="translate(205.165626 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-95d" transform="translate(284.025547 0.575)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(364.085465 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3a4" transform="translate(416.385423 0.575)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(474.185365 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(527.419931 43.3) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(527.419931 -31.4) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-959" transform="translate(591.890189 0.575)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(671.950107 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-1" transform="translate(724.250064 0.575)"/>
+    <use xlink:href="#STIXGeneral-Regular-4b7" transform="translate(820.576618 37.959375) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3a4" transform="translate(885.938873 0.575)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(943.738816 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(996.973382 43.3) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(996.973382 -31.4) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-3ee" transform="translate(1166.743536 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-858" transform="translate(1385.703326 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-312" transform="translate(1444.403277 -15.446875) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-2d7" transform="translate(1518.113205 -15.446875) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-318" transform="translate(1538.34319 -15.446875) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-8ee" transform="translate(1601.248693 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-10c" transform="translate(1635.948659 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-8ef" transform="translate(1698.848592 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-961" transform="translate(1754.708544 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-846" transform="translate(1834.768462 0.575)"/>
+   </g>
+  </g>
+  <g id="text_38">
+   <!-- $y_*=\arg\min_y\,\left(\|Ay-r\|_2^2+\|y\|_2^2\right),\qquad \delta x=U^\top y_*$ -->
+   <g style="fill: #19242a" transform="translate(608.256 158.76) scale(0.19 -0.19)">
+    <defs>
+     <path id="Montserrat-SemiBold-8d3" d="M 1088 2291 
+L 1094 3110 
+L 358 2682 
+L 102 3117 
+L 838 3520 
+L 102 3923 
+L 358 4365 
+L 1094 3923 
+L 1088 4749 
+L 1574 4749 
+L 1568 3923 
+L 2310 4365 
+L 2560 3923 
+L 1830 3520 
+L 2560 3117 
+L 2310 2682 
+L 1568 3110 
+L 1574 2291 
+L 1088 2291 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-24c" d="M 2630 0 
+L 2630 410 
+Q 2323 -45 1555 -45 
+Q 966 -45 624 243 
+Q 282 531 282 979 
+Q 282 1267 419 1497 
+Q 557 1728 870 1862 
+Q 1184 1997 1702 1997 
+L 2586 1997 
+L 2586 2048 
+Q 2586 2400 2374 2595 
+Q 2163 2790 1734 2790 
+Q 1446 2790 1168 2700 
+Q 890 2611 698 2451 
+L 384 3034 
+Q 659 3245 1040 3350 
+Q 1421 3456 1830 3456 
+Q 2573 3456 2979 3101 
+Q 3386 2746 3386 2003 
+L 3386 0 
+L 2630 0 
+z
+M 2586 1069 
+L 2586 1466 
+L 1760 1466 
+Q 1350 1466 1209 1331 
+Q 1069 1197 1069 1011 
+Q 1069 794 1241 666 
+Q 1414 538 1722 538 
+Q 2016 538 2249 672 
+Q 2483 806 2586 1069 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-359" d="M 525 0 
+L 525 3418 
+L 1286 3418 
+L 1286 2918 
+Q 1638 3456 2502 3456 
+L 2502 2694 
+Q 2451 2701 2406 2707 
+Q 2362 2714 2317 2714 
+Q 1862 2714 1593 2448 
+Q 1325 2182 1325 1658 
+L 1325 0 
+L 525 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-2bb" d="M 2074 -1286 
+Q 1594 -1286 1146 -1161 
+Q 698 -1037 410 -800 
+L 768 -198 
+Q 992 -384 1334 -496 
+Q 1677 -608 2029 -608 
+Q 2592 -608 2854 -349 
+Q 3117 -90 3117 429 
+L 3117 608 
+Q 2906 378 2611 266 
+Q 2317 154 1971 154 
+Q 1485 154 1091 362 
+Q 698 570 470 941 
+Q 243 1312 243 1811 
+Q 243 2304 470 2675 
+Q 698 3046 1091 3251 
+Q 1485 3456 1971 3456 
+Q 2330 3456 2637 3337 
+Q 2944 3219 3155 2963 
+L 3155 3418 
+L 3917 3418 
+L 3917 518 
+Q 3917 -410 3443 -848 
+Q 2970 -1286 2074 -1286 
+z
+M 2093 832 
+Q 2547 832 2838 1104 
+Q 3130 1376 3130 1811 
+Q 3130 2246 2838 2512 
+Q 2547 2778 2093 2778 
+Q 1632 2778 1341 2512 
+Q 1050 2246 1050 1811 
+Q 1050 1376 1341 1104 
+Q 1632 832 2093 832 
+z
+" transform="scale(0.015625)"/>
+     <path id="STIXSizeOneSym-Regular-4" d="M 2445 -858 
+L 2445 -1050 
+Q 1728 -371 1309 630 
+Q 890 1632 890 2886 
+Q 890 4122 1309 5136 
+Q 1728 6150 2445 6822 
+L 2445 6630 
+Q 1408 5363 1408 2886 
+Q 1408 410 2445 -858 
+z
+" transform="scale(0.015625)"/>
+     <path id="STIXSizeOneSym-Regular-5" d="M 550 6630 
+L 550 6822 
+Q 1267 6144 1686 5142 
+Q 2106 4141 2106 2886 
+Q 2106 1651 1686 636 
+Q 1267 -378 550 -1050 
+L 550 -858 
+Q 1587 410 1587 2886 
+Q 1587 5363 550 6630 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3b5" transform="translate(0 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-8d3" transform="translate(72.541927 -15.446875) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-95d" transform="translate(140.134177 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-24c" transform="translate(220.194095 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-359" transform="translate(280.894031 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-2bb" transform="translate(322.893985 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-312" transform="translate(409.844252 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-2d7" transform="translate(515.144148 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-318" transform="translate(544.044127 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3b5" transform="translate(485.844252 -55.559375) scale(0.7)"/>
+    <use xlink:href="#STIXSizeOneSym-Regular-4" transform="translate(647.644733 -14.821875) scale(1.011382)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(694.971241 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-1" transform="translate(747.271198 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3b5" transform="translate(822.171131 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-95a" transform="translate(901.031052 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-359" transform="translate(981.09097 0.575)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(1023.090925 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(1076.325491 43.3) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(1076.325491 -31.4) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-959" transform="translate(1140.795749 0.575)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(1220.855667 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3b5" transform="translate(1273.155624 0.575)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(1330.955566 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(1384.190133 43.3) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(1384.190133 -31.4) scale(0.7)"/>
+    <use xlink:href="#STIXSizeOneSym-Regular-5" transform="translate(1427.600411 -14.821875) scale(1.011382)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(1474.926919 0.575)"/>
+    <use xlink:href="#STIXNonUnicode-Italic-58" transform="translate(1730.986669 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3b2" transform="translate(1780.68662 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-95d" transform="translate(1859.046542 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-126" transform="translate(1939.10646 0.575)"/>
+    <use xlink:href="#STIXGeneral-Regular-4b7" transform="translate(2037.433014 37.959375) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3b5" transform="translate(2102.795269 0.575)"/>
+    <use xlink:href="#Montserrat-SemiBold-8d3" transform="translate(2175.337196 -15.446875) scale(0.7)"/>
+   </g>
+  </g>
+  <g id="text_39">
+   <!-- $B=[\,A^\top\;\; I\,]^\top=QR,\quad b=[\,r^\top\;\; 0\,]^\top,\quad Ry_*=Q^\top b$ -->
+   <g style="fill: #19242a" transform="translate(608.256 195.696) scale(0.165 -0.165)">
+    <defs>
+     <path id="Montserrat-SemiBoldItalic-25" d="M 262 0 
+L 1158 4480 
+L 3226 4480 
+Q 3923 4480 4304 4221 
+Q 4685 3962 4685 3475 
+Q 4685 3040 4461 2749 
+Q 4237 2458 3891 2310 
+Q 4173 2208 4333 1977 
+Q 4493 1747 4493 1408 
+Q 4493 934 4240 624 
+Q 3987 314 3539 157 
+Q 3091 0 2509 0 
+L 262 0 
+z
+M 1222 653 
+L 2566 653 
+Q 3085 653 3373 845 
+Q 3661 1037 3661 1408 
+Q 3661 1702 3449 1824 
+Q 3238 1946 2854 1946 
+L 1478 1946 
+L 1222 653 
+z
+M 1606 2592 
+L 2790 2592 
+Q 3258 2592 3536 2777 
+Q 3814 2963 3814 3334 
+Q 3814 3590 3609 3708 
+Q 3405 3827 3040 3827 
+L 1856 3827 
+L 1606 2592 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-8f2" d="M 602 -1242 
+L 602 4749 
+L 2131 4749 
+L 2131 4109 
+L 1402 4109 
+L 1402 -602 
+L 2131 -602 
+L 2131 -1242 
+L 602 -1242 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-8f3" d="M 109 -1242 
+L 109 -602 
+L 832 -602 
+L 832 4109 
+L 109 4109 
+L 109 4749 
+L 1632 4749 
+L 1632 -1242 
+L 109 -1242 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBoldItalic-fe" d="M 3776 -979 
+Q 3251 -979 2835 -739 
+Q 2419 -499 2125 -38 
+Q 1562 26 1168 278 
+Q 774 531 566 934 
+Q 358 1338 358 1850 
+Q 358 2419 553 2908 
+Q 749 3398 1110 3766 
+Q 1472 4134 1977 4339 
+Q 2483 4544 3104 4544 
+Q 3776 4544 4256 4301 
+Q 4736 4058 4992 3626 
+Q 5248 3194 5248 2630 
+Q 5248 1971 4985 1420 
+Q 4723 870 4249 499 
+Q 3776 128 3123 -6 
+Q 3264 -186 3430 -266 
+Q 3597 -346 3808 -346 
+Q 4026 -346 4234 -259 
+Q 4442 -173 4602 -6 
+L 4928 -518 
+Q 4723 -749 4419 -864 
+Q 4115 -979 3776 -979 
+z
+M 2573 666 
+Q 3136 666 3549 928 
+Q 3962 1190 4186 1625 
+Q 4410 2061 4410 2579 
+Q 4410 3130 4054 3472 
+Q 3699 3814 3027 3814 
+Q 2464 3814 2054 3552 
+Q 1645 3290 1421 2854 
+Q 1197 2419 1197 1901 
+Q 1197 1350 1549 1008 
+Q 1901 666 2573 666 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBoldItalic-100" d="M 262 0 
+L 1158 4480 
+L 2899 4480 
+Q 3712 4480 4157 4125 
+Q 4602 3770 4602 3130 
+Q 4602 2477 4256 2035 
+Q 3910 1594 3290 1414 
+L 4090 0 
+L 3206 0 
+L 2470 1312 
+Q 2470 1312 2464 1312 
+L 1363 1312 
+L 1101 0 
+L 262 0 
+z
+M 1498 1997 
+L 2490 1997 
+Q 3098 1997 3430 2265 
+Q 3763 2534 3763 3053 
+Q 3763 3418 3513 3597 
+Q 3264 3776 2810 3776 
+L 1856 3776 
+L 1498 1997 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBoldItalic-271" d="M 186 0 
+L 1133 4749 
+L 1933 4749 
+L 1606 3098 
+Q 1818 3270 2083 3363 
+Q 2349 3456 2669 3456 
+Q 3091 3456 3430 3280 
+Q 3770 3104 3971 2768 
+Q 4173 2432 4173 1958 
+Q 4173 1376 3920 925 
+Q 3667 474 3232 214 
+Q 2797 -45 2253 -45 
+Q 1830 -45 1526 105 
+Q 1222 256 1056 544 
+L 947 0 
+L 186 0 
+z
+M 2189 640 
+Q 2528 640 2793 803 
+Q 3059 966 3212 1254 
+Q 3366 1542 3366 1920 
+Q 3366 2317 3129 2547 
+Q 2893 2778 2464 2778 
+Q 2125 2778 1859 2614 
+Q 1594 2451 1440 2163 
+Q 1286 1875 1286 1498 
+Q 1286 1101 1523 870 
+Q 1760 640 2189 640 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Montserrat-SemiBoldItalic-25" transform="translate(0 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-95d" transform="translate(97.159909 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8f2" transform="translate(177.219827 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-1" transform="translate(229.77013 0.273438)"/>
+    <use xlink:href="#STIXGeneral-Regular-4b7" transform="translate(326.096684 37.657812) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-87" transform="translate(449.95935 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8f3" transform="translate(499.409647 0.273438)"/>
+    <use xlink:href="#STIXGeneral-Regular-4b7" transform="translate(550.086211 37.657812) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-95d" transform="translate(636.508446 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-fe" transform="translate(716.568364 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-100" transform="translate(800.768285 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(873.868214 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-271" transform="translate(1024.628069 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-95d" transform="translate(1114.287978 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8f2" transform="translate(1194.347896 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-359" transform="translate(1246.898199 0.273438)"/>
+    <use xlink:href="#STIXGeneral-Regular-4b7" transform="translate(1308.084774 37.657812) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-845" transform="translate(1431.94744 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8f3" transform="translate(1516.797715 0.273438)"/>
+    <use xlink:href="#STIXGeneral-Regular-4b7" transform="translate(1567.47428 37.657812) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(1632.836535 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-100" transform="translate(1783.596389 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3b5" transform="translate(1856.696319 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8d3" transform="translate(1929.238246 -15.748437) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-95d" transform="translate(1996.830496 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-fe" transform="translate(2076.890414 0.273438)"/>
+    <use xlink:href="#STIXGeneral-Regular-4b7" transform="translate(2182.656956 37.657812) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-271" transform="translate(2248.019211 0.273438)"/>
+   </g>
+  </g>
+  <g id="text_40">
+   <!-- $P=U^\top U$ — априорная ковариация.   $A=HU^\top$, где $H$ — сжатый якобиан, $r$ — нормированная невязка, $\delta x$ — поправка состояния. -->
+   <g style="fill: #46535a" transform="translate(63.36 231.984) scale(0.142 -0.142)">
+    <defs>
+     <path id="Montserrat-SemiBoldItalic-f8" d="M 262 0 
+L 1158 4480 
+L 2886 4480 
+Q 3699 4480 4144 4125 
+Q 4589 3770 4589 3130 
+Q 4589 2560 4329 2147 
+Q 4070 1734 3590 1513 
+Q 3110 1293 2451 1293 
+L 1357 1293 
+L 1094 0 
+L 262 0 
+z
+M 1498 1997 
+L 2483 1997 
+Q 3085 1997 3417 2265 
+Q 3750 2534 3750 3053 
+Q 3750 3418 3504 3597 
+Q 3258 3776 2797 3776 
+L 1850 3776 
+L 1498 1997 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-8e6" d="M 0 1517 
+L 0 2042 
+L 6400 2042 
+L 6400 1517 
+L 0 1517 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-8c8" d="M 781 -45 
+Q 563 -45 409 105 
+Q 256 256 256 486 
+Q 256 723 409 870 
+Q 563 1018 781 1018 
+Q 998 1018 1152 870 
+Q 1306 723 1306 486 
+Q 1306 256 1152 105 
+Q 998 -45 781 -45 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBoldItalic-7b" d="M 4307 4480 
+L 5133 4480 
+L 4237 0 
+L 3411 0 
+L 3795 1920 
+L 1478 1920 
+L 1094 0 
+L 262 0 
+L 1158 4480 
+L 1990 4480 
+L 1619 2630 
+L 3936 2630 
+L 4307 4480 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-781" d="M 4614 0 
+L 3776 1370 
+L 3206 1370 
+L 3206 0 
+L 2413 0 
+L 2413 1370 
+L 1837 1370 
+L 1005 0 
+L 58 0 
+L 1178 1766 
+L 141 3418 
+L 992 3418 
+L 1824 2035 
+L 2413 2035 
+L 2413 3418 
+L 3206 3418 
+L 3206 2035 
+L 3789 2035 
+L 4627 3418 
+L 5478 3418 
+L 4442 1766 
+L 5568 0 
+L 4614 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Montserrat-SemiBoldItalic-f8" transform="translate(0 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-95d" transform="translate(93.659909 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-126" transform="translate(173.719827 0.273438)"/>
+    <use xlink:href="#STIXGeneral-Regular-4b7" transform="translate(272.046381 37.657812) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-126" transform="translate(337.408636 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(414.308569 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8e6" transform="translate(441.908545 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(541.908453 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(569.508429 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(629.208365 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(697.308294 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(766.408224 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(836.60816 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(901.208105 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(970.308035 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1039.007971 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(1098.707907 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1160.607855 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(1188.207831 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1250.007773 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(1314.607718 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1376.507666 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(1436.207602 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(1505.307532 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1575.507467 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-796" transform="translate(1635.207403 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(1704.907339 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(1775.107275 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c8" transform="translate(1837.007223 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1861.407202 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1889.007178 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1916.607153 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-1" transform="translate(1944.207129 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-95d" transform="translate(2040.167041 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-7b" transform="translate(2120.226959 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-126" transform="translate(2201.226883 0.273438)"/>
+    <use xlink:href="#STIXGeneral-Regular-4b7" transform="translate(2299.553436 37.657812) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(2364.915692 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2389.31567 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-777" transform="translate(2416.915646 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-77d" transform="translate(2467.015591 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(2535.215527 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2598.915463 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-7b" transform="translate(2626.515438 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2707.515362 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8e6" transform="translate(2735.115338 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2835.115246 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(2862.715222 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-781" transform="translate(2920.815167 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(3008.715084 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(3068.41502 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-79b" transform="translate(3119.814968 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-784" transform="translate(3203.014889 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(3273.214825 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(3300.814801 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(3362.714749 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(3424.514691 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-775" transform="translate(3489.114636 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(3555.814572 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(3626.014508 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(3685.714444 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(3754.414379 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(3778.814358 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-359" transform="translate(3806.414334 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(3848.414288 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8e6" transform="translate(3876.014264 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(3976.014172 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(4003.614148 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(4072.314083 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(4136.914029 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78a" transform="translate(4206.013958 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(4286.613888 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(4356.813824 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(4425.913754 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(4490.513699 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(4552.413647 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(4612.113583 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(4680.813519 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(4749.513455 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(4809.213391 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(4871.113339 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(4898.713314 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(4967.41325 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(5031.113186 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(5093.013134 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-782" transform="translate(5154.913082 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(5210.213024 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(5272.012967 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(5331.712902 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(5356.112881 0.273438)"/>
+    <use xlink:href="#STIXNonUnicode-Italic-58" transform="translate(5383.712857 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3b2" transform="translate(5433.412808 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(5490.71275 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8e6" transform="translate(5518.312725 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(5618.312634 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(5645.912609 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(5714.012539 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(5778.612484 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(5846.712414 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(5915.812344 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(5975.51228 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(6037.412228 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(6099.21217 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(6158.912106 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(6186.512082 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(6244.612027 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(6309.211972 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(6367.311917 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(6418.711865 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(6483.31181 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(6545.211758 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(6613.911694 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(6684.11163 0.273438)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c8" transform="translate(6746.011578 0.273438)"/>
+   </g>
+  </g>
+  <g id="text_41">
+   <!-- (а)  Нижняя часть спектра матрицы инноваций -->
+   <g style="fill: #19242a" transform="translate(63.36 281.232) scale(0.17 -0.17)">
+    <defs>
+     <path id="Montserrat-SemiBold-6e5" d="M 3776 0 
+L 3776 1920 
+L 1460 1920 
+L 1460 0 
+L 628 0 
+L 628 4480 
+L 1460 4480 
+L 1460 2630 
+L 3776 2630 
+L 3776 4480 
+L 4608 4480 
+L 4608 0 
+L 3776 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Montserrat-SemiBold-8ee"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(34.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8ef" transform="translate(94.40625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(129.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(156.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-6e5" transform="translate(184.390625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(266.1875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-781" transform="translate(336.390625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(424.296875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(493 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(554.90625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(616.8125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-795" transform="translate(644.40625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(706.5 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(766.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(823.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-79a" transform="translate(875.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(934.109375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(961.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(1019.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(1087.890625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(1151.59375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(1212.6875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(1264.09375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1332.484375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1392.1875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78a" transform="translate(1419.78125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1500.375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(1560.078125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(1611.484375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(1680.578125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-796" transform="translate(1750.78125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-79b" transform="translate(1820.484375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1903.6875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(1931.28125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(2001.484375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(2070.1875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(2138.890625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(2203.484375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(2265.390625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-796" transform="translate(2325.09375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(2394.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-784" transform="translate(2465 0)"/>
+   </g>
+  </g>
+  <g id="text_42">
+   <!-- (б)  Локальная поправка ориентации -->
+   <g style="fill: #19242a" transform="translate(608.256 281.232) scale(0.17 -0.17)">
+    <defs>
+     <path id="Montserrat-SemiBold-6e3" d="M 544 -64 
+Q 346 -64 90 0 
+L 147 723 
+Q 237 698 339 698 
+Q 749 698 902 1187 
+Q 1056 1677 1094 2624 
+L 1158 4480 
+L 4454 4480 
+L 4454 0 
+L 3635 0 
+L 3635 3776 
+L 1869 3776 
+L 1830 2656 
+Q 1798 1773 1680 1168 
+Q 1562 563 1293 249 
+Q 1024 -64 544 -64 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Montserrat-SemiBold-8ee"/>
+    <use xlink:href="#Montserrat-SemiBold-775" transform="translate(34.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8ef" transform="translate(101.40625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(136.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(163.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-6e3" transform="translate(191.390625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(270.890625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(335.484375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(396.28125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-789" transform="translate(455.984375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-79a" transform="translate(521.1875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(580.09375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(648.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(708.5 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(770.40625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(798 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(866.09375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(930.6875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(998.78125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1067.171875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(1126.875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(1188.78125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1249.578125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1309.28125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1336.875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(1401.46875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(1470.5625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(1540.765625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(1604.46875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(1673.171875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1724.578125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-796" transform="translate(1784.28125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(1853.984375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(1924.1875 0)"/>
+   </g>
+  </g>
+  <g id="text_43">
+   <!-- $\|S_{32}-S_{64}\|_F/\|S_{64}\|_F=1{,}47\times 10^{-7}$ -->
+   <g style="fill: #46535a" transform="translate(63.36 305.856) scale(0.14 -0.14)">
+    <defs>
+     <path id="Montserrat-SemiBoldItalic-6b" d="M 1094 0 
+L 262 0 
+L 1158 4480 
+L 4429 4480 
+L 4288 3782 
+L 1850 3782 
+L 1574 2419 
+L 3744 2419 
+L 3603 1715 
+L 1440 1715 
+L 1094 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-8d5" d="M -192 -640 
+L 1920 5389 
+L 2637 5389 
+L 525 -640 
+L -192 -640 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-95b" d="M 2714 954 
+L 1888 1786 
+L 1062 954 
+L 634 1421 
+L 1440 2240 
+L 634 3059 
+L 1062 3526 
+L 1888 2694 
+L 2714 3526 
+L 3155 3059 
+L 2342 2240 
+L 3155 1421 
+L 2714 954 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(0 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-10c" transform="translate(52.299957 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-848" transform="translate(115.19989 -15.40625) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(155.939856 -15.40625) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-95a" transform="translate(220.410114 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-10c" transform="translate(300.470032 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-84b" transform="translate(363.369965 -15.40625) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-849" transform="translate(407.25992 -15.40625) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(457.460185 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-6b" transform="translate(510.694752 -15.40625) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-8d5" transform="translate(557.95502 0.615625)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(595.05498 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-10c" transform="translate(647.354937 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-84b" transform="translate(710.25487 -15.40625) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-849" transform="translate(754.144825 -15.40625) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(804.345091 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-6b" transform="translate(857.579657 -15.40625) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-95d" transform="translate(925.899904 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-846" transform="translate(1005.959822 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(1044.059783 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-849" transform="translate(1068.459761 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-84c" transform="translate(1136.359694 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-95b" transform="translate(1218.219615 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-846" transform="translate(1298.279534 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-845" transform="translate(1336.379494 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-95a" transform="translate(1404.614045 38) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-84c" transform="translate(1445.914003 38) scale(0.7)"/>
+   </g>
+  </g>
+  <g id="text_44">
+   <!-- Для исходного шага $\|\delta\theta-\delta\theta_{\rm ref}\|_2=0{,}611^\circ$ -->
+   <g style="fill: #46535a" transform="translate(608.256 305.856) scale(0.14 -0.14)">
+    <defs>
+     <path id="Montserrat-SemiBold-6d7" d="M 90 -954 
+L 96 704 
+L 294 704 
+Q 595 717 758 1033 
+Q 922 1350 992 1878 
+Q 1062 2406 1088 3059 
+L 1139 4480 
+L 4422 4480 
+L 4422 704 
+L 5069 704 
+L 5069 -954 
+L 4301 -954 
+L 4301 0 
+L 864 0 
+L 864 -954 
+L 90 -954 
+z
+M 3603 704 
+L 3603 3776 
+L 1850 3776 
+L 1818 2982 
+Q 1798 2477 1750 2022 
+Q 1702 1568 1603 1225 
+Q 1504 883 1331 704 
+L 3603 704 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-295" d="M 2131 -45 
+Q 1562 -45 1136 182 
+Q 710 410 476 803 
+Q 243 1197 243 1709 
+Q 243 2221 470 2614 
+Q 698 3008 1098 3232 
+Q 1498 3456 2010 3456 
+Q 2509 3456 2899 3238 
+Q 3290 3021 3514 2621 
+Q 3738 2221 3738 1690 
+Q 3738 1638 3734 1574 
+Q 3731 1510 3725 1453 
+L 1043 1453 
+Q 1114 1082 1408 858 
+Q 1702 634 2150 634 
+Q 2720 634 3078 1005 
+L 3507 512 
+Q 3034 -45 2131 -45 
+z
+M 1037 1984 
+L 2976 1984 
+Q 2925 2355 2662 2585 
+Q 2400 2816 2010 2816 
+Q 1619 2816 1356 2589 
+Q 1094 2362 1037 1984 
+z
+" transform="scale(0.015625)"/>
+     <path id="Montserrat-SemiBold-2b9" d="M 634 0 
+L 634 2752 
+L 70 2752 
+L 70 3392 
+L 634 3392 
+L 634 3610 
+Q 634 4147 947 4470 
+Q 1261 4794 1856 4794 
+Q 2061 4794 2253 4749 
+Q 2445 4704 2579 4608 
+L 2355 4006 
+Q 2266 4070 2154 4108 
+Q 2042 4147 1914 4147 
+Q 1408 4147 1408 3597 
+L 1408 3392 
+L 2349 3392 
+L 2349 2752 
+L 1434 2752 
+L 1434 0 
+L 634 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="STIXGeneral-Regular-42b" d="M 1734 2224 
+Q 1984 1971 1984 1612 
+Q 1984 1254 1731 1001 
+Q 1478 749 1120 749 
+Q 755 749 505 1001 
+Q 256 1254 256 1626 
+Q 256 1984 509 2230 
+Q 762 2477 1133 2477 
+Q 1485 2477 1734 2224 
+z
+M 1434 1299 
+Q 1562 1427 1562 1612 
+Q 1562 1798 1434 1926 
+Q 1306 2054 1133 2054 
+Q 934 2054 806 1929 
+Q 678 1805 678 1626 
+Q 678 1427 803 1299 
+Q 928 1171 1120 1171 
+Q 1306 1171 1434 1299 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Montserrat-SemiBold-6d7"/>
+    <use xlink:href="#Montserrat-SemiBold-789" transform="translate(81.59993 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(146.799866 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(208.699814 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(236.299789 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(306.499725 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-794" transform="translate(364.59967 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(420.999619 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77d" transform="translate(485.599564 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(553.7995 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(622.499435 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-777" transform="translate(687.09938 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(737.199326 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(801.799271 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-797" transform="translate(829.399246 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(924.899155 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-777" transform="translate(984.599091 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1034.699036 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1094.398972 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(1121.998947 0)"/>
+    <use xlink:href="#STIXNonUnicode-Italic-58" transform="translate(1174.298904 0)"/>
+    <use xlink:href="#STIXNonUnicode-Italic-5c" transform="translate(1223.998856 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-95a" transform="translate(1296.858792 0)"/>
+    <use xlink:href="#STIXNonUnicode-Italic-58" transform="translate(1376.91871 0)"/>
+    <use xlink:href="#STIXNonUnicode-Italic-5c" transform="translate(1426.618661 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-359" transform="translate(1479.353228 -16.021875) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-295" transform="translate(1508.753196 -16.021875) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-2b9" transform="translate(1552.293151 -16.021875) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(1580.793438 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(1634.028005 -16.021875) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-95d" transform="translate(1698.498262 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-845" transform="translate(1778.558181 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(1845.858123 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-84b" transform="translate(1870.258101 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-846" transform="translate(1932.958037 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-846" transform="translate(1971.057997 0)"/>
+    <use xlink:href="#STIXGeneral-Regular-42b" transform="translate(2024.834553 37.384375) scale(0.7)"/>
+   </g>
+  </g>
+  <g id="text_45">
+   <!-- Относительная ошибка полной поправки -->
+   <g style="fill: #19242a" transform="translate(63.36 568.296) scale(0.16 -0.16)">
+    <defs>
+     <path id="Montserrat-SemiBold-6e6" d="M 2700 -64 
+Q 2182 -64 1740 109 
+Q 1299 282 972 592 
+Q 646 902 467 1321 
+Q 288 1741 288 2240 
+Q 288 2739 467 3158 
+Q 646 3578 972 3888 
+Q 1299 4198 1740 4371 
+Q 2182 4544 2700 4544 
+Q 3225 4544 3663 4371 
+Q 4102 4198 4428 3888 
+Q 4755 3578 4934 3158 
+Q 5113 2739 5113 2240 
+Q 5113 1741 4934 1321 
+Q 4755 902 4428 592 
+Q 4102 282 3663 109 
+Q 3225 -64 2700 -64 
+z
+M 2700 666 
+Q 3155 666 3510 867 
+Q 3865 1069 4070 1427 
+Q 4275 1786 4275 2240 
+Q 4275 2694 4070 3052 
+Q 3865 3411 3510 3612 
+Q 3155 3814 2700 3814 
+Q 2246 3814 1891 3612 
+Q 1536 3411 1331 3052 
+Q 1126 2694 1126 2240 
+Q 1126 1786 1331 1427 
+Q 1536 1069 1891 867 
+Q 2246 666 2700 666 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Montserrat-SemiBold-6e6"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(83.5 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(134.90625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(203.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(268.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(326.296875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(396.5 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(445.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-789" transform="translate(508.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-79a" transform="translate(573.8125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(632.71875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(701.421875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(761.125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(823.03125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(850.625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-797" transform="translate(915.21875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(1010.71875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-775" transform="translate(1080.921875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(1147.625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1208.421875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1268.125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(1295.71875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1363.8125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-789" transform="translate(1427.8125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(1493.015625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1561.71875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-784" transform="translate(1626.3125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1696.515625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(1724.109375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(1792.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(1856.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(1924.890625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(1993.28125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(2052.984375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(2114.890625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(2176.6875 0)"/>
+   </g>
+  </g>
+  <g id="text_46">
+   <!-- $\varepsilon_\delta=\|\delta x-\delta x_{\rm ref}\|_2/\|\delta x_{\rm ref}\|_2$ -->
+   <g style="fill: #19242a" transform="translate(63.36 605.232) scale(0.18 -0.18)">
+    <defs>
+     <path id="STIXNonUnicode-Italic-59" d="M 3098 2342 
+L 2714 1997 
+L 2618 1997 
+Q 2579 2259 2416 2384 
+Q 2253 2509 2029 2509 
+Q 1632 2509 1427 2361 
+Q 1222 2214 1222 2029 
+Q 1222 1728 1792 1728 
+L 2176 1728 
+L 2061 1274 
+L 1677 1274 
+Q 1542 1274 1408 1254 
+Q 1274 1235 1114 1184 
+Q 954 1133 851 1017 
+Q 749 902 749 742 
+Q 749 570 909 480 
+Q 1069 390 1318 390 
+Q 1658 390 1914 512 
+Q 2170 634 2419 973 
+L 2778 768 
+Q 2406 301 2048 118 
+Q 1690 -64 1254 -64 
+Q 224 -64 224 582 
+Q 224 877 425 1123 
+Q 627 1370 941 1517 
+Q 704 1664 704 1952 
+Q 704 2342 1113 2652 
+Q 1523 2963 2170 2963 
+Q 2515 2963 2768 2803 
+Q 3021 2643 3098 2342 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#STIXNonUnicode-Italic-59" transform="translate(0 0.796875)"/>
+    <use xlink:href="#STIXNonUnicode-Italic-58" transform="translate(50.334557 -15.225) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-95d" transform="translate(108.854815 0.796875)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(188.914733 0.796875)"/>
+    <use xlink:href="#STIXNonUnicode-Italic-58" transform="translate(241.214691 0.796875)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3b2" transform="translate(290.914642 0.796875)"/>
+    <use xlink:href="#Montserrat-SemiBold-95a" transform="translate(369.274563 0.796875)"/>
+    <use xlink:href="#STIXNonUnicode-Italic-58" transform="translate(449.334481 0.796875)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3b2" transform="translate(499.034432 0.796875)"/>
+    <use xlink:href="#Montserrat-SemiBold-359" transform="translate(556.334374 -15.225) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-295" transform="translate(585.734342 -15.225) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-2b9" transform="translate(629.274297 -15.225) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(657.774584 0.796875)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(711.009151 -15.225) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-8d5" transform="translate(754.419429 0.796875)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(791.51939 0.796875)"/>
+    <use xlink:href="#STIXNonUnicode-Italic-58" transform="translate(843.819347 0.796875)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3b2" transform="translate(893.519298 0.796875)"/>
+    <use xlink:href="#Montserrat-SemiBold-359" transform="translate(950.81924 -15.225) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-295" transform="translate(980.219208 -15.225) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-2b9" transform="translate(1023.759163 -15.225) scale(0.7)"/>
+    <use xlink:href="#STIXGeneral-Regular-31f" transform="translate(1052.25945 0.796875)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(1105.494017 -15.225) scale(0.7)"/>
+   </g>
+  </g>
+  <g id="text_47">
+   <!-- Исходный шаг -->
+   <g style="fill: #9d4027" transform="translate(466.56 572.184) scale(0.15 -0.15)">
+    <use xlink:href="#Montserrat-SemiBold-6dd"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(82.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-794" transform="translate(138.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(193.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77d" transform="translate(257.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(325.90625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-79b" transform="translate(394.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-784" transform="translate(477.8125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(548.015625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-797" transform="translate(575.609375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(671.109375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-777" transform="translate(730.8125 0)"/>
+   </g>
+  </g>
+  <g id="text_48">
+   <!-- 0,830761 -->
+   <g style="fill: #9d4027" transform="translate(466.56 605.232) scale(0.19 -0.19)">
+    <use xlink:href="#Montserrat-SemiBold-845"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(66.09375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-84d" transform="translate(91.5 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-848" transform="translate(156.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-845" transform="translate(214.90625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-84c" transform="translate(281.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-84b" transform="translate(340.5 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-846" transform="translate(403.203125 0)"/>
+   </g>
+  </g>
+  <g id="text_49">
+   <!-- Шаг QR -->
+   <g style="fill: #006f73" transform="translate(638.208 572.184) scale(0.15 -0.15)">
+    <defs>
+     <path id="Montserrat-SemiBold-6f1" d="M 634 0 
+L 634 4480 
+L 1453 4480 
+L 1453 704 
+L 3104 704 
+L 3104 4480 
+L 3923 4480 
+L 3923 704 
+L 5568 704 
+L 5568 4480 
+L 6387 4480 
+L 6387 0 
+L 634 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Montserrat-SemiBold-6f1"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(109.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-777" transform="translate(169.40625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(219.5 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-fe" transform="translate(247.09375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-100" transform="translate(331.296875 0)"/>
+   </g>
+  </g>
+  <g id="text_50">
+   <!-- $1{,}858\times 10^{-8}$ -->
+   <g style="fill: #006f73" transform="translate(638.208 605.232) scale(0.2 -0.2)">
+    <use xlink:href="#Montserrat-SemiBold-846" transform="translate(0 0.915625)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(38.09996 0.915625)"/>
+    <use xlink:href="#Montserrat-SemiBold-84d" transform="translate(62.499939 0.915625)"/>
+    <use xlink:href="#Montserrat-SemiBold-84a" transform="translate(127.699875 0.915625)"/>
+    <use xlink:href="#Montserrat-SemiBold-84d" transform="translate(186.099823 0.915625)"/>
+    <use xlink:href="#Montserrat-SemiBold-95b" transform="translate(272.359738 0.915625)"/>
+    <use xlink:href="#Montserrat-SemiBold-846" transform="translate(352.419656 0.915625)"/>
+    <use xlink:href="#Montserrat-SemiBold-845" transform="translate(390.519617 0.915625)"/>
+    <use xlink:href="#Montserrat-SemiBold-95a" transform="translate(458.754168 38.3) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-84d" transform="translate(500.054125 38.3) scale(0.7)"/>
+   </g>
+  </g>
+  <g id="text_51">
+   <!-- Обусловленность в FP64 -->
+   <g style="fill: #19242a" transform="translate(821.376 572.184) scale(0.15 -0.15)">
+    <use xlink:href="#Montserrat-SemiBold-6e6"/>
+    <use xlink:href="#Montserrat-SemiBold-775" transform="translate(84.5 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-791" transform="translate(149.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(207.296875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-789" transform="translate(264.1875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(329.390625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(393.984375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-789" transform="translate(455.890625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(521.09375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(584.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(653.5 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(722.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(786.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(844.390625 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-79a" transform="translate(895.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(954.703125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(982.296875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1044.203125 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-6b" transform="translate(1071.796875 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-f8" transform="translate(1135.5 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-84b" transform="translate(1208.09375 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-849" transform="translate(1270.796875 0)"/>
+   </g>
+  </g>
+  <g id="text_52">
+   <!-- $\kappa_2(S)\simeq 4{,}56\times 10^{7},\quad\kappa_2(B)\simeq 6{,}76\times 10^{3}$ -->
+   <g style="fill: #19242a" transform="translate(821.376 605.232) scale(0.16 -0.16)">
+    <defs>
+     <path id="STIXNonUnicode-Italic-5e" d="M 3309 2579 
+L 3290 2509 
+Q 2323 2458 1466 1542 
+L 2739 0 
+L 2074 0 
+L 1037 1178 
+L 749 0 
+L 243 0 
+L 941 2816 
+L 1427 2970 
+L 1478 2938 
+L 1210 1869 
+Q 1581 2253 2137 2582 
+Q 2694 2912 3181 2963 
+L 3309 2579 
+z
+" transform="scale(0.015625)"/>
+     <path id="STIXGeneral-Regular-456" d="M 3866 2848 
+L 4077 2848 
+Q 4045 2374 3769 1958 
+Q 3494 1542 3066 1542 
+Q 2803 1542 2460 1747 
+Q 2118 1952 1804 2157 
+Q 1491 2362 1306 2362 
+Q 992 2362 800 2112 
+Q 608 1862 518 1478 
+L 307 1478 
+Q 333 1997 617 2390 
+Q 902 2784 1350 2784 
+Q 1613 2784 1955 2579 
+Q 2298 2374 2611 2169 
+Q 2925 1965 3117 1965 
+Q 3680 1965 3866 2848 
+z
+M 4077 352 
+L 307 352 
+L 307 774 
+L 4077 774 
+L 4077 352 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#STIXNonUnicode-Italic-5e" transform="translate(0 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(48.134561 -15.40625) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-8ee" transform="translate(91.544839 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-10c" transform="translate(126.244805 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-8ef" transform="translate(189.144738 0.615625)"/>
+    <use xlink:href="#STIXGeneral-Regular-456" transform="translate(245.00469 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-849" transform="translate(334.564608 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(402.464541 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-84a" transform="translate(426.86452 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-84b" transform="translate(485.264468 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-95b" transform="translate(569.024383 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-846" transform="translate(649.084301 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-845" transform="translate(687.184261 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-84c" transform="translate(755.418813 38) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(800.649085 0.615625)"/>
+    <use xlink:href="#STIXNonUnicode-Italic-5e" transform="translate(951.408939 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(999.543499 -15.40625) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-8ee" transform="translate(1042.953778 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-25" transform="translate(1077.653744 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-8ef" transform="translate(1153.753674 0.615625)"/>
+    <use xlink:href="#STIXGeneral-Regular-456" transform="translate(1209.613626 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-84b" transform="translate(1299.173544 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c9" transform="translate(1361.87348 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-84c" transform="translate(1386.273459 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-84b" transform="translate(1447.073401 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-95b" transform="translate(1530.833316 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-846" transform="translate(1610.893234 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-845" transform="translate(1648.993194 0.615625)"/>
+    <use xlink:href="#Montserrat-SemiBold-848" transform="translate(1717.227746 38) scale(0.7)"/>
+   </g>
+  </g>
+  <g id="text_53">
+   <!-- $\delta x_{\rm ref}$ — независимое QR-решение в FP64 на тех же входах. Поправка QR с ARM64 записана после округления в FP32. -->
+   <g style="fill: #46535a" transform="translate(63.36 636.336) scale(0.13 -0.13)">
+    <defs>
+     <path id="Montserrat-SemiBold-8e4" d="M 352 1446 
+L 352 2112 
+L 2112 2112 
+L 2112 1446 
+L 352 1446 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#STIXNonUnicode-Italic-58"/>
+    <use xlink:href="#Montserrat-SemiBoldItalic-3b2" transform="translate(49.699951 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-359" transform="translate(106.999893 -16.021875) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-295" transform="translate(136.399861 -16.021875) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-2b9" transform="translate(179.939816 -16.021875) scale(0.7)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(208.440103 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8e6" transform="translate(236.040079 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(336.039987 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(363.639963 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(432.339899 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-782" transform="translate(496.039835 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(551.339777 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(611.039713 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(672.939661 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(743.139597 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(801.239542 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78a" transform="translate(871.439478 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(952.039407 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(1016.639352 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1080.339288 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-fe" transform="translate(1107.939264 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-100" transform="translate(1192.139185 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8e4" transform="translate(1265.239114 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(1303.739084 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(1372.839014 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-797" transform="translate(1436.53895 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(1532.038858 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(1595.738794 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(1664.43873 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(1734.638666 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1798.338602 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(1825.938577 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(1887.838525 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-6b" transform="translate(1915.438501 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-f8" transform="translate(1979.138437 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-84b" transform="translate(2051.738367 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-849" transform="translate(2114.438303 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2182.338235 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(2209.938211 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(2278.638147 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2338.338083 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-790" transform="translate(2365.938058 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(2417.338007 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-794" transform="translate(2481.037943 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2537.437891 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-781" transform="translate(2565.037866 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(2652.937784 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(2716.63772 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(2744.237695 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-794" transform="translate(2806.137643 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(2862.537592 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77d" transform="translate(2927.137537 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(2995.337473 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-794" transform="translate(3055.037408 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c8" transform="translate(3111.437357 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(3135.837335 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-6e7" transform="translate(3163.437311 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(3245.137231 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(3309.737177 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(3377.837106 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(3446.937036 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(3506.636972 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(3568.53692 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(3630.336862 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(3690.036798 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-fe" transform="translate(3717.636774 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-100" transform="translate(3801.836694 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(3874.936624 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(3902.5366 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(3960.636545 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-1" transform="translate(3988.23652 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-100" transform="translate(4063.136453 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-b9" transform="translate(4136.236383 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-84b" transform="translate(4231.736292 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-849" transform="translate(4294.436227 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(4362.33616 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-782" transform="translate(4389.936136 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(4445.236078 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(4504.936014 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(4573.035944 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(4643.23588 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(4701.335825 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(4761.03576 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-774" transform="translate(4829.735696 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(4889.435632 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78d" transform="translate(4917.035608 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(4985.135538 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78f" transform="translate(5049.735483 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-789" transform="translate(5107.835428 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(5173.035364 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(5236.7353 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78c" transform="translate(5264.335275 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-787" transform="translate(5328.93522 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78e" transform="translate(5390.735162 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-791" transform="translate(5459.835092 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-777" transform="translate(5518.935037 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-789" transform="translate(5569.034982 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-77e" transform="translate(5634.234918 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-78b" transform="translate(5697.934854 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-783" transform="translate(5766.63479 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-7a7" transform="translate(5836.834726 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(5898.734674 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-776" transform="translate(5926.33465 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8bd" transform="translate(5988.234598 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-6b" transform="translate(6015.834573 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-f8" transform="translate(6079.534509 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-848" transform="translate(6152.134439 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-847" transform="translate(6210.33439 0)"/>
+    <use xlink:href="#Montserrat-SemiBold-8c8" transform="translate(6268.534341 0)"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p1db7d4004d">
+   <rect x="129.024" y="336.96" width="404.352" height="132.192"/>
+  </clipPath>
+  <clipPath id="p6a3ab25846">
+   <rect x="685.44" y="336.96" width="403.2" height="132.192"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,78 @@
+[
+  {
+    "reason": "static early",
+    "request": [
+      1795452661.8,
+      1795452698.8
+    ],
+    "inliers": 109,
+    "distinct_locations": 98,
+    "image_cells": 14,
+    "reprojection_median_px": 0.12682629319125843,
+    "reciprocal_translation_disagreement_m": 0.00012437790162826768,
+    "translation_cam_m": [
+      0.0020226410723081416,
+      0.0025499298903601557,
+      0.0020543714169424946
+    ],
+    "visual_distance_m": 0.0038488519420588653,
+    "visual_rotation_deg": 0.02923605783864816,
+    "valid": true,
+    "stamp_s": [
+      1795452661.7959473,
+      1795452698.8057308
+    ],
+    "pose_time_offset_s": [
+      0.0,
+      0.0
+    ],
+    "vio_distance_m": 0.009339038654678635,
+    "vio_dz_m": -0.0015038458895588478,
+    "vio_rotation_deg": 0.07176976176455732,
+    "stereo_dz_via_vio_attitude_m": -0.002562944664335529,
+    "delta_disagreement_m": 0.008277115318716183,
+    "mean_accel_mss": 9.73116928404978,
+    "accel_rms_residual_mss": 0.01905991114854362,
+    "mean_gyro_norm_rad_s": 0.004449980915748758,
+    "gravity_tilt_deg": 0.021699628879168875,
+    "stereo_dz_via_specific_force_m": -0.0025640318009124575
+  },
+  {
+    "reason": "early motion",
+    "request": [
+      1795452723.412,
+      1795452723.945
+    ],
+    "inliers": 46,
+    "distinct_locations": 43,
+    "image_cells": 6,
+    "reprojection_median_px": 0.4081138991829115,
+    "reciprocal_translation_disagreement_m": 0.018606759115218974,
+    "translation_cam_m": [
+      -0.018748285423173965,
+      0.02678508667421122,
+      0.49139034041324897
+    ],
+    "visual_distance_m": 0.492476807297463,
+    "visual_rotation_deg": 1.5094802580159765,
+    "valid": true,
+    "stamp_s": [
+      1795452723.4120884,
+      1795452723.945558
+    ],
+    "pose_time_offset_s": [
+      0.0,
+      0.0
+    ],
+    "vio_distance_m": 0.4908394794627391,
+    "vio_dz_m": 0.010843145461429947,
+    "vio_rotation_deg": 1.5210884644567204,
+    "stereo_dz_via_vio_attitude_m": -0.0036271715789349636,
+    "delta_disagreement_m": 0.02337396622788434,
+    "mean_accel_mss": 9.77078971065799,
+    "accel_rms_residual_mss": 1.0798102136720735,
+    "mean_gyro_norm_rad_s": 0.13207498876433693,
+    "gravity_tilt_deg": 5.637995944214329,
+    "stereo_dz_via_specific_force_m": 0.044767171897208136
+  }
+]

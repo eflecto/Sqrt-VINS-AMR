@@ -1,0 +1,34 @@
+/sirius_vio/run_subscribe_msckf
+  Subscribers:
+    /camera/camera/imu: sensor_msgs/msg/Imu
+    /camera/camera/infra1/image_rect_raw: sensor_msgs/msg/Image
+    /camera/camera/infra2/image_rect_raw: sensor_msgs/msg/Image
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+  Publishers:
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+    /sirius_vio/odomimu: nav_msgs/msg/Odometry
+    /sirius_vio/pathgt: nav_msgs/msg/Path
+    /sirius_vio/pathimu: nav_msgs/msg/Path
+    /sirius_vio/points_aruco: sensor_msgs/msg/PointCloud2
+    /sirius_vio/points_msckf: sensor_msgs/msg/PointCloud2
+    /sirius_vio/points_sim: sensor_msgs/msg/PointCloud2
+    /sirius_vio/points_slam: sensor_msgs/msg/PointCloud2
+    /sirius_vio/posegt: geometry_msgs/msg/PoseStamped
+    /sirius_vio/poseimu: geometry_msgs/msg/PoseWithCovarianceStamped
+    /sirius_vio/trackhist: sensor_msgs/msg/Image
+    /tf: tf2_msgs/msg/TFMessage
+  Service Servers:
+    /sirius_vio/run_subscribe_msckf/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /sirius_vio/run_subscribe_msckf/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /sirius_vio/run_subscribe_msckf/get_parameters: rcl_interfaces/srv/GetParameters
+    /sirius_vio/run_subscribe_msckf/get_type_description: type_description_interfaces/srv/GetTypeDescription
+    /sirius_vio/run_subscribe_msckf/list_parameters: rcl_interfaces/srv/ListParameters
+    /sirius_vio/run_subscribe_msckf/set_parameters: rcl_interfaces/srv/SetParameters
+    /sirius_vio/run_subscribe_msckf/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+

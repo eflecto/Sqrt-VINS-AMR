@@ -1,0 +1,10 @@
+{
+  "prefix_rows": 9919,
+  "suffix_rows": 3585,
+  "overlap_valid_pairs": 132,
+  "overlap_s": 4.367,
+  "p95_translation_m": 7.734824359201814e-15,
+  "p95_orientation_deg": 3.472831940912447e-14,
+  "linked": true,
+  "joined_rows": 13224
+}

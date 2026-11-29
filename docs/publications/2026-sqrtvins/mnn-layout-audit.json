@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-23",
+  "docx_sha256": "622eb7b64ed7a5a4ec334c68eba33d90ac9b5b8c74cb1cc63009cf1426fc0352",
+  "pdf_sha256": "0b8f4e79fd045fc5c2b480b045906ffe7925c12f550fe013a83bfce9364f7d11",
+  "manuscript_sha256": "9e1ae3289ad12a313789e460f1a15041da111d7329ec2f6d6207d7f5988d3419",
+  "page_count": 2,
+  "pages": [
+    {
+      "page": 1,
+      "size_points": [
+        595.2,
+        841.92
+      ],
+      "text_characters": 3372
+    },
+    {
+      "page": 2,
+      "size_points": [
+        595.2,
+        841.92
+      ],
+      "text_characters": 3109
+    }
+  ],
+  "retained_template_section_identical": true,
+  "body_and_equation_font_points": 12,
+  "single_line_spacing_and_zero_paragraph_spacing": true,
+  "equations": 3,
+  "tables": 1,
+  "references": 5,
+  "first_citation_order": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "mathematical_bases_nonempty": true,
+  "visual_review_record": "reviews/mnn-final-review.md (separate independent review)",
+  "human_final_edit_confirmed": false,
+  "supervisor_metadata_complete": false,
+  "submission_performed": false
+}

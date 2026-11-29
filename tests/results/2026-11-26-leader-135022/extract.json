@@ -1,0 +1,40 @@
+{
+  "bag": "/home/sirius_robot/sqrtvins_ws/recordings/2026-11-26/pi-d435i-135022-068351/stereo-imu",
+  "complete": 20387,
+  "unpaired": 1,
+  "raw_counts": {
+    "/camera/camera/infra1/image_rect_raw": 20387,
+    "/camera/camera/infra2/image_rect_raw": 20388
+  },
+  "calibration": {
+    "/camera/camera/infra1/camera_info": [
+      384.845703125,
+      0.0,
+      315.5337219238281,
+      0.0,
+      0.0,
+      384.845703125,
+      242.48658752441406,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "/camera/camera/infra2/camera_info": [
+      384.845703125,
+      0.0,
+      315.5337219238281,
+      -19.37097930908203,
+      0.0,
+      384.845703125,
+      242.48658752441406,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "stride": 3
+}

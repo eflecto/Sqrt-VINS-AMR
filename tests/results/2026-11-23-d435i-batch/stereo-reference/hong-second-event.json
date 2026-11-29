@@ -1,0 +1,17 @@
+{
+  "source": "direct stereo-PnP",
+  "ta": 1795437424.392,
+  "tb": 1795437431.66,
+  "stereo_displacement_m": 0.7241112126813176,
+  "trial_displacement_m": {
+    "window-study/hong/nav30/full.csv": 1379.4964756905117,
+    "window-study/gap-test/c025-full.csv": 4.327828091963023,
+    "window-study/gap-test/coast-sat-full.csv": 2.693483607776465,
+    "window-study/gap-test/g01-full.csv": 4.579408094393061,
+    "window-study/gap-test/g03-full.csv": 6.871347459819405,
+    "window-study/gap-test/hong-full.csv": 4.494895196726718,
+    "window-study/gap-test/orientation-full.csv": 0.42616286465612735,
+    "window-study/gap-test/sat-full.csv": 0.42616286465612735,
+    "window-study/gap-test/hong-sat/hong-full.csv": 0.6651985077838607
+  }
+}

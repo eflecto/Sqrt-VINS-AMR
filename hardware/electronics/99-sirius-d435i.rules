@@ -1,0 +1,2 @@
+SUBSYSTEM=="usb", ATTR{idVendor}=="8086", ATTR{idProduct}=="0b3a", GROUP="plugdev", MODE="0660"
+SUBSYSTEM=="iio", KERNEL=="iio:device*", ATTRS{idVendor}=="8086", ATTRS{idProduct}=="0b3a", GROUP="plugdev", MODE="0660", RUN+="/bin/sh -c 'cd /sys%p && chgrp plugdev scan_elements/*_en buffer/enable buffer/length trigger/current_trigger *_sampling_frequency *_hysteresis && chmod g+w scan_elements/*_en buffer/enable buffer/length trigger/current_trigger *_sampling_frequency *_hysteresis'"

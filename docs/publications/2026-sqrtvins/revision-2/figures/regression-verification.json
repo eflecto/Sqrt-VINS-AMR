@@ -1,0 +1,235 @@
+{
+  "type": "Reanalysis of archived states and already-aligned GNSS positions; no new hardware or full VIO executions",
+  "complete_pairs": 14,
+  "series": {
+    "G58": {
+      "off": {
+        "states": 2135,
+        "max_step_m": 8.615909368811376,
+        "dt_s": 0.400009,
+        "first_source_ns": 1793352404298388759
+      },
+      "qr": {
+        "states": 2135,
+        "max_step_m": 8.618421197316588,
+        "dt_s": 0.400009,
+        "first_source_ns": 1793352404298388759
+      },
+      "same_camera_and_source_timestamps": 2192
+    },
+    "G60": {
+      "off": {
+        "states": 746,
+        "max_step_m": 0.8989915731935533,
+        "dt_s": 0.064016,
+        "first_source_ns": 1793354083370623759
+      },
+      "qr": {
+        "states": 746,
+        "max_step_m": 0.8953192349432524,
+        "dt_s": 0.064016,
+        "first_source_ns": 1793354083370623759
+      },
+      "same_camera_and_source_timestamps": 763
+    },
+    "G63": {
+      "off": {
+        "states": 4430,
+        "max_step_m": 4.446333387702951,
+        "dt_s": 0.300018,
+        "first_source_ns": 1793355271548974759
+      },
+      "qr": {
+        "states": 4430,
+        "max_step_m": 4.446059753598031,
+        "dt_s": 0.300018,
+        "first_source_ns": 1793355271548974759
+      },
+      "same_camera_and_source_timestamps": 4485
+    },
+    "G66": {
+      "off": {
+        "states": 4625,
+        "max_step_m": 6.944874134971847,
+        "dt_s": 0.032003000000000004,
+        "first_source_ns": 1793356082804974759
+      },
+      "qr": {
+        "states": 4627,
+        "max_step_m": 3.5828781390775744,
+        "dt_s": 0.032013,
+        "first_source_ns": 1793356082740976759
+      },
+      "same_camera_and_source_timestamps": 4687
+    },
+    "G67": {
+      "off": {
+        "states": 1385,
+        "max_step_m": 0.6656271423989856,
+        "dt_s": 0.10000300000000001,
+        "first_source_ns": 1793356287192853759
+      },
+      "qr": {
+        "states": 1385,
+        "max_step_m": 0.6665313106101988,
+        "dt_s": 0.10000300000000001,
+        "first_source_ns": 1793356287192853759
+      },
+      "same_camera_and_source_timestamps": 1450
+    },
+    "G105": {
+      "off": {
+        "states": 1963,
+        "max_step_m": 0.6859130320610091,
+        "dt_s": 0.064013,
+        "first_source_ns": 1794301733609708759
+      },
+      "qr": {
+        "states": 1963,
+        "max_step_m": 0.5043419854748146,
+        "dt_s": 0.099996,
+        "first_source_ns": 1794301733609708759
+      },
+      "same_camera_and_source_timestamps": 1970
+    },
+    "A": {
+      "off": {
+        "states": 4459,
+        "max_step_m": 123.12477549215365,
+        "dt_s": 0.032004000000000005,
+        "first_source_ns": 1792748635708423759
+      },
+      "qr": {
+        "states": 4459,
+        "max_step_m": 122.0018287956687,
+        "dt_s": 0.036003,
+        "first_source_ns": 1792748635708423759
+      },
+      "same_camera_and_source_timestamps": 4493
+    },
+    "B": {
+      "off": {
+        "states": 4749,
+        "max_step_m": 1.4166125659739812,
+        "dt_s": 0.032005,
+        "first_source_ns": 1792749767595773759
+      },
+      "qr": {
+        "states": 4749,
+        "max_step_m": 1.4618412730569759,
+        "dt_s": 0.032005,
+        "first_source_ns": 1792749767595773759
+      },
+      "same_camera_and_source_timestamps": 4782
+    },
+    "X10": {
+      "off": {
+        "states": 4866,
+        "max_step_m": 1.7761348621896724,
+        "dt_s": 0.032018000000000005,
+        "first_source_ns": 1792751316439063759
+      },
+      "qr": {
+        "states": 4869,
+        "max_step_m": 6495.81178736505,
+        "dt_s": 0.036003,
+        "first_source_ns": 1792751316339059759
+      },
+      "same_camera_and_source_timestamps": 4920
+    },
+    "Free1": {
+      "off": {
+        "states": 21653,
+        "max_step_m": 74.38882082548335,
+        "dt_s": 0.032003000000000004,
+        "first_source_ns": 1792752346865185759
+      },
+      "qr": {
+        "states": 21653,
+        "max_step_m": 74.96826774886104,
+        "dt_s": 0.032003000000000004,
+        "first_source_ns": 1792752346865185759
+      },
+      "same_camera_and_source_timestamps": 21681
+    },
+    "Free2": {
+      "off": {
+        "states": 1097,
+        "max_step_m": 0.6310093304259706,
+        "dt_s": 0.10003500000000001,
+        "first_source_ns": 1792753111204423759
+      },
+      "qr": {
+        "states": 1097,
+        "max_step_m": 45.8763021471814,
+        "dt_s": 0.032006,
+        "first_source_ns": 1792753111204423759
+      },
+      "same_camera_and_source_timestamps": 1146
+    },
+    "Free3": {
+      "off": {
+        "states": 1223,
+        "max_step_m": 0.5503769844023013,
+        "dt_s": 0.099998,
+        "first_source_ns": 1792753161822738759
+      },
+      "qr": {
+        "states": 1228,
+        "max_step_m": 0.552237106597245,
+        "dt_s": 0.099998,
+        "first_source_ns": 1792753161658733759
+      },
+      "same_camera_and_source_timestamps": 1275
+    },
+    "Free4": {
+      "off": {
+        "states": 1160,
+        "max_step_m": 0.3779384599674144,
+        "dt_s": 0.09598000000000001,
+        "first_source_ns": 1792753226172559759
+      },
+      "qr": {
+        "states": 1164,
+        "max_step_m": 0.3784945995100649,
+        "dt_s": 0.09598000000000001,
+        "first_source_ns": 1792753226036575759
+      },
+      "same_camera_and_source_timestamps": 1180
+    },
+    "Free5": {
+      "off": {
+        "states": 1516,
+        "max_step_m": 0.8620742667921287,
+        "dt_s": 0.031905,
+        "first_source_ns": 1792753280246737759
+      },
+      "qr": {
+        "states": 1516,
+        "max_step_m": 1.1112691845868126,
+        "dt_s": 0.035978,
+        "first_source_ns": 1792753280246737759
+      },
+      "same_camera_and_source_timestamps": 1540
+    }
+  },
+  "common_timestamps": 1960,
+  "G105": {
+    "x86_off": {
+      "rms_xy_m": 6.570043750110675,
+      "rms_z_m": 1.7147465967881919
+    },
+    "x86_double_qr": {
+      "rms_xy_m": 46.24606465493098,
+      "rms_z_m": 13.825501257136958
+    },
+    "arm_off": {
+      "rms_xy_m": 6908.082202653743,
+      "rms_z_m": 3952.2736000987397
+    },
+    "arm_double_qr": {
+      "rms_xy_m": 46.64750896733224,
+      "rms_z_m": 12.907350296042045
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "portable_run_exit_code": 0,
+  "verified_manifest_files": 36,
+  "matched_input_pairs": 10,
+  "relative_original_dx": 0.8307609833059658,
+  "relative_recorded_qr_dx": 1.8581284926658313e-08,
+  "retained_artifacts_unchanged": true,
+  "forbidden_output_paths_rejected": {
+    ".": true,
+    "evidence": true
+  },
+  "tampered_file_rejected_before_analysis": true,
+  "tested_archive_sha256": "afb26981677fafa0776a09e15983f346e000d18cfe3711d2a63dd501626964e7"
+}

@@ -1,0 +1,58 @@
+{
+  "status": "author_record_received_pending_complete_authorship",
+  "updated": "2026-11-23",
+  "authors": [
+    {
+      "full_name_ru": "Рукавишников Владислав Дмитриевич",
+      "publication_name_ru": "Рукавишников В. Д.",
+      "full_name_en": "Vladislav Dmitrievich Rukavishnikov",
+      "publication_name_en": "Rukavishnikov V. D.",
+      "english_spelling_status": "standard_transliteration_not_user_confirmed",
+      "city_ru": "Екатеринбург",
+      "city_en": "Ekaterinburg",
+      "email": "i@eflecto.ru",
+      "status_ru": "студент 4 курса",
+      "course": 4,
+      "program_ru": "Электроника и наноэлектроника",
+      "program_code": "11.03.04",
+      "institution_ru": "Уральский федеральный университет имени первого Президента России Б. Н. Ельцина",
+      "institution_en": "Ural Federal University",
+      "institute_ru": "Физико-технологический институт",
+      "institute_en": "Institute of Physics and Technology",
+      "affiliation_line_ru": "Физико-технологический институт, Уральский федеральный университет имени первого Президента России Б. Н. Ельцина, 620002, Россия, Екатеринбург, ул. Мира, 19, e-mail: i@eflecto.ru",
+      "affiliation_line_en": "Institute of Physics and Technology, Ural Federal University, 19 Mira St., Ekaterinburg, 620002, Russia, e-mail: i@eflecto.ru",
+      "postal_address_scope": "general institutional postal address, not personal address",
+      "provenance": "ФИО, город, e-mail, курс, программа, код, УрФУ и ФТИ сообщены пользователем 23.11.2026. Полное название института и почтовый адрес организации дополнены по открытым официальным источникам."
+    }
+  ],
+  "corresponding_email": "i@eflecto.ru",
+  "complete_author_list_confirmed": false,
+  "affiliation_sources": [
+    "https://tls.vak2.minobrnauki.gov.ru/org-info/395",
+    "https://nti.urfu.ru/data/pages/12/Plan_priema_2024_magistratura.pdf",
+    "https://nanocenter.urfu.ru/sites/default/files/MSN-2025_Abstract_book.pdf"
+  ],
+  "supervisor": {
+    "full_name_ru": "Байтимиров Дамир Рафисович",
+    "degree_ru": "кандидат физико-математических наук",
+    "position_ru": "заместитель директора ФТИ УрФУ",
+    "source": "https://openedu.ru/course/urfu/LEGAL/?session=fall_2026",
+    "role_requested_by_author": true
+  },
+  "supervisor_status": {
+    "date": "2026-11-23",
+    "action": "Внести в обе версии как научного руководителя согласно последнему указанию автора."
+  },
+  "mnn_author_written_text": null,
+  "mnn_ai_policy_clarification": {
+    "date": "2026-11-23",
+    "source": "Direct user message reporting a clarification obtained from MNN organizers",
+    "independently_verified": false,
+    "user_statement": "я уточнил у организаторов, данная формулировка говорит о том, что запрещено полное получение научных результатов с ИИ, т.е полное автономное исследование, инструменты для написания текста т.е ИИ использовать допустимо, но с оговоркой что окончательный вариант будет отредактирован и написан человеком",
+    "working_interpretation": "AI may assist drafting; final manuscript must be written/edited by a human author. Fully autonomous AI production of scientific results is not allowed.",
+    "human_final_edit_confirmed": false,
+    "action": "Prepare and review an MNN draft; do not certify final human authorship or submission compliance."
+  },
+  "mnn_signed_originality_report": null,
+  "it_standard_expert_clearance": null
+}

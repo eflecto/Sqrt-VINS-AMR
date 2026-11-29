@@ -1,0 +1,121 @@
+{
+  "source_duration_s": 487.4637501,
+  "pair_count": 3339,
+  "input_stereo_pairs": 12916,
+  "input_imu_samples": 95157,
+  "checked_s": 349.0569987297058,
+  "common_from_s": 26.03478765487671,
+  "common_until_s": 487.37978744506836,
+  "checked_fraction_of_shared_time": 0.7566073088219193,
+  "pnp_m_on_checked_intervals": 431.14255102520235,
+  "planar_alignment_imu_axis": 2,
+  "static": {
+    "first_s": 4.729787588119507,
+    "last_s": 487.37978744506836,
+    "n": 12793,
+    "total": {
+      "path_3d_m": 695.445223839062,
+      "path_xy_m": 686.1740991433685,
+      "displacement_m": 480.62694261627735,
+      "dz_m": 15.557451994536674
+    },
+    "common": {
+      "path_3d_m": 695.3774609406388,
+      "path_xy_m": 686.1115708698476,
+      "displacement_m": 480.62765316216974,
+      "dz_m": 15.561672715470191
+    },
+    "pnp_abs_speed_diff_median_mps": 0.10181227652763436,
+    "pnp_abs_speed_diff_p95_mps": 2.5894594300307245,
+    "distance_on_checked_intervals_m": 525.3739427847598,
+    "maximum_displacement_to_25s_m": 0.011651121206996302,
+    "vertical_checks": [
+      {
+        "start_s": 120.02478761291503,
+        "end_s": 124.95978755569458,
+        "stereo_dz_m": -0.3014533994091384,
+        "vio_dz_m": 5.739661873703948
+      },
+      {
+        "start_s": 265.0267874679565,
+        "end_s": 277.3287875137329,
+        "stereo_dz_m": 4.8310828432153405,
+        "vio_dz_m": 4.0378150777084905
+      }
+    ],
+    "speed_checks": [
+      {
+        "start_s": 120,
+        "end_s": 150.0,
+        "pairs": 252,
+        "coverage_s": 26.53999996185304,
+        "pnp_speed_median_mps": 1.4020508924017676,
+        "vio_speed_median_mps": 4.554920966526809,
+        "absolute_difference_median_mps": 3.1905460706167164
+      },
+      {
+        "start_s": 480,
+        "end_s": 487.37978744506836,
+        "pairs": 50,
+        "coverage_s": 5.434999942779541,
+        "pnp_speed_median_mps": 0.26519533824034847,
+        "vio_speed_median_mps": 0.2837661576513556,
+        "absolute_difference_median_mps": 0.182763512195236
+      }
+    ]
+  },
+  "dynamic": {
+    "first_s": 26.03478765487671,
+    "last_s": 487.37978744506836,
+    "n": 12227,
+    "total": {
+      "path_3d_m": 636.1507265830808,
+      "path_xy_m": 630.2190508492191,
+      "displacement_m": 424.62479595845844,
+      "dz_m": 9.391804217477329
+    },
+    "common": {
+      "path_3d_m": 636.1507265830808,
+      "path_xy_m": 630.2190508492191,
+      "displacement_m": 424.62479595845844,
+      "dz_m": 9.391804217477329
+    },
+    "pnp_abs_speed_diff_median_mps": 0.06356018636010474,
+    "pnp_abs_speed_diff_p95_mps": 0.4176528311138525,
+    "distance_on_checked_intervals_m": 466.88900911285214,
+    "vertical_checks": [
+      {
+        "start_s": 120.02478761291503,
+        "end_s": 124.95978755569458,
+        "stereo_dz_m": -0.3014533994091384,
+        "vio_dz_m": 0.0070778363772746045
+      },
+      {
+        "start_s": 265.0267874679565,
+        "end_s": 277.3287875137329,
+        "stereo_dz_m": 4.8310828432153405,
+        "vio_dz_m": 4.043955789442745
+      }
+    ],
+    "speed_checks": [
+      {
+        "start_s": 120,
+        "end_s": 150.0,
+        "pairs": 252,
+        "coverage_s": 26.53999996185304,
+        "pnp_speed_median_mps": 1.4020508924017676,
+        "vio_speed_median_mps": 1.4206646616436072,
+        "absolute_difference_median_mps": 0.06099234842399781
+      },
+      {
+        "start_s": 480,
+        "end_s": 487.37978744506836,
+        "pairs": 50,
+        "coverage_s": 5.434999942779541,
+        "pnp_speed_median_mps": 0.26519533824034847,
+        "vio_speed_median_mps": 3.413111653080186,
+        "absolute_difference_median_mps": 3.090680108775514
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "up_cam": [
+      -0.02898794231370018,
+      -0.9985745384256266,
+      0.04481730032547904
+    ],
+    "lines": 53,
+    "span_x_px": 531.2797241210938,
+    "line_direction_bootstrap_p90_deg": 0.5540898382283865,
+    "stamp_s": 1795452661.7959473,
+    "structural_vs_vio_deg": 1.359905625506467,
+    "specific_force_rms_mss": 0.01905991114854362,
+    "structural_vs_accel_deg": 1.3759637498338542
+  },
+  {
+    "up_cam": [
+      -0.0317712425319484,
+      -0.9984732498681668,
+      0.0451858102248599
+    ],
+    "lines": 53,
+    "span_x_px": 510.4267883300781,
+    "line_direction_bootstrap_p90_deg": 0.7206895105722791,
+    "stamp_s": 1795452698.8057308,
+    "structural_vs_vio_deg": 1.2239496124425746,
+    "specific_force_rms_mss": 0.017898107617712575,
+    "structural_vs_accel_deg": 1.2208502619694794
+  },
+  {
+    "up_cam": [
+      -0.038144886354335786,
+      -0.9981686495808988,
+      0.04695012927415554
+    ],
+    "lines": 59,
+    "span_x_px": 504.0272216796875,
+    "line_direction_bootstrap_p90_deg": 0.7788393750929307,
+    "stamp_s": 1795452723.4120884,
+    "structural_vs_vio_deg": 0.9300053327000088,
+    "specific_force_rms_mss": 1.0798102136720735,
+    "structural_vs_accel_deg": 5.623468113795552
+  },
+  {
+    "up_cam": [
+      -0.03410708616932951,
+      -0.9981423623652445,
+      0.05048297856671362
+    ],
+    "lines": 61,
+    "span_x_px": 571.9290771484375,
+    "line_direction_bootstrap_p90_deg": 0.6384585395374851,
+    "stamp_s": 1795452723.945558,
+    "structural_vs_vio_deg": 1.2081930688600857,
+    "specific_force_rms_mss": 1.1659420019961753,
+    "structural_vs_accel_deg": 10.82504252897485
+  }
+]

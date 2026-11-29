@@ -1,0 +1,33 @@
+{
+  "first_hong_epoch_s": 1795437715.469,
+  "first_hong_after_first_gyro_s": 26.03478765487671,
+  "frame_graph": {
+    "n": 751,
+    "span_s": [
+      0.028787613,
+      26.034787655
+    ],
+    "max_gap_s": 0.16700005500000004,
+    "final_distance_from_first_m": 0.06111424449070614,
+    "max_distance_from_first_m": 0.07286768236118855,
+    "raw_sum_increment_lengths_m": 1.9740763213757053,
+    "one_second_median_path_m": 0.16111564677162807,
+    "one_second_median_endpoint_m": 0.04889374870062845
+  },
+  "three_frames": {
+    "n": 250,
+    "span_s": [
+      0.06738519668579102,
+      25.9731707572937
+    ],
+    "max_gap_s": 0.2703125476837158,
+    "final_distance_from_first_m": 0.061570100754205326,
+    "max_distance_from_first_m": 0.06524185157028015,
+    "raw_sum_increment_lengths_m": 0.2583235488172743,
+    "one_second_median_path_m": 0.1350205339379758,
+    "one_second_median_endpoint_m": 0.05195057863951596
+  },
+  "stereo_pairs": 751,
+  "inliers_median": 67.0,
+  "tracking_failures": 0
+}
