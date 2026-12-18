@@ -104,7 +104,10 @@ def build(context):
         return Node(package=PKG,executable=exe,namespace=NS,output="screen",
                     parameters=[base,p or {}],remappings=remaps or [])
     args,maps=bridge_args(contact_only,fixture)
-    gz=["gz","sim","-r"]+(["-s","--headless-rendering"] if not yes("gui") else [])
+    seed=a("sim_seed")
+    if seed and (not seed.isdecimal() or not 0<=int(seed)<2**31):
+        raise ValueError("invalid Gazebo seed")
+    gz=["gz","sim","-r"]+(["--seed",seed] if seed else [])+(["-s","--headless-rendering"] if not yes("gui") else [])
     actions=[
         SetEnvironmentVariable("ROS_AUTOMATIC_DISCOVERY_RANGE","LOCALHOST"),
         SetEnvironmentVariable("GZ_PARTITION","sirius_"+uuid4().hex),
@@ -131,6 +134,15 @@ def build(context):
         actions += [Node(package="ov_srvins",executable="run_subscribe_msckf",namespace="ov_srvins",
             parameters=[base,{"verbosity":"INFO","config_path":str(calib.absolute()),"use_stereo":True,
                               "max_cameras":2,"save_total_state":False,"sirius_review_track_period_sec":.19 if closed else 0.}],remappings=remaps,output="screen")]
+    if yes("audit_bag"):
+        if not (corridor and vio):
+            raise ValueError("Raw stereo audit recording is limited to the Gazebo corridor VIO profiles")
+        raw=["/clock",f"/{NS}/sensors/imu",f"/{NS}/nav/imu_filtered"]
+        for camera in ("nav_left","nav_right"):
+            raw += [f"/{NS}/sensors/{camera}/image",f"/{NS}/sensors/{camera}/camera_info"]
+        actions.append(ExecuteProcess(cmd=["ros2","bag","record","--use-sim-time",
+            "-s","mcap","--storage-preset-profile","zstd_fast","-o",str(root/"raw_stereo_imu"),
+            "--topics",*raw],output="screen",name="Raw_stereo_IMU_record"))
     if yes("record_bag"):
         topics=[r for _,r in maps if "camera_info" in r or "/sensors" in r or r=="/clock"]
         topics.extend(["/"+NS+"/"+q for q in ["nav/imu_filtered","diagnostic/ground_truth","control/wheels",
@@ -143,6 +155,6 @@ def build(context):
 
 
 def generate_launch_description():
-    defaults={"pose_source":"sqrtvins","profile":"short","gui":"false","rgb_video":"true","track_video":"true","record_bag":"false",
+    defaults={"pose_source":"sqrtvins","profile":"short","gui":"false","rgb_video":"true","track_video":"true","record_bag":"false","audit_bag":"false","sim_seed":"",
               "fault_drop_right_after_s":"0","output":"","path_csv":"","control_csv":"","observer_csv":"","vio_config":""}
     return LaunchDescription([*[Arg(k,default_value=v) for k,v in defaults.items()],OpaqueFunction(function=build)])

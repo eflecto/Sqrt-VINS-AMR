@@ -1,0 +1,81 @@
+name: Sirius raw stereo and IMU audit 160 m
+on:
+  push:
+    branches: ['experiment/sirius-surveyed-aid']
+    paths:
+      - '.github/workflows/sirius-straight-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: sirius-short-original-raw-audit
+  cancel-in-progress: false
+jobs:
+  record:
+    timeout-minutes: 33
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      LP_NUM_THREADS: '2'
+      SIRIUS_RAW_AUDIT: 'true'
+      SIRIUS_GZ_SEED: '490325'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the official Jazzy/Harmonic pairing
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-scipy python3-opencv git ffmpeg xvfb xauth ccache python3-colcon-common-extensions \
+            libegl1-mesa-dev libgl1-mesa-dri mesa-utils \
+            ros-jazzy-ros-gz ros-jazzy-rosbag2-storage-mcap ros-jazzy-rosbag2-storage-default-plugins ros-jazzy-compressed-image-transport
+      - uses: actions/cache/restore@v4
+        with:
+          path: /tmp/sirius-vins-ccache
+          key: sirius-jazzy-ccache-v1-${{ github.run_id }}
+          restore-keys: sirius-jazzy-ccache-v1-
+      - name: Build the sensor-driven estimator from pinned upstream
+        run: |
+          apt-get install -y --no-install-recommends libboost-all-dev libeigen3-dev libopencv-dev \
+            libatlas-base-dev libsuitesparse-dev ros-jazzy-cv-bridge ros-jazzy-image-transport \
+            ros-jazzy-tf2-geometry-msgs ros-jazzy-tf2-ros ros-jazzy-message-filters
+          mkdir -p /tmp/sqrtvins_ws/src/sqrtVINS
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS init
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS remote add origin https://github.com/rpng/sqrtVINS
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS fetch --depth 1 origin 30fafc89d89cfb896d06fdaa68fbda8545e02e9f
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS checkout --detach FETCH_HEAD
+          python3 ROS2/src/sirius_gazebo_experiment/tools/prepare_sqrtvins_jazzy.py /tmp/sqrtvins_ws/src/sqrtVINS
+          source /opt/ros/jazzy/setup.bash
+          cd /tmp/sqrtvins_ws
+          export CCACHE_DIR=/tmp/sirius-vins-ccache CCACHE_MAXSIZE=750M
+          colcon build --packages-up-to ov_srvins --executor sequential \
+            --cmake-args -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: /tmp/sirius-vins-ccache
+          key: sirius-jazzy-ccache-v1-${{ github.run_id }}
+      - name: Build the same ROS 2 Gazebo workspace
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source /tmp/sqrtvins_ws/install/setup.bash
+          (cd ROS2 && colcon build --symlink-install --packages-up-to sirius_gazebo_experiment)
+      - name: Record actual raw stereo and IMU on the original marked corridor, not 2 km
+        run: bash ROS2/src/sirius_gazebo_experiment/test/run_contact_corridor.sh corridor_contact_probe /tmp/sirius-straight-audit 160 820
+      - name: Verify the indexed lossless recording and its topic inventory
+        if: always()
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          ros2 bag info /tmp/sirius-straight-audit/raw_stereo_imu | tee /tmp/sirius-straight-audit-bag-information.txt
+          grep -q '/sirius_gz/sensors/nav_left/image' /tmp/sirius-straight-audit-bag-information.txt
+          grep -q '/sirius_gz/sensors/nav_right/image' /tmp/sirius-straight-audit-bag-information.txt
+          grep -q '/sirius_gz/sensors/imu' /tmp/sirius-straight-audit-bag-information.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sirius-original-corridor-160m-raw-stereo-imu
+          path: /tmp/sirius-straight-audit*
+          compression-level: 0
