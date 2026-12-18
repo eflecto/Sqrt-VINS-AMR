@@ -17,6 +17,7 @@ from sensor_msgs.msg import CompressedImage, Image, Imu, JointState
 from std_msgs.msg import String
 
 from sirius_control_experiment.model import Command, Route, normalized
+from .loop_route import LoopRoute
 from .logic import (bridge_twist, control_settings, image_rgb_rows, observer_settings,
                     limit_wheel_slew, relative_to_start, route_distance, sample_dt)
 
@@ -114,9 +115,14 @@ class Observer(ExpNode):
 class Controller(ExpNode):
     def __init__(self):
         super().__init__("Control_calc_and_send")
-        route=Route.from_csv(self.p("path_csv",""))
-        route.p=control_settings(self.p("control_csv",""))
-        self.route=route
+        self.stadium=self.p("stadium",False)
+        route_file=self.p("path_csv","")
+        ctl=control_settings(self.p("control_csv",""))
+        if self.stadium:
+            self.route=LoopRoute(ctl)
+        else:
+            self.route=Route.from_csv(route_file)
+            self.route.p=ctl
         _,self.age,_=observer_settings(self.p("observer_csv",""))
         self.vio=self.p("vio",True)
         self.arm_after=self.p("arm_after_sim_s",5.)
@@ -177,7 +183,8 @@ class Controller(ExpNode):
                 c=Command(status="no_fresh_visual_correction")
             else:
                 x,y,z,heading=relative_to_start(xyz,yaw,*self.anchor)
-                if route_distance(x,y,self.route.points)>.65 or abs(z)>.20 or tilt>.35:
+                path_error=self.route.nearest(x,y)[3] if self.stadium else route_distance(x,y,self.route.points)
+                if path_error>.65 or abs(z)>.20 or tilt>.35:
                     self.latched="estimate_outside_route_envelope"
                     c=Command(status=self.latched)
                 else:
@@ -219,11 +226,14 @@ class GazeboDrive(ExpNode):
 
 class Video:
     """RGB MP4 + frame index/stamp sidecar. Does not block ROS callbacks on encoding."""
-    def __init__(self,root,prefix="RGBVideo",target_width=0,compressed=False):
+    def __init__(self,root,prefix="RGBVideo",target_width=0,compressed=False,period=0.):
         self.root=root
         self.prefix=prefix
         self.target_width=target_width
         self.compressed=compressed
+        self.period_ns=round(period*1e9)
+        self.last_captured=-self.period_ns
+        self.sampled_out=0
         self.queue=queue.Queue(maxsize=40)
         self.proc=None
         self.shape=None
@@ -235,6 +245,11 @@ class Video:
         self.thread.start()
 
     def add(self,m):
+        t=stamp(m.header)
+        if self.period_ns and t-self.last_captured<self.period_ns:
+            self.sampled_out+=1
+            return
+        self.last_captured=t
         try:
             packet=(stamp(m.header),0,0,0,m.format,bytes(m.data)) if self.compressed else (stamp(m.header),m.width,m.height,m.step,m.encoding,bytes(m.data))
             self.queue.put_nowait(packet)
@@ -293,7 +308,7 @@ class Video:
                 self.proc.wait()
                 self.failed="ffmpeg close timed out"
         (self.root/(self.prefix+"_result.txt")).write_text(
-            f"accepted={self.accepted} written={self.written} dropped={self.dropped} error={self.failed}\n",
+            f"accepted={self.accepted} written={self.written} dropped={self.dropped} sampled_out={self.sampled_out} source_period_s={self.period_ns/1e9} error={self.failed}\n",
             encoding="utf-8")
 
 
@@ -302,8 +317,10 @@ class Recorder(ExpNode):
         super().__init__("Run_logger")
         root=Path(self.p("output",""))
         self.files=[]
-        self.video=Video(root) if self.p("video",True) else None
-        self.tracks=Video(root,"SQRTVINS_TrackHist",960,compressed=True) if self.p("track_video",False) else None
+        period=self.p("video_sample_period_s",0.)
+        self.video=Video(root,period=period) if self.p("video",True) else None
+        self.tracks=Video(root,"SQRTVINS_TrackHist",960,compressed=True,period=period) if self.p("track_video",False) else None
+        log_period=round(self.p("csv_sample_period_s",0.)*1e9)
         self.status=""
         self.listen(String,"control/status",lambda m:setattr(self,"status",m.data))
         def out(filename,header):
@@ -311,7 +328,13 @@ class Recorder(ExpNode):
             self.files.append(stream)
             writer=csv.writer(stream)
             writer.writerow(header)
-            return writer.writerow
+            last=-log_period
+            def append(row):
+                nonlocal last
+                if not log_period or row[0]-last>=log_period:
+                    writer.writerow(row)
+                    last=row[0]
+            return append
         def pose_data(m,p): return (stamp(m.header),m.header.frame_id,*vec(p.position),
             *vec(p.orientation),p.orientation.w)
         hdr=("stamp_ns","frame_id","x_m","y_m","z_m","qx","qy","qz","qw")

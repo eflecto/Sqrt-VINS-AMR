@@ -1,0 +1,8 @@
+parameter,value
+radius,0.08
+track,0.50
+wheel_limit,12.0
+gain,6.0
+mu,0.8
+band,0.22
+goal_m,0.095
