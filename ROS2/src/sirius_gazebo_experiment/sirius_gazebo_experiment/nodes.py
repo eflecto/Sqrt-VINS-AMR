@@ -227,7 +227,7 @@ class Video:
                         self.shape=w,h
                         self.proc=subprocess.Popen(["ffmpeg","-v","error","-f","rawvideo",
                             "-pix_fmt","rgb24","-s",f"{w}x{h}","-r","30","-i","-","-an","-c:v","libx264",
-                            "-preset","ultrafast","-pix_fmt","yuv420p","-movflags","+faststart",
+                            "-preset","ultrafast","-threads","2","-pix_fmt","yuv420p","-movflags","+faststart",
                             str(self.root/"RGBVideo_log.mp4")],stdin=subprocess.PIPE)
                     if self.shape!=(w,h):
                         raise ValueError("RGB resolution changed during recording")

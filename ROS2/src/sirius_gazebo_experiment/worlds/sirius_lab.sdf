@@ -2,7 +2,7 @@
 <sdf version="1.9">
  <world name="sirius_lab">
    <gravity>0 0 -9.81</gravity>
-   <physics name="realtime" type="ignored"><max_step_size>0.001</max_step_size><real_time_factor>1</real_time_factor></physics>
+   <physics name="realtime" type="ignored"><max_step_size>0.0025</max_step_size><real_time_factor>1</real_time_factor></physics>
    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
@@ -195,11 +195,11 @@
         <pose>.21 0 .19 0 0 0</pose><topic>/sirius/rgb/image</topic>
         <update_rate>30</update_rate><always_on>true</always_on>
         <camera><horizontal_fov>1.28</horizontal_fov>
-          <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+          <image><width>424</width><height>240</height><format>R8G8B8</format></image>
           <clip><near>0.06</near><far>25</far></clip>
           <camera_info_topic>/sirius/rgb/camera_info</camera_info_topic>
           <optical_frame_id>rgb_optical</optical_frame_id>
-          <lens><intrinsics><fx>430</fx><fy>430</fy><cx>320</cx><cy>240</cy><s>0</s></intrinsics></lens>
+          <lens><intrinsics><fx>285</fx><fy>285</fy><cx>212</cx><cy>120</cy><s>0</s></intrinsics></lens>
         </camera></sensor>
     </link>
     <link name="left_front_wheel"><pose>0.225 0.25 0 0 0 0</pose><inertial><mass>0.33</mass><inertia><ixx>0.00061</ixx><iyy>0.00106</iyy><izz>0.00061</izz></inertia></inertial>

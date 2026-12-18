@@ -47,7 +47,7 @@ def image_rgb_rows(width, height, stride, encoding, data):
     line = width*3
     if encoding not in ("rgb8","bgr8") or width <= 0 or height <= 0 or stride < line or len(data) != stride*height:
         raise ValueError("expected a valid RGB8/BGR8 image")
-    pix = b"".join(data[i*stride:i*stride+line] for i in range(height))
+    pix = bytes(data) if stride == line else b"".join(data[i*stride:i*stride+line] for i in range(height))
     if encoding == "bgr8":
         rgb = bytearray(len(pix))
         rgb[0::3], rgb[1::3], rgb[2::3] = pix[2::3], pix[1::3], pix[0::3]

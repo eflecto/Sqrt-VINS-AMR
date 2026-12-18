@@ -24,6 +24,7 @@ jobs:
       DEBIAN_FRONTEND: noninteractive
       LIBGL_ALWAYS_SOFTWARE: '1'
       CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      LP_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@v4
       - name: Install the official Jazzy/Harmonic pairing
