@@ -1,6 +1,6 @@
 {
-  "run_id": "50345903530",
-  "name": "sirius-corridor-contact-and-probe-evidence",
-  "archive_dir": "sirius-corridor-probe",
+  "run_id": "50348162436",
+  "name": "sirius-broad-corridor-2km-contact-only-evidence",
+  "archive_dir": "sirius-corridor-2km",
   "mode": "PARTIAL"
 }
