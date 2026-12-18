@@ -38,3 +38,7 @@ ros2 launch sirius_bringup telemetry.launch.py
 Параметр `reid_model_path` узла `person_tracker_node` задаёт путь к ONNX-модели повторного поиска проводника. На Pi установлена `~/sirius_ws/models/osnet-msmt17-b1.onnx`. После повторного захвата сохраняется прежний ID, подтверждённая детектором рамка публикуется с источником YOLO. Подробности и параметры приведены в [описании повторного захвата](../docs/decisions/2026-11-26-leader-reidentification.md).
 
 Один узел можно запустить отдельно, например `ros2 run sirius_sensors gnss_node`. Для запуска камеры от обычного пользователя нужно [правило доступа D435i](../hardware/electronics/99-sirius-d435i.rules). [Стендовая проверка камеры](../tests/results/2026-11-19-d435i-ros2.md).
+
+## Эксперимент «Сириус»: замкнутый контур без моторов
+
+[Сборка, запуск, запись rosbag и границы проверки](src/sirius_control_experiment/README.md). Изолированный launch `ros2 launch sirius_control_experiment sirius.launch.py` объединяет позу, наблюдатель, регулятор и три предпросмотра UART. Существующий ручной режим не меняется.
