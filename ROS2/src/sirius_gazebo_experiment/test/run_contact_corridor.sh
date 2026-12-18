@@ -14,7 +14,7 @@ export XDG_RUNTIME_DIR
 XDG_RUNTIME_DIR=$(mktemp -d -t sirius-endurance-xdg-XXXXXX)
 python3 -c 'import os, signal, sys; signal.signal(signal.SIGINT, signal.SIG_DFL); os.execvp(sys.argv[1],sys.argv[1:])' \
     ros2 launch sirius_gazebo_experiment sirius_gazebo.launch.py \
-    pose_source:=sqrtvins profile:="$mode" output:="$root" audit_bag:="${SIRIUS_RAW_AUDIT:-false}" sim_seed:="${SIRIUS_GZ_SEED:-}" >"$root.launch.log" 2>&1 &
+    pose_source:=sqrtvins profile:="$mode" output:="$root" audit_bag:="${SIRIUS_RAW_AUDIT:-false}" sim_seed:="${SIRIUS_GZ_SEED:-}" survey_scene:="${SIRIUS_SURVEY_SCENE:-false}" survey_aid:="${SIRIUS_SURVEY_AID:-false}" >"$root.launch.log" 2>&1 &
 pid=$!
 cleanup() {
   if kill -0 "$pid" 2>/dev/null; then kill -INT "$pid" || true; fi

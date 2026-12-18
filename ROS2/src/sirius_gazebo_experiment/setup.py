@@ -10,4 +10,4 @@ setup(name=name,version="0.1.0",packages=[name],
                   ("share/"+name+"/config/vio",glob("config/vio/*.yaml"))],
       install_requires=["setuptools"],license="Proprietary",
       entry_points={"console_scripts":[n+" = "+name+".nodes:"+n for n in
-          ("filter_imu","observer","controller","gazebo_drive","record_run","stereo_fault_gate")]})
+          ("filter_imu","observer","controller","gazebo_drive","record_run","stereo_fault_gate")]+["survey_aid = "+name+".survey_ros:main"]})

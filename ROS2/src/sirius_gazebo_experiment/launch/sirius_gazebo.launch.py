@@ -51,6 +51,8 @@ def build(context):
     share=Path(get_package_share_directory(PKG))
     config=share/"config"
     profile=a("profile")
+    survey_scene=yes("survey_scene")
+    survey_aid=yes("survey_aid")
     contact_only=profile in ("corridor_contact_probe","corridor_contact_endurance","corridor_contact_fixture")
     fixture=profile=="corridor_contact_fixture"
     if not contact_only and profile not in ("short","long","medium","endurance","corridor_probe","corridor_endurance"):
@@ -60,6 +62,8 @@ def build(context):
     corridor=contact_only or profile in ("corridor_probe","corridor_endurance")
     closed=stadium or corridor
     full=profile in ("endurance","corridor_endurance","corridor_contact_endurance")
+    if (survey_scene and (not corridor or not vio)) or (survey_aid and not survey_scene):
+        raise ValueError("Survey aids are opt-in Gazebo corridor profiles and require surveyed camera markers")
     if (long or closed) and not vio:
         raise ValueError("long demo must use real Gazebo stereo/IMU-driven sqrtvins")
     path=a("path_csv") or ("" if long or closed else str(config/"path.csv"))
@@ -94,10 +98,13 @@ def build(context):
     if corridor:
         generated=root/"sirius_corridor_network.sdf"
         write_corridor_world(world,generated)
+        if survey_scene:
+            from sirius_gazebo_experiment.survey import install_survey
+            install_survey(generated)
         if contact_only:install_contacts(generated,fixture)
         world=generated
     base={"use_sim_time":True}
-    selected="/ov_srvins/odomimu" if vio else f"/{NS}/diagnostic/ground_truth"
+    selected=("/sirius_gz/nav/surveyed" if survey_aid else "/ov_srvins/odomimu") if vio else f"/{NS}/diagnostic/ground_truth"
     local_remaps=[("nav/selected",selected),("nav/vio_correction","/ov_srvins/poseimu")]
     params={"observer_csv":observer,"control_csv":control}
     def node(exe,p=None,remaps=None):
@@ -134,6 +141,8 @@ def build(context):
         actions += [Node(package="ov_srvins",executable="run_subscribe_msckf",namespace="ov_srvins",
             parameters=[base,{"verbosity":"INFO","config_path":str(calib.absolute()),"use_stereo":True,
                               "max_cameras":2,"save_total_state":False,"sirius_review_track_period_sec":.19 if closed else 0.}],remappings=remaps,output="screen")]
+    if survey_aid:
+        actions.append(node("survey_aid",{"output":str(root)}))
     if yes("audit_bag"):
         if not (corridor and vio):
             raise ValueError("Raw stereo audit recording is limited to the Gazebo corridor VIO profiles")
@@ -155,6 +164,6 @@ def build(context):
 
 
 def generate_launch_description():
-    defaults={"pose_source":"sqrtvins","profile":"short","gui":"false","rgb_video":"true","track_video":"true","record_bag":"false","audit_bag":"false","sim_seed":"",
+    defaults={"pose_source":"sqrtvins","profile":"short","gui":"false","rgb_video":"true","track_video":"true","record_bag":"false","audit_bag":"false","sim_seed":"","survey_scene":"false","survey_aid":"false",
               "fault_drop_right_after_s":"0","output":"","path_csv":"","control_csv":"","observer_csv":"","vio_config":""}
     return LaunchDescription([*[Arg(k,default_value=v) for k,v in defaults.items()],OpaqueFunction(function=build)])

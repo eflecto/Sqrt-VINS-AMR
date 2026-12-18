@@ -1,0 +1,90 @@
+name: Sirius surveyed fiducial camera smoke 12 m
+on:
+  push:
+    branches: ['experiment/sirius-surveyed-aid']
+    paths:
+      - '.github/workflows/sirius-survey-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  short:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      LP_NUM_THREADS: '2'
+      SIRIUS_GZ_SEED: '490325'
+      SIRIUS_SURVEY_SCENE: 'true'
+      SIRIUS_SURVEY_AID: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the official Jazzy/Harmonic pairing
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-scipy python3-opencv git ffmpeg xvfb xauth ccache python3-colcon-common-extensions \
+            libegl1-mesa-dev libgl1-mesa-dri mesa-utils \
+            ros-jazzy-ros-gz ros-jazzy-rosbag2-storage-mcap ros-jazzy-rosbag2-storage-default-plugins ros-jazzy-compressed-image-transport
+      - uses: actions/cache/restore@v4
+        with:
+          path: /tmp/sirius-vins-ccache
+          key: sirius-jazzy-ccache-v1-${{ github.run_id }}
+          restore-keys: sirius-jazzy-ccache-v1-
+      - name: Build the sensor-driven estimator from pinned upstream
+        run: |
+          apt-get install -y --no-install-recommends libboost-all-dev libeigen3-dev libopencv-dev \
+            libatlas-base-dev libsuitesparse-dev ros-jazzy-cv-bridge ros-jazzy-image-transport \
+            ros-jazzy-tf2-geometry-msgs ros-jazzy-tf2-ros ros-jazzy-message-filters
+          mkdir -p /tmp/sqrtvins_ws/src/sqrtVINS
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS init
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS remote add origin https://github.com/rpng/sqrtVINS
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS fetch --depth 1 origin 30fafc89d89cfb896d06fdaa68fbda8545e02e9f
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS checkout --detach FETCH_HEAD
+          python3 ROS2/src/sirius_gazebo_experiment/tools/prepare_sqrtvins_jazzy.py /tmp/sqrtvins_ws/src/sqrtVINS
+          source /opt/ros/jazzy/setup.bash
+          cd /tmp/sqrtvins_ws
+          export CCACHE_DIR=/tmp/sirius-vins-ccache CCACHE_MAXSIZE=750M
+          colcon build --packages-up-to ov_srvins --executor sequential \
+            --cmake-args -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: /tmp/sirius-vins-ccache
+          key: sirius-jazzy-ccache-v1-${{ github.run_id }}
+      - name: Build the same ROS 2 Gazebo workspace
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source /tmp/sqrtvins_ws/install/setup.bash
+          (cd ROS2 && colcon build --symlink-install --packages-up-to sirius_gazebo_experiment)
+      - name: Unit-test optical-body-survey transforms and bounded fallback
+        run: |
+          export PYTHONPATH="$PWD/ROS2/src/sirius_gazebo_experiment/:$PWD/ROS2/src/sirius_control_experiment${PYTHONPATH:+:$PYTHONPATH}"
+          python3 ROS2/src/sirius_gazebo_experiment/test/test_survey.py
+      - name: Validate camera-derived survey in Gazebo on 12 actual metres
+        run: bash ROS2/src/sirius_gazebo_experiment/test/run_contact_corridor.sh corridor_contact_probe /tmp/sirius-survey-smoke 12 160
+        continue-on-error: true
+      - name: Require genuine multi-tag acceptance, signed motion, and only scoped smoke distance
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=Path("/tmp/sirius-survey-smoke")
+          q=json.loads(r.with_suffix(".check.json").read_text())
+          detections=[json.loads(s) for s in (r/"survey_observations.jsonl").read_text().splitlines()]
+          hits=[x for x in detections if x["status"]=="accepted"]
+          from collections import Counter
+          print("Statuses",Counter(x["status"] for x in detections))
+          if hits: print("First accepted",hits[0])
+          assert q["cumulative_ground_truth_m"]>=12 and q["terminal_cause"]=="target_distance"
+          assert len(hits)>=6 and all(len(x["observation"]["ids"])>=2 for x in hits)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sirius-surveyed-tag-12m-camera-smoke
+          path: /tmp/sirius-survey-smoke*
