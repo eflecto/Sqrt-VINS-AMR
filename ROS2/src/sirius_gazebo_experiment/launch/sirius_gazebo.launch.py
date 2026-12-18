@@ -11,6 +11,7 @@ from launch_ros.actions import Node
 from sirius_gazebo_experiment.logic import control_settings, observer_settings
 from sirius_gazebo_experiment.long_demo import write_course, write_world
 from sirius_gazebo_experiment.loop_route import write_world as write_loop_world
+from sirius_gazebo_experiment.corridor_network import write_world as write_corridor_world
 
 PKG="sirius_gazebo_experiment"
 NS="sirius_gz"
@@ -45,14 +46,17 @@ def build(context):
     share=Path(get_package_share_directory(PKG))
     config=share/"config"
     profile=a("profile")
-    if profile not in ("short","long","medium","endurance"):
-        raise ValueError("profile must be short, long, medium or endurance")
+    if profile not in ("short","long","medium","endurance","corridor_probe","corridor_endurance"):
+        raise ValueError("invalid Gazebo experiment profile")
     long=profile=="long"
     stadium=profile in ("medium","endurance")
-    if (long or stadium) and not vio:
+    corridor=profile in ("corridor_probe","corridor_endurance")
+    closed=stadium or corridor
+    full=profile in ("endurance","corridor_endurance")
+    if (long or closed) and not vio:
         raise ValueError("long demo must use real Gazebo stereo/IMU-driven sqrtvins")
-    path=a("path_csv") or ("" if long or stadium else str(config/"path.csv"))
-    control=a("control_csv") or str(config/("MediumControlParams.csv" if stadium else "LongControlParams.csv" if long else "ControlParams.csv"))
+    path=a("path_csv") or ("" if long or closed else str(config/"path.csv"))
+    control=a("control_csv") or str(config/("MediumControlParams.csv" if closed else "LongControlParams.csv" if long else "ControlParams.csv"))
     observer=a("observer_csv") or str(config/"ObserverParams.csv")
     if path and not Path(path).is_file():
         raise ValueError("path_csv does not exist")
@@ -80,6 +84,10 @@ def build(context):
         write_loop_world(world,generated)
         world=generated
         (root/"stadium.txt").write_text("radius_m=2.5, straight_m=12, straight_speed_m_s=.78, turn_speed_m_s=.62, wheel_limit_rad_s=12\n")
+    if corridor:
+        generated=root/"sirius_corridor_network.sdf"
+        write_corridor_world(world,generated)
+        world=generated
     base={"use_sim_time":True}
     selected="/ov_srvins/odomimu" if vio else f"/{NS}/diagnostic/ground_truth"
     local_remaps=[("nav/selected",selected),("nav/vio_correction","/ov_srvins/poseimu")]
@@ -99,11 +107,11 @@ def build(context):
              parameters=[base],output="screen"),
         node("filter_imu",{"observer_csv":observer}),
         node("observer",params,local_remaps),
-        node("controller",{**params,"path_csv":path,"vio":vio,"stadium":stadium,"wheel_slew_rad_s2":24. if long or stadium else 0.},local_remaps),
+        node("controller",{**params,"path_csv":path,"vio":vio,"stadium":stadium,"corridor_network":corridor,"wheel_slew_rad_s2":24. if long or closed else 0.},local_remaps),
         node("gazebo_drive",params),
-        node("record_run",{"output":str(root),"vio":vio,"video":yes("rgb_video"),"track_video":(long or stadium) and yes("track_video"),
-                           "video_sample_period_s":4.8 if profile=="endurance" else .16 if stadium else 0.,
-                           "csv_sample_period_s":.19 if profile=="endurance" else .04 if stadium else 0.},local_remaps),
+        node("record_run",{"output":str(root),"vio":vio,"video":yes("rgb_video"),"track_video":(long or closed) and yes("track_video"),
+                           "video_sample_period_s":4.8 if full else .16 if closed else 0.,
+                           "csv_sample_period_s":.19 if full else .04 if closed else 0.},local_remaps),
     ]
     if vio:
         calib=Path(a("vio_config")).expanduser() if a("vio_config") else config/"vio"/"estimator_config.yaml"
@@ -114,7 +122,7 @@ def build(context):
             remaps=[(f"/{NS}/sensors/nav_right/image",f"/{NS}/fault/nav_right/image")]
         actions += [Node(package="ov_srvins",executable="run_subscribe_msckf",namespace="ov_srvins",
             parameters=[base,{"verbosity":"INFO","config_path":str(calib.absolute()),"use_stereo":True,
-                              "max_cameras":2,"save_total_state":False,"sirius_review_track_period_sec":.19 if stadium else 0.}],remappings=remaps,output="screen")]
+                              "max_cameras":2,"save_total_state":False,"sirius_review_track_period_sec":.19 if closed else 0.}],remappings=remaps,output="screen")]
     if yes("record_bag"):
         topics=[r for _,r in maps if "camera_info" in r or "/sensors" in r or r=="/clock"]
         topics.extend(["/"+NS+"/"+q for q in ["nav/imu_filtered","diagnostic/ground_truth","control/wheels",

@@ -116,9 +116,13 @@ class Controller(ExpNode):
     def __init__(self):
         super().__init__("Control_calc_and_send")
         self.stadium=self.p("stadium",False)
+        self.corridor=self.p("corridor_network",False)
         route_file=self.p("path_csv","")
         ctl=control_settings(self.p("control_csv",""))
-        if self.stadium:
+        if self.corridor:
+            from .corridor_network import CorridorRoute
+            self.route=CorridorRoute(ctl)
+        elif self.stadium:
             self.route=LoopRoute(ctl)
         else:
             self.route=Route.from_csv(route_file)
@@ -183,7 +187,7 @@ class Controller(ExpNode):
                 c=Command(status="no_fresh_visual_correction")
             else:
                 x,y,z,heading=relative_to_start(xyz,yaw,*self.anchor)
-                path_error=self.route.nearest(x,y)[3] if self.stadium else route_distance(x,y,self.route.points)
+                path_error=self.route.nearest(x,y)[3] if (self.stadium or self.corridor) else route_distance(x,y,self.route.points)
                 if path_error>.65 or abs(z)>.20 or tilt>.35:
                     self.latched="estimate_outside_route_envelope"
                     c=Command(status=self.latched)
