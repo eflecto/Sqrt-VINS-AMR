@@ -1,0 +1,63 @@
+name: Sirius Gazebo headless validation
+on:
+  push:
+    branches: ['experiment/sirius-ros2-control']
+    paths:
+      - 'ROS2/src/sirius_gazebo_experiment/**'
+      - '.github/workflows/sirius-gazebo.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    container: ros:jazzy-ros-base
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [truth_smoke, sqrtvins]
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the official Jazzy/Harmonic pairing
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ffmpeg python3-colcon-common-extensions \
+            libegl1-mesa-dev libgl1-mesa-dri mesa-utils \
+            ros-jazzy-ros-gz ros-jazzy-rosbag2-storage-default-plugins
+      - name: Build the sensor-driven estimator from pinned upstream
+        if: matrix.source == 'sqrtvins'
+        run: |
+          apt-get install -y --no-install-recommends libboost-all-dev libeigen3-dev libopencv-dev \
+            libatlas-base-dev libsuitesparse-dev ros-jazzy-cv-bridge ros-jazzy-image-transport \
+            ros-jazzy-tf2-geometry-msgs ros-jazzy-tf2-ros
+          mkdir -p /tmp/sqrtvins_ws/src/sqrtVINS
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS init
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS remote add origin https://github.com/rpng/sqrtVINS
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS fetch --depth 1 origin 30fafc89d89cfb896d06fdaa68fbda8545e02e9f
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS checkout --detach FETCH_HEAD
+          source /opt/ros/jazzy/setup.bash
+          cd /tmp/sqrtvins_ws
+          colcon build --packages-up-to ov_srvins --executor sequential \
+            --cmake-args -DCMAKE_BUILD_TYPE=Release
+      - name: Build and run the Gazebo graph
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          if test -r /tmp/sqrtvins_ws/install/setup.bash; then source /tmp/sqrtvins_ws/install/setup.bash; fi
+          (cd ROS2 && colcon build --symlink-install --packages-up-to sirius_gazebo_experiment)
+          source ROS2/install/setup.bash
+          python3 -m unittest discover -s ROS2/src/sirius_gazebo_experiment/test -p 'test_config.py' -v
+          bash ROS2/src/sirius_gazebo_experiment/test/run_gazebo_smoke.sh ${{ matrix.source }} /tmp/sirius-smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sirius-${{ matrix.source }}-evidence
+          path: |
+            /tmp/sirius-smoke*

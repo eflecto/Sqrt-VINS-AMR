@@ -1,0 +1,31 @@
+%YAML:1.0
+
+cam0:
+  T_imu_cam:
+    - [0., 0., 1., .21]
+    - [-1., 0., 0., .0475]
+    - [0., -1., 0., .19]
+    - [0., 0., 0., 1.]
+  cam_overlaps: [1]
+  camera_model: pinhole
+  distortion_coeffs: [0., 0., 0., 0.]
+  distortion_model: radtan
+  intrinsics: [430., 430., 320., 240.]
+  resolution: [640, 480]
+  timeshift_cam_imu: 0.
+  rostopic: /sirius_gz/sensors/nav_left/image
+
+cam1:
+  T_imu_cam:
+    - [0., 0., 1., .21]
+    - [-1., 0., 0., -.0475]
+    - [0., -1., 0., .19]
+    - [0., 0., 0., 1.]
+  cam_overlaps: [0]
+  camera_model: pinhole
+  distortion_coeffs: [0., 0., 0., 0.]
+  distortion_model: radtan
+  intrinsics: [430., 430., 320., 240.]
+  resolution: [640, 480]
+  timeshift_cam_imu: 0.
+  rostopic: /sirius_gz/sensors/nav_right/image

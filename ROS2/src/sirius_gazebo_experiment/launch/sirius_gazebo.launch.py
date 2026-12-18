@@ -1,0 +1,99 @@
+"""Sirius on Gazebo Harmonic. Production UART and robot bringup are not used."""
+from datetime import datetime, timezone
+from pathlib import Path
+from uuid import uuid4
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument as Arg, ExecuteProcess, OpaqueFunction, SetEnvironmentVariable, LogInfo
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+from sirius_gazebo_experiment.logic import control_settings, observer_settings
+
+PKG="sirius_gazebo_experiment"
+NS="sirius_gz"
+
+
+def bridge_args():
+    # Only this last, explicitly ROS -> GZ, topic can affect a simulator.
+    g="/sirius"
+    s="/"+NS
+    out=[("/clock","/world/sirius_lab/clock","rosgraph_msgs/msg/Clock","gz.msgs.Clock","["),
+         (s+"/diagnostic/ground_truth",g+"/ground_truth","nav_msgs/msg/Odometry","gz.msgs.Odometry","["),
+         (s+"/diagnostic/joints",g+"/joints","sensor_msgs/msg/JointState","gz.msgs.Model","["),
+         (s+"/sensors/imu",g+"/imu","sensor_msgs/msg/Imu","gz.msgs.IMU","["),
+         (s+"/drive/cmd_vel",g+"/drive","geometry_msgs/msg/Twist","gz.msgs.Twist","]")]
+    for cam in ("nav_left","nav_right","rgb"):
+        for key,rtype,gtype in (("image","Image","Image"),("camera_info","CameraInfo","CameraInfo")):
+            out.append((s+"/sensors/"+cam+"/"+key,g+"/"+cam+"/"+key,"sensor_msgs/msg/"+rtype,"gz.msgs."+gtype,"["))
+    return [f"{gz}@{ros_type}{side}{gz_type}" for _,gz,ros_type,gz_type,side in out],[
+        (gz,ros) for ros,gz,*_ in out]
+
+
+def build(context):
+    a=lambda key:LaunchConfiguration(key).perform(context)
+    yes=lambda key:{"true":True,"false":False}[a(key).lower()]
+    mode=a("pose_source")
+    if mode not in ("sqrtvins","truth_smoke"):
+        raise ValueError("choose sqrtvins or explicit truth_smoke")
+    vio=mode=="sqrtvins"
+    share=Path(get_package_share_directory(PKG))
+    config=share/"config"
+    path=a("path_csv") or str(config/"path.csv")
+    control=a("control_csv") or str(config/"ControlParams.csv")
+    observer=a("observer_csv") or str(config/"ObserverParams.csv")
+    if not Path(path).is_file():
+        raise ValueError("path_csv does not exist")
+    if vio:
+        get_package_share_directory("ov_srvins")  # abort, no silent truth fallback
+    p=control_settings(control)
+    observer_settings(observer)
+    if (p.radius,p.track)!=(.08,.50):
+        raise ValueError("ControlParams radius/track must match this SDF (.08/.50 m)")
+    root=Path(a("output")).expanduser().absolute() if a("output") else Path.home()/".ros"/(
+        "sirius-gz-"+datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")+"-"+uuid4().hex[:8])
+    root.mkdir(parents=True,exist_ok=False)
+    (root/"pose_source.txt").write_text(mode+"\n",encoding="utf-8")
+    base={"use_sim_time":True}
+    selected="/ov_srvins/odomimu" if vio else f"/{NS}/diagnostic/ground_truth"
+    local_remaps=[("nav/selected",selected),("nav/vio_correction","/ov_srvins/poseimu")]
+    params={"observer_csv":observer,"control_csv":control}
+    def node(exe,p=None,remaps=None):
+        return Node(package=PKG,executable=exe,namespace=NS,output="screen",
+                    parameters=[base,p or {}],remappings=remaps or [])
+    args,maps=bridge_args()
+    gz=["gz","sim","-r"]+(["-s","--headless-rendering"] if not yes("gui") else [])
+    actions=[
+        SetEnvironmentVariable("ROS_AUTOMATIC_DISCOVERY_RANGE","LOCALHOST"),
+        SetEnvironmentVariable("GZ_PARTITION","sirius_"+uuid4().hex),
+        SetEnvironmentVariable("GZ_IP","127.0.0.1"),
+        LogInfo(msg=f"POSE SOURCE: {mode}; log directory: {root}. No physical ports."),
+        ExecuteProcess(cmd=gz+[str(share/"worlds"/"sirius_lab.sdf")],output="screen"),
+        Node(package="ros_gz_bridge",executable="parameter_bridge",arguments=args,remappings=maps,
+             parameters=[base],output="screen"),
+        node("filter_imu",{"observer_csv":observer}),
+        node("observer",params,local_remaps),
+        node("controller",{**params,"path_csv":path,"vio":vio},local_remaps),
+        node("gazebo_drive",params),
+        node("record_run",{"output":str(root),"vio":vio,"video":yes("rgb_video")},local_remaps),
+    ]
+    if vio:
+        calib=Path(a("vio_config")).expanduser() if a("vio_config") else config/"vio"/"estimator_config.yaml"
+        if not calib.is_file(): raise ValueError("vio_config does not exist")
+        actions += [Node(package="ov_srvins",executable="run_subscribe_msckf",namespace="ov_srvins",
+            parameters=[base,{"verbosity":"INFO","config_path":str(calib.absolute()),"use_stereo":True,
+                              "max_cameras":2,"save_total_state":False}],output="screen")]
+    if yes("record_bag"):
+        topics=[r for _,r in maps if "camera_info" in r or "/sensors" in r or r=="/clock"]
+        topics.extend(["/"+NS+"/"+q for q in ["nav/imu_filtered","diagnostic/ground_truth","control/wheels",
+            "control/status","control/slip_stub","drive/cmd_vel"]])
+        topics += ["/"+NS+f"/motors/controller_{i}/uart{u}_preview" for i,u in enumerate((0,2,3),start=1)]
+        if vio: topics += ["/ov_srvins/odomimu","/ov_srvins/poseimu"]
+        actions.append(ExecuteProcess(cmd=["ros2","bag","record","--use-sim-time","-s","sqlite3","-o",
+                                           str(root/"bag"),"--topics",*topics],output="screen"))
+    return actions
+
+
+def generate_launch_description():
+    defaults={"pose_source":"sqrtvins","gui":"false","rgb_video":"true","record_bag":"false",
+              "output":"","path_csv":"","control_csv":"","observer_csv":"","vio_config":""}
+    return LaunchDescription([*[Arg(k,default_value=v) for k,v in defaults.items()],OpaqueFunction(function=build)])

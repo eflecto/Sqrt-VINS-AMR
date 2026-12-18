@@ -1,0 +1,55 @@
+"""Strict experiment configuration and unit conversions; no ROS dependency."""
+import csv
+import math
+from sirius_control_experiment.model import Params
+
+
+def settings(path):
+    with open(path, newline="", encoding="utf-8") as stream:
+        reader = csv.DictReader(stream)
+        if reader.fieldnames != ["parameter", "value"]:
+            raise ValueError("expected CSV header parameter,value")
+        result = {}
+        for row in reader:
+            name, value = row["parameter"], row["value"]
+            if None in row or not name or not value or name in result:
+                raise ValueError("invalid or duplicate setting")
+            result[name] = value
+        return result
+
+
+def control_settings(path):
+    raw = settings(path)
+    if set(raw) != set(vars(Params())):
+        raise ValueError("ControlParams.csv must define the exact Params fields")
+    return Params(**{k:float(v) for k,v in raw.items()})
+
+
+def observer_settings(path):
+    raw = settings(path)
+    if set(raw) != {"mode","rate_hz","timeout_sec","imu_alpha"} or raw["mode"] != "zero_stub":
+        raise ValueError("the only implemented observer is zero_stub")
+    rate, timeout, alpha = (float(raw[k]) for k in ("rate_hz","timeout_sec","imu_alpha"))
+    if not all(map(math.isfinite, (rate,timeout,alpha))) or not (0 < rate <= 200 and 0 < timeout <= 1 and 0 < alpha <= 1):
+        raise ValueError("invalid rate, timeout or IMU filter coefficient")
+    return rate,timeout,alpha
+
+
+def bridge_twist(left, right, radius=.08, track=.50):
+    return radius*(left+right)/2, radius*(right-left)/track
+
+
+def sample_dt(now_ns, then_ns, maxage_sec):
+    return then_ns > 0 and 0 <= now_ns-then_ns <= round(maxage_sec*1e9)
+
+
+def image_rgb_rows(width, height, stride, encoding, data):
+    line = width*3
+    if encoding not in ("rgb8","bgr8") or width <= 0 or height <= 0 or stride < line or len(data) != stride*height:
+        raise ValueError("expected a valid RGB8/BGR8 image")
+    pix = b"".join(data[i*stride:i*stride+line] for i in range(height))
+    if encoding == "bgr8":
+        rgb = bytearray(len(pix))
+        rgb[0::3], rgb[1::3], rgb[2::3] = pix[2::3], pix[1::3], pix[0::3]
+        pix = bytes(rgb)
+    return pix

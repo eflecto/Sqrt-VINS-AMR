@@ -1,0 +1,5 @@
+parameter,value
+mode,zero_stub
+rate_hz,200
+timeout_sec,0.25
+imu_alpha,1.0

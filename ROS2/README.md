@@ -42,3 +42,7 @@ ros2 launch sirius_bringup telemetry.launch.py
 ## Эксперимент «Сириус»: замкнутый контур без моторов
 
 [Сборка, запуск, запись rosbag и границы проверки](src/sirius_control_experiment/README.md). Изолированный launch `ros2 launch sirius_control_experiment sirius.launch.py` объединяет позу, наблюдатель, регулятор и три предпросмотра UART. Существующий ручной режим не меняется.
+
+## Sirius на Gazebo Harmonic
+
+[Запуск одного ROS 2 графа, калибровка виртуальной стереопары, тесты и логи](src/sirius_gazebo_experiment/README.md). Пакет совместим с Jazzy и не открывает физические UART.

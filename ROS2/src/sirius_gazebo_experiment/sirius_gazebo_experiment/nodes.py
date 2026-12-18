@@ -1,0 +1,314 @@
+"""Simulation-only driver, NAV preprocessing, control nodes and distinct logs."""
+import csv
+import math
+from pathlib import Path
+import queue
+import subprocess
+import threading
+import time
+
+import rclpy
+from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data as SENSOR_QOS
+from geometry_msgs.msg import PoseWithCovarianceStamped, Twist, Vector3Stamped
+from nav_msgs.msg import Odometry
+from sensor_msgs.msg import Image, Imu, JointState
+from std_msgs.msg import String
+
+from sirius_control_experiment.model import Command, Route, normalized
+from .logic import bridge_twist, control_settings, image_rgb_rows, observer_settings, sample_dt
+
+
+def stamp(h):
+    return h.stamp.sec * 1000000000 + h.stamp.nanosec
+
+
+def vec(v):
+    return (v.x,v.y,v.z)
+
+
+def wheel(msg, limit):
+    if list(msg.name)==["left","right"] and len(msg.velocity)==2 and all(
+            math.isfinite(v) and abs(v)<=limit+1e-6 for v in msg.velocity):
+        return tuple(msg.velocity)
+    return None
+
+
+class ExpNode(Node):
+    def p(self,name,default):
+        return self.declare_parameter(name,default).value
+
+    def listen(self,cls,topic,cb,qos=10):
+        return self.create_subscription(cls,topic,cb,qos)
+
+    def now(self):
+        return self.get_clock().now().nanoseconds
+
+    def cache(self,msg,value):
+        return stamp(msg.header),time.monotonic(),value
+
+    def fresh(self,cached,age):
+        return cached is not None and sample_dt(self.now(),cached[0],age) and time.monotonic()-cached[1] <= age
+
+    def wheel_state(self,lr):
+        m=JointState()
+        m.header.stamp=self.get_clock().now().to_msg()
+        m.name=["left","right"]
+        m.velocity=list(lr)
+        return m
+
+
+class FilterIMU(ExpNode):
+    def __init__(self):
+        super().__init__("Filter")
+        _,_,self.alpha=observer_settings(self.p("observer_csv",""))
+        self.out=self.create_publisher(Imu,"nav/imu_filtered",SENSOR_QOS)
+        self.listen(Imu,"sensors/imu",self.recv,SENSOR_QOS)
+        self.last=0
+        self.f=None
+
+    def recv(self,msg):
+        t=stamp(msg.header)
+        item=(*vec(msg.angular_velocity),*vec(msg.linear_acceleration))
+        if not t or not all(map(math.isfinite,item)):
+            return
+        if t<=self.last:
+            # Ignore reordered frames; reset filter after a large clock jump.
+            if self.last-t < 1000000000:
+                return
+            self.f=None
+        if t-self.last > 100000000:
+            self.f=None
+        self.last=t
+        self.f=item if self.f is None else tuple(a+self.alpha*(b-a) for a,b in zip(self.f,item))
+        a,g=msg.angular_velocity,msg.linear_acceleration
+        a.x,a.y,a.z,g.x,g.y,g.z=self.f
+        self.out.publish(msg)
+
+
+class Observer(ExpNode):
+    def __init__(self):
+        super().__init__("Observer_calc")
+        rate,self.age,_=observer_settings(self.p("observer_csv",""))
+        self.limit=control_settings(self.p("control_csv","")).wheel_limit
+        self.out=self.create_publisher(Vector3Stamped,"control/slip_stub",10)
+        self.pose=self.cmd=None
+        self.listen(Odometry,"nav/selected",lambda m:setattr(self,"pose",self.cache(m,m.pose.pose)),SENSOR_QOS)
+        self.listen(JointState,"control/wheels",self.read_command)
+        self.timer=self.create_timer(1/rate,self.tick)
+
+    def read_command(self,m):
+        val=wheel(m,self.limit)
+        self.cmd=self.cache(m,val) if val is not None else None
+
+    def tick(self):
+        if self.fresh(self.pose,self.age) and self.fresh(self.cmd,self.age):
+            m=Vector3Stamped()
+            m.header.stamp=self.get_clock().now().to_msg()
+            m.header.frame_id="zero_stub"
+            self.out.publish(m)
+
+
+class Controller(ExpNode):
+    def __init__(self):
+        super().__init__("Control_calc_and_send")
+        route=Route.from_csv(self.p("path_csv",""))
+        route.p=control_settings(self.p("control_csv",""))
+        self.route=route
+        _,self.age,_=observer_settings(self.p("observer_csv",""))
+        self.vio=self.p("vio",True)
+        self.arm_after=self.p("arm_after_sim_s",5.)
+        self.pose=self.slip=self.correction=None
+        self.frame,self.child=("global","imu") if self.vio else ("world","base_link")
+        self.listen(Odometry,"nav/selected",self.read_pose,SENSOR_QOS)
+        self.listen(Vector3Stamped,"control/slip_stub",self.read_slip)
+        if self.vio:
+            self.listen(PoseWithCovarianceStamped,"nav/vio_correction",self.read_correction,SENSOR_QOS)
+        self.out=self.create_publisher(JointState,"control/wheels",10)
+        self.note=self.create_publisher(String,"control/status",10)
+        self.timer=self.create_timer(.02,self.tick)
+
+    def read_pose(self,msg):
+        p,q=msg.pose.pose.position,msg.pose.pose.orientation
+        try:
+            x,y,z,w=normalized((q.x,q.y,q.z,q.w))
+            if (msg.header.frame_id,msg.child_frame_id)!=(self.frame,self.child) or not all(map(math.isfinite,vec(p))):
+                raise ValueError("unexpected pose")
+            yaw=math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))
+            self.pose=self.cache(msg,(p.x,p.y,yaw))
+        except ValueError:
+            self.pose=None
+
+    def read_slip(self,msg):
+        val=vec(msg.vector)
+        self.slip=self.cache(msg,val) if msg.header.frame_id=="zero_stub" and val==(0.,0.,0.) else None
+
+    def read_correction(self,msg):
+        pose=msg.pose.pose
+        q=pose.orientation
+        try:
+            normalized((q.x,q.y,q.z,q.w))
+            if msg.header.frame_id!="global" or not all(map(math.isfinite,vec(pose.position))):
+                raise ValueError("invalid camera correction")
+            self.correction=self.cache(msg,True)
+        except ValueError:
+            self.correction=None
+
+    def tick(self):
+        c=Command(status="waiting")
+        if self.now()>self.arm_after*1e9 and self.fresh(self.pose,self.age) and self.fresh(self.slip,self.age):
+            if not self.vio or self.fresh(self.correction,self.age):
+                c=self.route.command(self.pose[2],self.slip[2])
+            else:
+                c=Command(status="no_fresh_visual_correction")
+        self.out.publish(self.wheel_state((c.left,c.right)))
+        self.note.publish(String(data=c.status))
+
+
+class GazeboDrive(ExpNode):
+    def __init__(self):
+        super().__init__("Gazebo_motor_pairs")
+        self.ctl=control_settings(self.p("control_csv",""))
+        _,self.age,_=observer_settings(self.p("observer_csv",""))
+        self.cmd=None
+        self.listen(JointState,"control/wheels",self.read)
+        self.tw=self.create_publisher(Twist,"drive/cmd_vel",10)
+        self.alias=[]
+        for index,uart in enumerate((0,2,3),start=1):
+            self.alias.append(self.create_publisher(JointState,f"motors/controller_{index}/uart{uart}_preview",10))
+        self.timer=self.create_timer(.02,self.tick)
+
+    def read(self,msg):
+        lr=wheel(msg,self.ctl.wheel_limit)
+        self.cmd=self.cache(msg,lr) if lr is not None else None
+
+    def tick(self):
+        lr=self.cmd[2] if self.fresh(self.cmd,self.age) else (0.,0.)
+        twist=Twist()
+        twist.linear.x,twist.angular.z=bridge_twist(*lr,self.ctl.radius,self.ctl.track)
+        self.tw.publish(twist)
+        for out in self.alias: out.publish(self.wheel_state(lr))
+
+
+class Video:
+    """RGB MP4 + frame index/stamp sidecar. Does not block ROS callbacks on encoding."""
+    def __init__(self,root):
+        self.root=root
+        self.queue=queue.Queue(maxsize=40)
+        self.proc=None
+        self.shape=None
+        self.failed=None
+        self.accepted=0
+        self.written=0
+        self.dropped=0
+        self.thread=threading.Thread(target=self.write,name="video-writer")
+        self.thread.start()
+
+    def add(self,m):
+        try:
+            self.queue.put_nowait((stamp(m.header),m.width,m.height,m.step,m.encoding,bytes(m.data)))
+        except queue.Full:
+            self.dropped+=1
+        else:
+            self.accepted+=1
+
+    def write(self):
+        with (self.root/"RGBVideo_timestamps.csv").open("w",newline="",encoding="utf-8") as stream:
+            cw=csv.writer(stream)
+            cw.writerow(("frame_index","ros_stamp_ns"))
+            while (s:=self.queue.get()) is not None:
+                if self.failed is not None:
+                    self.dropped+=1
+                    continue
+                t,w,h,step,kind,data=s
+                try:
+                    pix=image_rgb_rows(w,h,step,kind,data)
+                    if self.proc is None:
+                        self.shape=w,h
+                        self.proc=subprocess.Popen(["ffmpeg","-v","error","-f","rawvideo",
+                            "-pix_fmt","rgb24","-s",f"{w}x{h}","-r","30","-i","-","-an","-c:v","libx264",
+                            "-preset","ultrafast","-pix_fmt","yuv420p","-movflags","+faststart",
+                            str(self.root/"RGBVideo_log.mp4")],stdin=subprocess.PIPE)
+                    if self.shape!=(w,h):
+                        raise ValueError("RGB resolution changed during recording")
+                    self.proc.stdin.write(pix)
+                    cw.writerow((self.written,t))
+                    self.written+=1
+                except ValueError:
+                    self.dropped+=1
+                except OSError as exc:
+                    self.failed=str(exc)
+                    self.dropped+=1
+
+    def close(self):
+        self.queue.put(None)
+        self.thread.join()
+        if self.proc is not None:
+            try: self.proc.stdin.close()
+            except OSError as exc: self.failed=str(exc)
+            if self.proc.wait():
+                self.failed=self.failed or "ffmpeg exited with an error"
+        (self.root/"RGBVideo_result.txt").write_text(
+            f"accepted={self.accepted} written={self.written} dropped={self.dropped} error={self.failed}\n",
+            encoding="utf-8")
+
+
+class Recorder(ExpNode):
+    def __init__(self):
+        super().__init__("Run_logger")
+        root=Path(self.p("output",""))
+        self.files=[]
+        self.video=Video(root) if self.p("video",True) else None
+        self.status=""
+        self.listen(String,"control/status",lambda m:setattr(self,"status",m.data))
+        def out(filename,header):
+            stream=(root/filename).open("w",encoding="utf-8",newline="")
+            self.files.append(stream)
+            writer=csv.writer(stream)
+            writer.writerow(header)
+            return writer.writerow
+        def pose_data(m,p): return (stamp(m.header),m.header.frame_id,*vec(p.position),
+            *vec(p.orientation),p.orientation.w)
+        hdr=("stamp_ns","frame_id","x_m","y_m","z_m","qx","qy","qz","qw")
+        gt=out("Gazebo_ground_truth.csv",hdr)
+        self.listen(Odometry,"diagnostic/ground_truth",lambda m:gt(pose_data(m,m.pose.pose)),SENSOR_QOS)
+        if self.p("vio",True):
+            od=out("SQRTVINS_propagated.csv",hdr)
+            co=out("SQRTVINS_pose.csv",hdr)
+            self.listen(Odometry,"nav/selected",lambda m:od(pose_data(m,m.pose.pose)),SENSOR_QOS)
+            self.listen(PoseWithCovarianceStamped,"nav/vio_correction",lambda m:co(pose_data(m,m.pose.pose)),SENSOR_QOS)
+        for stream in ("sensors/imu","nav/imu_filtered"):
+            fn="IMU_log.csv" if stream.startswith("sensors") else "IMU_filtered.csv"
+            log=out(fn,("stamp_ns","wx_rad_s","wy_rad_s","wz_rad_s","ax_m_s2","ay_m_s2","az_m_s2"))
+            self.listen(Imu,stream,lambda m,log=log:log((stamp(m.header),*vec(m.angular_velocity),*vec(m.linear_acceleration))),SENSOR_QOS)
+        ob=out("Observer_log.csv",("stamp_ns","alpha_rad","lambda_r","lambda_l","source"))
+        self.listen(Vector3Stamped,"control/slip_stub",lambda m:ob((stamp(m.header),*vec(m.vector),m.header.frame_id)))
+        ctrl=out("Control_log.csv",("stamp_ns","left_rad_s","right_rad_s","latest_status"))
+        self.listen(JointState,"control/wheels",lambda m:ctrl((stamp(m.header),*m.velocity,self.status)))
+        if self.video:
+            self.listen(Image,"sensors/rgb/image",self.video.add,SENSOR_QOS)
+
+    def destroy_node(self):
+        for f in self.files: f.close()
+        if self.video: self.video.close()
+        return super().destroy_node()
+
+
+def spin(cls):
+    rclpy.init()
+    node=None
+    try:
+        node=cls()
+        rclpy.spin(node)
+    except (KeyboardInterrupt,rclpy.executors.ExternalShutdownException):
+        pass
+    finally:
+        if node: node.destroy_node()
+        if rclpy.ok(): rclpy.shutdown()
+
+
+def filter_imu(): spin(FilterIMU)
+def observer(): spin(Observer)
+def controller(): spin(Controller)
+def gazebo_drive(): spin(GazeboDrive)
+def record_run(): spin(Recorder)
