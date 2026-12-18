@@ -19,6 +19,7 @@ jobs:
       LIBGL_ALWAYS_SOFTWARE: '1'
       CMAKE_BUILD_PARALLEL_LEVEL: '2'
       LP_NUM_THREADS: '2'
+      PYTHONFAULTHANDLER: '1'
       SIRIUS_GZ_SEED: '490325'
       SIRIUS_SURVEY_SCENE: 'true'
       SIRIUS_SURVEY_AID: 'true'
@@ -65,6 +66,16 @@ jobs:
         run: |
           export PYTHONPATH="$PWD/ROS2/src/sirius_gazebo_experiment/:$PWD/ROS2/src/sirius_control_experiment${PYTHONPATH:+:$PYTHONPATH}"
           python3 ROS2/src/sirius_gazebo_experiment/test/test_survey.py
+      - name: Verify the actual optional ROS node starts with the distribution OpenCV build
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source ROS2/install/setup.bash
+          mkdir -p /tmp/sirius-survey-node-start-check
+          node="$(ros2 pkg prefix sirius_gazebo_experiment)/lib/sirius_gazebo_experiment/survey_aid"
+          rc=0
+          timeout -s INT -k 4s 4s "$node" --ros-args -p use_sim_time:=true -p output:=/tmp/sirius-survey-node-start-check || rc=$?
+          test "$rc" -eq 124
+          test -f /tmp/sirius-survey-node-start-check/survey_observations.jsonl
       - name: Validate camera-derived survey in Gazebo on 12 actual metres
         run: bash ROS2/src/sirius_gazebo_experiment/test/run_contact_corridor.sh corridor_contact_probe /tmp/sirius-survey-smoke 12 160
         continue-on-error: true

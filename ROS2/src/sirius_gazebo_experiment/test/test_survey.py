@@ -6,6 +6,17 @@ import numpy as np
 from sirius_gazebo_experiment.survey import BoundedAid, T_BODY_LEFT, landmark_map, pnp_observation, survey_from_camera, wrap
 
 class TestSurvey(unittest.TestCase):
+    def test_distribution_default_detector_calls(self):
+        d=cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+        marker=cv2.aruco.generateImageMarker(d,3,256) if hasattr(cv2.aruco,"generateImageMarker") else cv2.aruco.drawMarker(d,3,256)
+        image=np.pad(marker,32,constant_values=255)
+        if hasattr(cv2.aruco,"detectMarkers"):
+            corners,ids,_=cv2.aruco.detectMarkers(image,d)
+        else:
+            corners,ids,_=cv2.aruco.ArucoDetector(d).detectMarkers(image)
+        self.assertEqual(ids.flatten().tolist(),[3])
+        self.assertEqual(corners[0].shape,(1,4,2))
+
     def test_pose_with_nonzero_yaw_and_base_optical_lever_arm(self):
         h=math.radians(14.5)
         c,s=math.cos(h),math.sin(h)

@@ -34,10 +34,14 @@ class SurveyAid(ExpNode):
         self.model=BoundedAid()
         self.landmarks=landmark_map()
         self.dictionary=cv2.aruco.getPredefinedDictionary(getattr(cv2.aruco,DICT_NAME))
-        params=cv2.aruco.DetectorParameters() if hasattr(cv2.aruco,"DetectorParameters") else cv2.aruco.DetectorParameters_create()
-        params.cornerRefinementMethod=cv2.aruco.CORNER_REFINE_SUBPIX
-        self.detect=cv2.aruco.ArucoDetector(self.dictionary,params).detectMarkers if hasattr(cv2.aruco,"ArucoDetector") else (
-            lambda image: cv2.aruco.detectMarkers(image,self.dictionary,parameters=params))
+        # Use the distribution detector API without constructing a bare wrapper.
+        cv2.setNumThreads(1)
+        cv2.ocl.setUseOpenCL(False)
+        if hasattr(cv2.aruco,"detectMarkers"):
+            self.detect=lambda image:cv2.aruco.detectMarkers(image,self.dictionary)
+        else:
+            self.detector=cv2.aruco.ArucoDetector(self.dictionary)
+            self.detect=self.detector.detectMarkers
         self.out=self.create_publisher(Odometry,"/sirius_gz/nav/surveyed",20)
         self.events=self.create_publisher(String,"/sirius_gz/diagnostic/surveyed_observation",10)
         self.listen(Odometry,"/ov_srvins/odomimu",self.read_raw,SENSOR_QOS)
@@ -124,7 +128,14 @@ class SurveyAid(ExpNode):
         else:
             try:
                 image=np.frombuffer(bytes(msg.data),dtype=np.uint8).reshape(msg.height,msg.step)[:,:msg.width]
+                image=np.ascontiguousarray(image)
                 corners,ids,_=self.detect(image)
+                if corners:
+                    for p in corners:
+                        if (np.min(p[:,:,0])>=4 and np.max(p[:,:,0])<image.shape[1]-4 and
+                                np.min(p[:,:,1])>=4 and np.max(p[:,:,1])<image.shape[0]-4):
+                            cv2.cornerSubPix(image,p,(3,3),(-1,-1),
+                                (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_MAX_ITER,25,.025))
                 if ids is None:
                     log["status"]="missing_tags"
                 else:
