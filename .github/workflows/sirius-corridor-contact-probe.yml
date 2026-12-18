@@ -1,0 +1,95 @@
+name: Sirius Gazebo-only contact stop and textured corridor probe
+on:
+  push:
+    branches: ['experiment/sirius-corridor-network']
+    paths:
+      - '.github/workflows/sirius-corridor-contact-probe.yml'
+      - 'ROS2/src/sirius_gazebo_experiment/test/witness_contact_corridor.py'
+permissions:
+  contents: read
+concurrency:
+  group: sirius-corridor-contact-probe
+  cancel-in-progress: false
+jobs:
+  contact-and-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      LP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the official Jazzy/Harmonic pairing
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-scipy git ffmpeg xvfb xauth ccache python3-colcon-common-extensions \
+            libegl1-mesa-dev libgl1-mesa-dri mesa-utils \
+            ros-jazzy-ros-gz ros-jazzy-rosbag2-storage-default-plugins ros-jazzy-compressed-image-transport
+      - uses: actions/cache/restore@v4
+        with:
+          path: /tmp/sirius-vins-ccache
+          key: sirius-jazzy-ccache-v1-${{ github.run_id }}
+          restore-keys: sirius-jazzy-ccache-v1-
+      - name: Build the sensor-driven estimator from pinned upstream
+        run: |
+          apt-get install -y --no-install-recommends libboost-all-dev libeigen3-dev libopencv-dev \
+            libatlas-base-dev libsuitesparse-dev ros-jazzy-cv-bridge ros-jazzy-image-transport \
+            ros-jazzy-tf2-geometry-msgs ros-jazzy-tf2-ros ros-jazzy-message-filters
+          mkdir -p /tmp/sqrtvins_ws/src/sqrtVINS
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS init
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS remote add origin https://github.com/rpng/sqrtVINS
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS fetch --depth 1 origin 30fafc89d89cfb896d06fdaa68fbda8545e02e9f
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS checkout --detach FETCH_HEAD
+          python3 ROS2/src/sirius_gazebo_experiment/tools/prepare_sqrtvins_jazzy.py /tmp/sqrtvins_ws/src/sqrtVINS
+          source /opt/ros/jazzy/setup.bash
+          cd /tmp/sqrtvins_ws
+          export CCACHE_DIR=/tmp/sirius-vins-ccache CCACHE_MAXSIZE=750M
+          colcon build --packages-up-to ov_srvins --executor sequential \
+            --cmake-args -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: /tmp/sirius-vins-ccache
+          key: sirius-jazzy-ccache-v1-${{ github.run_id }}
+      - name: Build the same ROS 2 Gazebo workspace
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source /tmp/sqrtvins_ws/install/setup.bash
+          (cd ROS2 && colcon build --symlink-install --packages-up-to sirius_gazebo_experiment)
+      - name: Exercise actual wheel-floor contact without a stop and an actual fixture wall contact with zero wheels
+        run: bash ROS2/src/sirius_gazebo_experiment/test/run_contact_corridor.sh corridor_contact_fixture /tmp/sirius-contact-fixture 5 75
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sirius-gazebo-contact-fixture-first-evidence
+          path: /tmp/sirius-contact-fixture*
+      - name: Drive 185 actual metres in the textured broad corridor without latching estimator envelope flags
+        run: bash ROS2/src/sirius_gazebo_experiment/test/run_contact_corridor.sh corridor_contact_probe /tmp/sirius-corridor-probe 185 820
+      - name: Verify three visited sectors, first physical turn, pace and independent camera/IMU checks
+        run: |
+          python3 - <<'PY'
+          import json
+          f=json.load(open("/tmp/sirius-contact-fixture.check.json"))
+          p=json.load(open("/tmp/sirius-corridor-probe.check.json"))
+          assert f["fixture_pass"] and f["floor_contacts_ignored"]>=2 and f["terminal_cause"]=="physical_wall_contact"
+          assert p["medium_acceptance_or_7km_passed"] and p["terminal_cause"]=="target_distance"
+          assert p["cumulative_ground_truth_m"]>=185 and p["unique_route_bins_of_10m"]>=16
+          assert sum(v>=15 for v in p["ground_truth_sector_distance_m"].values())>=3
+          assert .83<=p["peak_straight_physics_m_s"]<=.92 and p["curvature_samples"]>=25
+          assert p["peak_curved_physics_m_s"]<=.73 and p["peak_command_wheel_rad_s"]<=12.000001
+          assert p["estimated_7km_wall_h"]*2/7*60<=127
+          print("Physical corridor probe",p["cumulative_ground_truth_m"],"wall ETA minutes",p["estimated_7km_wall_h"]*2/7*60)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sirius-corridor-contact-and-probe-evidence
+          path: |
+            /tmp/sirius-contact-fixture*
+            /tmp/sirius-corridor-probe*

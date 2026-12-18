@@ -12,12 +12,13 @@ from sirius_gazebo_experiment.logic import control_settings, observer_settings
 from sirius_gazebo_experiment.long_demo import write_course, write_world
 from sirius_gazebo_experiment.loop_route import write_world as write_loop_world
 from sirius_gazebo_experiment.corridor_network import write_world as write_corridor_world
+from sirius_gazebo_experiment.contact_profile import install as install_contacts, CONTACT_GZ, FLOOR_GZ
 
 PKG="sirius_gazebo_experiment"
 NS="sirius_gz"
 
 
-def bridge_args():
+def bridge_args(contact_only=False,fixture=False):
     # Only this last, explicitly ROS -> GZ, topic can affect a simulator.
     g="/sirius"
     s="/"+NS
@@ -26,6 +27,10 @@ def bridge_args():
          (s+"/diagnostic/joints",g+"/joints","sensor_msgs/msg/JointState","gz.msgs.Model","["),
          (s+"/sensors/imu",g+"/imu","sensor_msgs/msg/Imu","gz.msgs.IMU","["),
          (s+"/drive/cmd_vel",g+"/drive","geometry_msgs/msg/Twist","gz.msgs.Twist","]")]
+    if contact_only:
+        out.append((s+"/diagnostic/wall_contacts",CONTACT_GZ,"ros_gz_interfaces/msg/Contacts","gz.msgs.Contacts","["))
+    if fixture:
+        out.append((s+"/diagnostic/floor_contacts_probe",FLOOR_GZ,"ros_gz_interfaces/msg/Contacts","gz.msgs.Contacts","["))
     for cam in ("nav_left","nav_right","rgb"):
         for key,rtype,gtype in (("image","Image","Image"),("camera_info","CameraInfo","CameraInfo")):
             out.append((s+"/sensors/"+cam+"/"+key,g+"/"+cam+"/"+key,"sensor_msgs/msg/"+rtype,"gz.msgs."+gtype,"["))
@@ -46,13 +51,15 @@ def build(context):
     share=Path(get_package_share_directory(PKG))
     config=share/"config"
     profile=a("profile")
-    if profile not in ("short","long","medium","endurance","corridor_probe","corridor_endurance"):
+    contact_only=profile in ("corridor_contact_probe","corridor_contact_endurance","corridor_contact_fixture")
+    fixture=profile=="corridor_contact_fixture"
+    if not contact_only and profile not in ("short","long","medium","endurance","corridor_probe","corridor_endurance"):
         raise ValueError("invalid Gazebo experiment profile")
     long=profile=="long"
     stadium=profile in ("medium","endurance")
-    corridor=profile in ("corridor_probe","corridor_endurance")
+    corridor=contact_only or profile in ("corridor_probe","corridor_endurance")
     closed=stadium or corridor
-    full=profile in ("endurance","corridor_endurance")
+    full=profile in ("endurance","corridor_endurance","corridor_contact_endurance")
     if (long or closed) and not vio:
         raise ValueError("long demo must use real Gazebo stereo/IMU-driven sqrtvins")
     path=a("path_csv") or ("" if long or closed else str(config/"path.csv"))
@@ -87,6 +94,7 @@ def build(context):
     if corridor:
         generated=root/"sirius_corridor_network.sdf"
         write_corridor_world(world,generated)
+        if contact_only:install_contacts(generated,fixture)
         world=generated
     base={"use_sim_time":True}
     selected="/ov_srvins/odomimu" if vio else f"/{NS}/diagnostic/ground_truth"
@@ -95,7 +103,7 @@ def build(context):
     def node(exe,p=None,remaps=None):
         return Node(package=PKG,executable=exe,namespace=NS,output="screen",
                     parameters=[base,p or {}],remappings=remaps or [])
-    args,maps=bridge_args()
+    args,maps=bridge_args(contact_only,fixture)
     gz=["gz","sim","-r"]+(["-s","--headless-rendering"] if not yes("gui") else [])
     actions=[
         SetEnvironmentVariable("ROS_AUTOMATIC_DISCOVERY_RANGE","LOCALHOST"),
@@ -107,7 +115,7 @@ def build(context):
              parameters=[base],output="screen"),
         node("filter_imu",{"observer_csv":observer}),
         node("observer",params,local_remaps),
-        node("controller",{**params,"path_csv":path,"vio":vio,"stadium":stadium,"corridor_network":corridor,"wheel_slew_rad_s2":24. if long or closed else 0.},local_remaps),
+        node("controller",{**params,"path_csv":path,"vio":vio,"stadium":stadium,"corridor_network":corridor,"contact_stop_only":contact_only,"contact_floor_fixture":fixture,"wheel_slew_rad_s2":24. if long or closed else 0.},local_remaps),
         node("gazebo_drive",params),
         node("record_run",{"output":str(root),"vio":vio,"video":yes("rgb_video"),"track_video":(long or closed) and yes("track_video"),
                            "video_sample_period_s":4.8 if full else .16 if closed else 0.,

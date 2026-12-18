@@ -3,6 +3,8 @@ from dataclasses import dataclass
 import csv
 import json
 import math
+import struct
+import zlib
 import random
 from xml.etree import ElementTree as ET
 
@@ -174,12 +176,33 @@ class Mesh:
         group.extend(tuple(n+i for i in face) for face in faces)
 
     def save(self,p):
-        li=["mtllib palette.mtl"]
-        li+=["v %.5f %.5f %.5f"%xyz for xyz in self.pos]
+        # One material and one draw-group. UVs sample centred palette bands;
+        # real flat normals let Ogre light the surfaces without white artifacts.
+        lines=["mtllib palette.mtl","o corridor_batch"]
+        lines+=["v %.5f %.5f %.5f"%xyz for xyz in self.pos]
+        lines+=["vt %.7f .5"%((i+.5)/len(PALETTE)) for i in range(len(PALETTE))]
+        normals=[]; faces=[]
         for col,group in sorted(self.faces.items()):
-            li+=["usemtl shade%d"%col]
-            li+=["f %d %d %d %d"%quad for quad in group]
-        p.write_text("\n".join(li)+"\n",encoding="ascii")
+            for q in group:
+                a,b,c=(self.pos[i-1] for i in q[:3])
+                u,v=([y-x for x,y in zip(a,other)] for other in (b,c))
+                normal=(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])
+                norm=math.sqrt(sum(n*n for n in normal))
+                normals.append("vn %.6f %.6f %.6f"%tuple(n/norm for n in normal))
+                j=len(normals)
+                faces.append("f "+" ".join(f"{i}/{col+1}/{j}" for i in q))
+        lines+=normals+["usemtl corridor_texture"]+faces
+        p.write_text("\n".join(lines)+"\n",encoding="ascii")
+
+
+def write_palette(path):
+    # 16 pixels to each shade to keep mipmap bleed away from the sampled centres.
+    band=b"".join(bytes(int(round(v*255)) for v in color)*16 for color in PALETTE)
+    def chunk(kind,data):
+        return struct.pack(">I",len(data))+kind+data+struct.pack(">I",zlib.crc32(kind+data))
+    header=struct.pack(">IIBBBBB",16*len(PALETTE),16,8,2,0,0,0)
+    path.write_bytes(b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",header)+
+                     chunk(b"IDAT",zlib.compress((b"\x00"+band)*16))+chunk(b"IEND",b""))
 
 
 def set_val(parent,key,val):
@@ -196,6 +219,14 @@ def place_mesh(parent,folder,name,m):
     p=folder/(name+".obj")
     m.save(p)
     set_val(ET.SubElement(ET.SubElement(v,"geometry"),"mesh"),"uri",p.resolve().as_uri())
+    material=ET.SubElement(v,"material")
+    set_val(material,"ambient",".86 .86 .86 1")
+    set_val(material,"diffuse","1 1 1 1")
+    set_val(material,"specular",".02 .02 .02 1")
+    metal=ET.SubElement(ET.SubElement(material,"pbr"),"metal")
+    set_val(metal,"albedo_map",(folder/"palette.png").resolve().as_uri())
+    set_val(metal,"roughness","0.85")
+    set_val(metal,"metalness","0")
     return ref
 
 
@@ -223,10 +254,8 @@ def panels(m,rng,facade,x1,x2,yy,z_limit,col,vertical=False):
 def write_world(base,dest):
     scene_dir=dest.parent/"corridor_meshes"
     scene_dir.mkdir()
-    palette=""
-    for i,(a,b,c) in enumerate(PALETTE):
-        palette+=f"newmtl shade{i}\nKa {a:.3f} {b:.3f} {c:.3f}\nKd {a:.3f} {b:.3f} {c:.3f}\nKs .03 .03 .03\nNs 10\nillum 2\n\n"
-    (scene_dir/"palette.mtl").write_text(palette,encoding="ascii")
+    write_palette(scene_dir/"palette.png")
+    (scene_dir/"palette.mtl").write_text("newmtl corridor_texture\nKa .8 .8 .8\nKd 1 1 1\nKs .02 .02 .02\nNs 10\nillum 2\nmap_Kd palette.png\n",encoding="ascii")
     tree=ET.parse(base)
     world=tree.find("world")
     link=world.find("./model[@name='laboratory']/link")

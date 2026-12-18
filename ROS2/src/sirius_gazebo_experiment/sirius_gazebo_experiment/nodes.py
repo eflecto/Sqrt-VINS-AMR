@@ -120,6 +120,17 @@ class Controller(ExpNode):
         super().__init__("Control_calc_and_send")
         self.stadium=self.p("stadium",False)
         self.corridor=self.p("corridor_network",False)
+        self.contact_stop_only=self.p("contact_stop_only",False)
+        self.last_env_log_ns=0
+        self.floor_seen=0
+        if self.contact_stop_only:
+            from ros_gz_interfaces.msg import Contacts
+            from .contact_profile import collision_pair
+            self.pair_kind=collision_pair
+            self.contact_event=self.create_publisher(String,"diagnostic/sim_contact",10)
+            self.listen(Contacts,"diagnostic/wall_contacts",self.read_contact,10)
+            if self.p("contact_floor_fixture",False):
+                self.listen(Contacts,"diagnostic/floor_contacts_probe",self.read_contact,SENSOR_QOS)
         self.envelope_history=collections.deque(maxlen=10)
         route_file=self.p("path_csv","")
         ctl=control_settings(self.p("control_csv",""))
@@ -147,6 +158,27 @@ class Controller(ExpNode):
         self.out=self.create_publisher(JointState,"control/wheels",10)
         self.note=self.create_publisher(String,"control/status",10)
         self.timer=self.create_timer(.02,self.tick)
+
+    def read_contact(self,msg):
+        for c in msg.contacts:
+            a,b=c.collision1.name,c.collision2.name
+            kind=self.pair_kind(a,b)
+            if kind=="floor":
+                self.floor_seen+=1
+                if self.floor_seen==1 or self.floor_seen%400==0:
+                    self.contact_event.publish(String(data=json.dumps(dict(
+                        kind="floor_ignored",count=self.floor_seen,pairs=(a,b),received_sim_ns=self.now()))))
+            if kind=="wall" and c.positions and self.latched!="physical_wall_contact":
+                hit=dict(kind="physical_wall_contact",pairs=(a,b),source_sim_ns=stamp(msg.header),
+                    received_sim_ns=self.now(),points=[[p.x,p.y,p.z] for p in c.positions],
+                    floor_ignored=self.floor_seen)
+                self.latched="physical_wall_contact"
+                self.get_logger().warning("physical_wall_contact "+json.dumps(hit))
+                self.contact_event.publish(String(data=json.dumps(hit)))
+                # Send the zero immediately; subsequent 50 Hz updates remain zero.
+                self.last_pair=(0.,0.)
+                self.out.publish(self.wheel_state(self.last_pair))
+                self.note.publish(String(data=self.latched))
 
     def read_pose(self,msg):
         p,q=msg.pose.pose.position,msg.pose.pose.orientation
@@ -202,16 +234,20 @@ class Controller(ExpNode):
                         propagated_age_wall_ms=(time.monotonic()-self.pose[1])*1e3,
                         visual_age_wall_ms=(time.monotonic()-self.correction[1])*1e3))
                 if path_error>.65 or abs(z)>.20 or tilt>.35:
-                    if self.corridor:
-                        self.get_logger().warning("envelope_stop "+json.dumps(dict(
+                    if self.corridor and (not self.contact_stop_only or
+                                           self.now()-self.last_env_log_ns>=1000000000):
+                        self.last_env_log_ns=self.now()
+                        reason="envelope_diagnostic_only" if self.contact_stop_only else "envelope_stop"
+                        self.get_logger().warning(reason+" "+json.dumps(dict(
                             limits=dict(max_cross_track_m=.65,max_abs_relative_z_m=.20,max_tilt_rad=.35,
                                         max_freshness_seconds=self.age),
                             crossed=[name for name,on in (("cross_track",path_error>.65),("relative_z",abs(z)>.20),
                                         ("tilt",tilt>.35)) if on],
                             actual_propagated_history=list(self.envelope_history))))
-                    self.latched="estimate_outside_route_envelope"
-                    c=Command(status=self.latched)
-                else:
+                    if not self.contact_stop_only:
+                        self.latched="estimate_outside_route_envelope"
+                        c=Command(status=self.latched)
+                if not self.latched:
                     c=self.route.command((x,y,heading),self.slip[2])
         current=self.now()
         desired=(c.left,c.right)
@@ -343,7 +379,7 @@ class Recorder(ExpNode):
         self.files=[]
         period=self.p("video_sample_period_s",0.)
         media_override=os.environ.get("SIRIUS_CORRIDOR_MEDIA_PERIOD")
-        if media_override and (root/"profile.txt").read_text().strip()=="corridor_endurance":
+        if media_override and (root/"profile.txt").read_text().strip() in ("corridor_endurance","corridor_contact_endurance"):
             period=float(media_override)
             if not math.isfinite(period) or not .30<=period<=4.8:
                 raise ValueError("invalid long corridor recording interval")
