@@ -1,0 +1,54 @@
+name: Sirius true Gazebo corridor texture validation
+on:
+  push:
+    branches: ['experiment/sirius-corridor-network']
+    paths:
+      - '.github/workflows/sirius-corridor-textures.yml'
+      - 'tools/sirius-corridor-textures/**'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Gazebo and ROS image bridge, no controller
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            ros-jazzy-ros-gz python3-pil xvfb xauth libgl1-mesa-dri
+      - name: Render an actual onboard Gazebo RGB frame in the baked corridor
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST ROS_DOMAIN_ID=117 GZ_PARTITION=sirius_corridor_texture
+          export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 GZ_IP=127.0.0.1
+          export PYTHONPATH="$PWD/ROS2/src/sirius_gazebo_experiment/:$PWD/ROS2/src/sirius_control_experiment"
+          export XDG_RUNTIME_DIR
+          XDG_RUNTIME_DIR=$(mktemp -d)
+          mkdir /tmp/sirius-color
+          python3 - <<'PY'
+          import sys,importlib.util
+          from pathlib import Path
+          name="sirius_gazebo_experiment.corridor_atlas_preview"
+          spec=importlib.util.spec_from_file_location(name,"tools/sirius-corridor-textures/atlas.py")
+          m=importlib.util.module_from_spec(spec)
+          sys.modules[name]=m
+          spec.loader.exec_module(m)
+          m.write_world(Path("ROS2/src/sirius_gazebo_experiment/worlds/sirius_lab.sdf"),Path("/tmp/sirius-color/corridor.sdf"))
+          PY
+          gz sim -r -s --headless-rendering /tmp/sirius-color/corridor.sdf > /tmp/sirius-texture-gazebo.log 2>&1 &
+          gz_pid=$!
+          ros2 run ros_gz_bridge parameter_bridge '/sirius/rgb/image@sensor_msgs/msg/Image[gz.msgs.Image' > /tmp/sirius-texture-bridge.log 2>&1 &
+          ros_pid=$!
+          trap 'kill -INT "$ros_pid" "$gz_pid" 2>/dev/null || true; wait || true' EXIT
+          python3 tools/sirius-corridor-textures/camera_capture.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sirius-corridor-textures-native-gazebo-evidence
+          path: /tmp/sirius-texture-*
