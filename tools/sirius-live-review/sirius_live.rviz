@@ -1,0 +1,76 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.3
+      Cell Size: 0.50
+      Class: rviz_default_plugins/Grid
+      Color: 66; 87; 115
+      Enabled: true
+      Line Style:
+        Line Width: 0.016
+        Value: Lines
+      Name: Route grid
+      Plane Cell Count: 40
+      Reference Frame: route
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Live six-wheel estimate / planned path / diagnostic truth
+      Namespaces: {}
+      Topic:
+        Depth: 10
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /sirius_live_review/markers
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Marker Scale: 0.18
+      Name: Estimated TF and chase frame
+      Show Arrows: false
+      Show Axes: true
+      Show Names: false
+      Frames:
+        All Enabled: true
+      Value: true
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: GAZEBO - LIVE ONBOARD RGB
+      Normalize Range: true
+      Topic:
+        Depth: 3
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /sirius_gz/sensors/rgb/image
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 13; 22; 34
+    Fixed Frame: route
+    Frame Rate: 22
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 4.4
+      Focal Point:
+        X: 0.2
+        Y: 0.0
+        Z: 0.30
+      Near Clip Distance: 0.02
+      Name: Live chase
+      Pitch: 0.68
+      Target Frame: sirius_chase
+      Yaw: 2.20
+Window Geometry:
+  Width: 1440
+  Height: 900
+  X: 0
+  Y: 0
