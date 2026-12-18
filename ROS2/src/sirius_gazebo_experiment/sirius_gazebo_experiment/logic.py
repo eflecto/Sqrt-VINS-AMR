@@ -53,3 +53,31 @@ def image_rgb_rows(width, height, stride, encoding, data):
         rgb[0::3], rgb[1::3], rgb[2::3] = pix[2::3], pix[1::3], pix[0::3]
         pix = bytes(rgb)
     return pix
+
+
+def stereo_pair_metrics(left, right, tolerance_ns=2_000_000):
+    """One-to-one monotonic match; measured input, not upstream sync policy."""
+    a,b=sorted(set(left)),sorted(set(right))
+    if not a or not b:
+        return {"pairs":0,"pair_hz":0.,"pair_fraction":0.,"max_skew_ms":None,"tolerance_ms":tolerance_ns/1e6}
+    lo=max(a[0],b[0])-tolerance_ns
+    hi=min(a[-1],b[-1])+tolerance_ns
+    a=[t for t in a if lo <= t <= hi]
+    b=[t for t in b if lo <= t <= hi]
+    i=j=0
+    matches=[]
+    while i<len(a) and j<len(b):
+        diff=a[i]-b[j]
+        if abs(diff)<=tolerance_ns:
+            matches.append((min(a[i],b[j]),abs(diff)))
+            i+=1
+            j+=1
+        elif diff<0:
+            i+=1
+        else:
+            j+=1
+    n=len(matches)
+    hz=(n-1)*1e9/max(1,matches[-1][0]-matches[0][0]) if n>1 else 0.
+    return {"pairs":n,"pair_hz":hz,"pair_fraction":n/max(1,len(a),len(b)),
+            "max_skew_ms":max((p[1] for p in matches),default=0)/1e6 if n else None,
+            "tolerance_ms":tolerance_ns/1e6}

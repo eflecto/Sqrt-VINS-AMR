@@ -40,3 +40,13 @@ class Checks(unittest.TestCase):
                          {"imu":200,"nav_left":30,"nav_right":30,"rgb":30})
         lens=robot.find("link/sensor[@name='nav_left']/camera/lens/intrinsics")
         self.assertEqual(float(lens.findtext("fx")),430.)
+
+    def test_camera_pairs(self):
+        from sirius_gazebo_experiment.logic import stereo_pair_metrics
+        ms=10**6
+        ok=stereo_pair_metrics([100*ms,133*ms,166*ms],[101*ms,133*ms,168*ms])
+        self.assertEqual(ok['pairs'],3)
+        self.assertEqual(ok['max_skew_ms'],2.)
+        partial=stereo_pair_metrics([100*ms,133*ms,166*ms],[101*ms,137*ms,168*ms])
+        self.assertEqual(partial['pairs'],2)
+        self.assertAlmostEqual(partial["pair_fraction"],2/3)

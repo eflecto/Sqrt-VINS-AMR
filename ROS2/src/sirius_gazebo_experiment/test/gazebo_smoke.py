@@ -11,6 +11,7 @@ from nav_msgs.msg import Odometry
 from sensor_msgs.msg import Imu, Image, JointState
 from std_msgs.msg import String
 from rosgraph_msgs.msg import Clock
+from sirius_gazebo_experiment.logic import stereo_pair_metrics
 
 EXPECTED={s+"_"+p for s in ("left","right") for p in ("front","middle","rear")}
 
@@ -34,6 +35,7 @@ def main():
     statuses=set()
     movement=set()
     observed_clock=0
+    first_clock=last_clock_wall=first_clock_wall=None
     stop_clock=None
     marker=0.
     pre="/sirius_gz/"
@@ -58,8 +60,12 @@ def main():
     def status(m):
         statuses.add(m.data)
     def clock(m): 
-        nonlocal observed_clock
-        observed_clock=ns(m.clock)
+        nonlocal observed_clock, first_clock, last_clock_wall, first_clock_wall
+        tick=ns(m.clock)
+        if tick<=observed_clock: return
+        observed_clock=tick
+        last_clock_wall=time.monotonic()
+        if first_clock is None: first_clock,first_clock_wall=tick,last_clock_wall
     subs=[n.create_subscription(Clock,"/clock",clock,qos_profile_sensor_data),
           n.create_subscription(String,pre+"control/status",status,10)]
     for key,cls,topic in (
@@ -89,7 +95,14 @@ def main():
                     good=True
                     break
         rates={k:round(rate(k),2) for k in stamps}
+        stereo=stereo_pair_metrics(stamps["left"],stamps["right"])
+        wall_span=last_clock_wall-first_clock_wall if first_clock_wall is not None else 0.
+        sim_span=(observed_clock-first_clock)/1e9 if first_clock is not None else 0.
         result={"source":a.source,"clock_s":observed_clock/1e9,"displacement_m":marker,
+                "rtf_sim_s_per_wall_s":round(sim_span/wall_span,4) if wall_span>0 else None,
+                "stereo_input_pairing":stereo,
+                "vio_visual_corrections":len(stamps["vio_pose"]),
+                "vio_imu_propagation":len(stamps["vio_odom"]),
                 "first_world_xyz":gt[0] if gt else None,"last_world_xyz":gt[-1] if gt else None,
                 "per_topic_rate_hz":rates,"motors_moved":sorted(turned),"statuses":sorted(statuses)}
         print(json.dumps(result),flush=True)
@@ -104,8 +117,10 @@ def main():
         for k,lo,hi in [("imu",160,210),("filtered",155,210),("left",23,32),("right",23,32),
                         ("rgb",23,32),("slip",150,210),("control",45,51)]:
             assert lo<=rates.get(k,0)<=hi,(k,rates)
+        assert stereo["pair_fraction"]>=.90 and 23<=stereo["pair_hz"]<=32,stereo
         if a.source=="sqrtvins":
             assert len(stamps["vio_pose"])>60 and len(stamps["vio_odom"])>180
+            assert 15<=rates["vio_pose"]<=32 and 100<=rates["vio_odom"]<=210,rates
             assert last["vio_odom"].header.frame_id=="global"
         return 0
     finally:
