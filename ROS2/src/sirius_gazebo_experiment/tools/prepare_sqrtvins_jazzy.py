@@ -42,7 +42,10 @@ def prepare(root):
     gate='  last_visualization_timestamp_image = _app->get_state()->timestamp;'
     if src.count(advert)!=1 or src.count(gate)!=1:
         raise ValueError("upstream debug publication site changed")
-    src=src.replace(advert,advert+'\n  node->declare_parameter<double>("sirius_review_track_period_sec", 0.0);')
+    src=src.replace(advert,advert+'''
+  if (!node->has_parameter("sirius_review_track_period_sec")) {
+    node->declare_parameter<double>("sirius_review_track_period_sec", 0.0);
+  }''')
     src=src.replace(gate,'''  double review_period = 0.0;
   _node->get_parameter<double>("sirius_review_track_period_sec", review_period);
   if (review_period > 0 && _app->initialized() &&
