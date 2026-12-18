@@ -2,8 +2,10 @@
 set -eo pipefail
 source /opt/ros/jazzy/setup.bash
 if [[ -f ROS2/install/setup.bash ]]; then source ROS2/install/setup.bash; fi
-export PYTHONPATH="$PWD/ROS2/src/sirius_gazebo_experiment${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$PWD/ROS2/src/sirius_gazebo_experiment:$PWD/ROS2/src/sirius_control_experiment${PYTHONPATH:+:$PYTHONPATH}"
 export ROS_DOMAIN_ID=153 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST LIBGL_ALWAYS_SOFTWARE=1 QT_X11_NO_MITSHM=1
+export XDG_RUNTIME_DIR
+XDG_RUNTIME_DIR=$(mktemp -d -t sirius-replay-xdg-XXXXXX)
 archive="$1"
 result="$2"
 test -s "$archive/RGBVideo_log.mp4"
@@ -11,9 +13,11 @@ rviz2 -d tools/sirius-endurance-review/endurance_replay.rviz --ros-args -p use_s
 viewer=$!
 capture=0
 clean() {
+ code=$?
  if (( capture > 0 )); then kill -INT "$capture" 2>/dev/null || true; wait "$capture" || true; fi
  kill -TERM "$viewer" 2>/dev/null || true
  wait "$viewer" || true
+ if (( code != 0 )); then tail -30 "$archive/RViz-endurance-replay-window.log" >&2 || true; fi
 }
 trap clean EXIT
 sleep 4
