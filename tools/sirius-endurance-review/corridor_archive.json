@@ -2,5 +2,6 @@
   "run_id": "50348162436",
   "name": "sirius-broad-corridor-2km-contact-only-evidence",
   "archive_dir": "sirius-corridor-2km",
-  "mode": "PARTIAL"
+  "mode": "PARTIAL",
+  "view_model": "pose_centred_coherent_markers"
 }

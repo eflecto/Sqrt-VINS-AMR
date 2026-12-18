@@ -65,9 +65,9 @@ Visualization Manager:
         Y: 0.0
         Z: 0.30
       Near Clip Distance: 0.02
-      Name: Replay chase
+      Name: Replay chase (recorded rover centre)
       Pitch: 0.68
-      Target Frame: sirius_chase
+      Target Frame: route
       Yaw: 2.20
 Window Geometry:
   Width: 1440

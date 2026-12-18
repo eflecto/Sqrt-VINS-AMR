@@ -17,7 +17,7 @@ from rclpy.node import Node
 from rosgraph_msgs.msg import Clock
 from sensor_msgs.msg import Image
 from tf2_ros import TransformBroadcaster
-from visualization_msgs.msg import MarkerArray
+from visualization_msgs.msg import Marker, MarkerArray
 
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent/"sirius-live-review"))
 from live_rviz import Viewer
@@ -70,7 +70,7 @@ class Replay(Node):
         self.plan=[(float(r["x_m"]),float(r["y_m"]),.03) for r in read(plan_csv)] if plan_csv.exists() else stadium()
         map_json=args.archive/"corridor_map.json"
         self.walls=json.loads(map_json.read_text())["wall_rectangles"] if map_json.is_file() else []
-        self.frame_number=0
+        self.previous_view_ids=set()
         self.want=args.result
         self.follow=None
         a,b=[read(args.archive/n) for n in ("SQRTVINS_pose.csv","Gazebo_ground_truth.csv")]
@@ -96,30 +96,49 @@ class Replay(Node):
         i=max(0,bisect.bisect_right(self.at,stamp)-1)
         j=max(0,bisect.bisect_right(self.bt,stamp)-1)
         x,y,_,angle=self.a[i]
-        if self.follow is None:self.follow=x,y
-        self.follow=tuple(old+(.70 if self.walls else .42)*(value-old) for old,value in zip(self.follow,(x,y)))
-        def tf(child,a,b,c,q):
+        # One coherent RViz MarkerArray in a body-centred view. Relative pose,
+        # traces and wall locations use the exact same recorded origin per frame.
+        # This is a moving camera coordinate change, not inferred motion.
+        def tf_pose():
             m=TransformStamped()
-            m.header.frame_id,m.header.stamp,m.child_frame_id="route",ros,child
-            m.transform.translation.x,m.transform.translation.y,m.transform.translation.z=a,b,c
-            m.transform.rotation=q
+            m.header.frame_id,m.header.stamp,m.child_frame_id="route",ros,"rover_vio_live"
+            m.transform.translation.z=.08
+            m.transform.rotation=Viewer.yaw(angle)
             return m
-        self.tf.sendTransform([tf("sirius_chase",*self.follow,0.,Viewer.yaw(0.)),
-                              tf("rover_vio_live",x,y,.08,Viewer.yaw(angle))])
-        # Last part of each real track remains distinguishable after many laps.
-        vp=[(x,y,.10) for x,y,_,_ in self.a[max(0,i-290):i+1:3]]+[(x,y,.10)]
-        gp=[(x,y,.07) for x,y,_,_ in self.b[max(0,j-290):j+1:3]]
+        self.tf.sendTransform(tf_pose())
+        vp=[(a-x,b-y,.10) for a,b,_,_ in self.a[max(0,i-290):i+1:3]]+[(0.,0.,.10)]
+        gp=[(a-x,b-y,.07) for a,b,_,_ in self.b[max(0,j-290):j+1:3]]
         ms=[self.trail(2,gp,ros,(.97,.66,.27,1.),.04),self.trail(3,vp,ros,(.33,.91,.76,1.),.04)]
-        if self.frame_number%37==0:
-            from visualization_msgs.msg import Marker
-            ms.append(self.trail(1,self.plan,ros,(.43,.64,.99,1.),.045))
-            for k,(a,b,c,d) in enumerate(self.walls):
-                shade=(.30,.44,.52,.38)
-                ms.append(self.marker(900+k,Marker.CUBE,ros,shade,(c-a,d-b,1.82),((a+c)*.5,(b+d)*.5,.91)))
-        self.frame_number+=1
-        ms+=self.robot(x,y,angle,ros)
-        ms.append(self.text(5,f"REPLAY/LOGS/{self.want}",ros,(x,y,1.05),.12,(.90,.96,1.,1.)))
-        ms.append(self.text(6,f"~{self.cum[j]:.0f}m/{stamp/1e9:.1f}s",ros,(x,y,.84),.105,(.79,.93,.85,1.)))
+        cuts=[]
+        run=[]
+        for a,b,c in self.plan:
+            if max(abs(a-x),abs(b-y))<=19:
+                run.append((a-x,b-y,c))
+            elif run:
+                if len(run)>=2:cuts.append(run)
+                run=[]
+        if len(run)>=2:cuts.append(run)
+        if len(cuts)>=2 and (self.plan[0][:2]==self.plan[-1][:2]) and cuts[-1][-1]==cuts[0][0]:
+            cuts=[cuts[-1]+cuts[0][1:]]+cuts[1:-1]
+        moving_ids=set()
+        for k,points in enumerate(cuts):
+            key=1200+k
+            moving_ids.add(key)
+            ms.append(self.trail(key,points,ros,(.43,.64,.99,1.),.045))
+        for k,(a,b,c,d) in enumerate(self.walls):
+            if a-x>16 or x-c>16 or b-y>16 or y-d>16:continue
+            key=900+k
+            moving_ids.add(key)
+            ms.append(self.marker(key,Marker.CUBE,ros,(.30,.44,.52,.38),(c-a,d-b,1.82),((a+c)*.5-x,(b+d)*.5-y,.91)))
+        for key in self.previous_view_ids-moving_ids:
+            old=Marker()
+            old.header.frame_id,old.header.stamp="route",ros
+            old.ns,old.id,old.action="sirius_live",key,Marker.DELETE
+            ms.append(old)
+        self.previous_view_ids=moving_ids
+        ms+=self.robot(0.,0.,angle,ros)
+        ms.append(self.text(5,f"REPLAY/LOGS/{self.want}",ros,(0.,0.,1.05),.12,(.90,.96,1.,1.)))
+        ms.append(self.text(6,f"~{self.cum[j]:.0f}m/{stamp/1e9:.1f}s",ros,(0.,0.,.84),.105,(.79,.93,.85,1.)))
         self.shapes.publish(MarkerArray(markers=ms))
 
 
