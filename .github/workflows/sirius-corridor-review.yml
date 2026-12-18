@@ -1,0 +1,74 @@
+name: Sirius actual broad-map RViz playback
+on:
+  push:
+    branches: ['experiment/sirius-corridor-network']
+    paths:
+      - '.github/workflows/sirius-corridor-review.yml'
+      - 'tools/sirius-endurance-review/corridor_archive.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      LP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install authentic RViz rendering components
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ffmpeg xvfb xauth libgl1-mesa-dri \
+            ros-jazzy-rviz2 ros-jazzy-tf2-ros-py ros-jazzy-visualization-msgs
+      - name: Select a verified repository run and the same actual session's source files
+        id: source
+        run: |
+          python3 - <<'PY'
+          import json, os
+          d=json.load(open("tools/sirius-endurance-review/corridor_archive.json"))
+          allowed={"sirius-corridor-probe":"sirius-corridor-contact-and-probe-evidence",
+                   "sirius-corridor-2km":"sirius-broad-corridor-2km-contact-only-evidence"}
+          assert str(d["run_id"]).isdigit() and d["name"]==allowed[d["archive_dir"]]
+          assert d["mode"] in {"PASS","PARTIAL"} and (d["mode"]!="PASS" or d["archive_dir"]=="sirius-corridor-2km")
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              for k in ("run_id","name","archive_dir","mode"):
+                  f.write(k+"="+str(d[k])+"\n")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.source.outputs.run_id }}
+          name: ${{ steps.source.outputs.name }}
+          path: /tmp/sirius-recorded
+      - name: Play original ROS visual evidence into RViz with split view and chase camera
+        env:
+          ARCHIVE_NAME: ${{ steps.source.outputs.archive_dir }}
+          ACCEPTED_MODE: ${{ steps.source.outputs.mode }}
+        run: |
+          check=$(find /tmp/sirius-recorded -type f -name "$ARCHIVE_NAME.check.json" -print -quit)
+          test -n "$check"
+          data="$(dirname "$check")/$ARCHIVE_NAME"
+          export CHECK_FILE="$check"
+          test -s "$data/corridor_plan.csv"
+          test -s "$data/corridor_map.json"
+          python3 - <<'PY'
+          import json,os
+          p=json.load(open(os.environ["CHECK_FILE"]))
+          print("Exactly recorded physical metres:",p["cumulative_ground_truth_m"])
+          if os.environ["ACCEPTED_MODE"]=="PASS":
+              assert p["cumulative_ground_truth_m"]>=2000 and p["ordered_map_pass"] and p["terminal_cause"]=="target_distance"
+          PY
+          mkdir -p /tmp/sirius-corridor-rviz-evidence
+          xvfb-run -a -s '-screen 0 1440x900x24' bash tools/sirius-endurance-review/capture.sh "$data" "$ACCEPTED_MODE"
+          cp "$data"/RViz-Endurance-REPLAY.mp4 "$data"/RViz-endurance-replay-window.log "$check" /tmp/sirius-corridor-rviz-evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sirius-broad-corridor-authentic-rviz-replay
+          path: /tmp/sirius-corridor-rviz-evidence/
