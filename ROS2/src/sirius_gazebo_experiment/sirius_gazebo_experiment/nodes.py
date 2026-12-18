@@ -9,6 +9,7 @@ import time
 
 import rclpy
 from rclpy.node import Node
+from rclpy.executors import ExternalShutdownException
 from rclpy.qos import qos_profile_sensor_data as SENSOR_QOS
 from geometry_msgs.msg import PoseWithCovarianceStamped, Twist, Vector3Stamped
 from nav_msgs.msg import Odometry
@@ -228,11 +229,12 @@ class Video:
                         self.proc=subprocess.Popen(["ffmpeg","-v","error","-f","rawvideo",
                             "-pix_fmt","rgb24","-s",f"{w}x{h}","-r","30","-i","-","-an","-c:v","libx264",
                             "-preset","ultrafast","-threads","2","-pix_fmt","yuv420p","-movflags","+faststart",
-                            str(self.root/"RGBVideo_log.mp4")],stdin=subprocess.PIPE)
+                            str(self.root/"RGBVideo_log.mp4")],stdin=subprocess.PIPE,start_new_session=True)
                     if self.shape!=(w,h):
                         raise ValueError("RGB resolution changed during recording")
                     self.proc.stdin.write(pix)
                     cw.writerow((self.written,t))
+                    stream.flush()
                     self.written+=1
                 except ValueError:
                     self.dropped+=1
@@ -246,8 +248,13 @@ class Video:
         if self.proc is not None:
             try: self.proc.stdin.close()
             except OSError as exc: self.failed=str(exc)
-            if self.proc.wait():
-                self.failed=self.failed or "ffmpeg exited with an error"
+            try:
+                if self.proc.wait(timeout=12):
+                    self.failed=self.failed or "ffmpeg exited with an error"
+            except subprocess.TimeoutExpired:
+                self.proc.kill()
+                self.proc.wait()
+                self.failed="ffmpeg close timed out"
         (self.root/"RGBVideo_result.txt").write_text(
             f"accepted={self.accepted} written={self.written} dropped={self.dropped} error={self.failed}\n",
             encoding="utf-8")
@@ -300,7 +307,7 @@ def spin(cls):
     try:
         node=cls()
         rclpy.spin(node)
-    except (KeyboardInterrupt,rclpy.executors.ExternalShutdownException):
+    except (KeyboardInterrupt,ExternalShutdownException):
         pass
     finally:
         if node: node.destroy_node()

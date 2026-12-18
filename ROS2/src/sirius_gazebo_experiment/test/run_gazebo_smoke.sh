@@ -12,12 +12,15 @@ if [[ -z "${XDG_RUNTIME_DIR:-}" ]]; then
   export XDG_RUNTIME_DIR
   XDG_RUNTIME_DIR=$(mktemp -d -t sirius-xdg-XXXXXX)
 fi
-ros2 launch sirius_gazebo_experiment sirius_gazebo.launch.py pose_source:="$src" output:="$root" \
+# Non-interactive Bash starts background jobs with SIGINT ignored. Reset it
+# *before* exec so the launch service can forward a graceful shutdown.
+python3 -c 'import os, signal, sys; signal.signal(signal.SIGINT, signal.SIG_DFL); os.execvp(sys.argv[1], sys.argv[1:])' \
+  ros2 launch sirius_gazebo_experiment sirius_gazebo.launch.py pose_source:="$src" output:="$root" \
     >"$root.launch.log" 2>&1 &
 pid=$!
 cleanup() {
   if kill -0 "$pid" 2>/dev/null; then kill -INT "$pid" || true; fi
-  for _ in {1..20}; do
+  for _ in {1..50}; do
     kill -0 "$pid" 2>/dev/null || break
     sleep .5
   done
@@ -40,5 +43,7 @@ if [[ "$src" == sqrtvins ]]; then
   test "$(wc -l <"$root/SQRTVINS_pose.csv")" -gt 60
   test "$(wc -l <"$root/SQRTVINS_propagated.csv")" -gt 180
 fi
+test -s "$root/RGBVideo_result.txt"
+grep -q "error=None" "$root/RGBVideo_result.txt"
 ffprobe -v error -show_streams "$root/RGBVideo_log.mp4"
 ffmpeg -v error -i "$root/RGBVideo_log.mp4" -f null -
