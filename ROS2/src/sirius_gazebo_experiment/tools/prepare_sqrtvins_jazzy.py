@@ -1,6 +1,6 @@
 """Build-only compatibility layer for the audited upstream sqrtVINS snapshot.
 
-It changes no estimator, timestamps or synchronization policy. Run it on the
+It changes no estimator, timestamps or synchronization policy. An optional display-only interval reduces debug image load. Run it on the
 separate estimator checkout, never on this repository or a dirty checkout.
 """
 import argparse
@@ -34,6 +34,23 @@ def prepare(root):
             new=f"#if __has_include(<{relative}.hpp>)\n#include <{relative}.hpp>\n#else\n{old}\n#endif"
             src=src.replace(old,new)
         path.write_text(src,encoding="utf-8")
+    # Publication-only optional debug limit. The camera callback, state,
+    # synchronizer, feature tracking and numerical update remain untouched.
+    path=root/"ov_srvins/src/ros/ROS2Visualizer.cpp"
+    src=path.read_text(encoding="utf-8")
+    advert='  it_pub_tracks = it.advertise("trackhist", 2);'
+    gate='  last_visualization_timestamp_image = _app->get_state()->timestamp;'
+    if src.count(advert)!=1 or src.count(gate)!=1:
+        raise ValueError("upstream debug publication site changed")
+    src=src.replace(advert,advert+'\n  node->declare_parameter<double>("sirius_review_track_period_sec", 0.0);')
+    src=src.replace(gate,'''  double review_period = 0.0;
+  _node->get_parameter<double>("sirius_review_track_period_sec", review_period);
+  if (review_period > 0 && _app->initialized() &&
+      last_visualization_timestamp_image > 0 &&
+      _app->get_state()->timestamp - last_visualization_timestamp_image < review_period)
+    return;
+'''+gate)
+    path.write_text(src,encoding="utf-8")
     path=root/"ov_srvins/src/initializer/dynamic/DynamicInitializer.cpp"
     src=path.read_text(encoding="utf-8")
     if "std::ofstream outfile;" not in src: raise ValueError("upstream initializer changed")

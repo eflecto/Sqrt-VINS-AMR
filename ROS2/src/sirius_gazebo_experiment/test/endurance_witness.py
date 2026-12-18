@@ -3,6 +3,7 @@ import argparse
 import dataclasses
 import json
 import math
+import struct
 from pathlib import Path
 import time
 
@@ -83,14 +84,25 @@ class Witness:
             (PoseWithCovarianceStamped,"/ov_srvins/poseimu",self.vio),
             (Imu,pre+"sensors/imu",lambda m:self.seen("imu",m)),
             (Imu,pre+"nav/imu_filtered",lambda m:self.seen("imu_filter",m)),
-            (Image,pre+"sensors/nav_left/image",lambda m:self.seen("nav_left",m)),
-            (Image,pre+"sensors/nav_right/image",lambda m:self.seen("nav_right",m)),
-            (Image,pre+"sensors/rgb/image",lambda m:self.seen("rgb",m)),
-            (CompressedImage,"/ov_srvins/trackhist/compressed",lambda m:self.seen("native_tracks",m)),
             (JointState,pre+"control/wheels",self.wheels),
             (String,pre+"control/status",self.status_cb),
         ]
         self.subs=[self.n.create_subscription(cls,t,cb,qos) for cls,t,cb in topics]
+        # These standard ROS image messages begin with Header in CDR. Only
+        # inspect the stamp; do not deserialize sensor/track frame payload twice.
+        for key,topic,cls in (("nav_left",pre+"sensors/nav_left/image",Image),
+                  ("nav_right",pre+"sensors/nav_right/image",Image),
+                  ("rgb",pre+"sensors/rgb/image",Image),
+                  ("native_tracks","/ov_srvins/trackhist/compressed",CompressedImage)):
+            self.subs.append(self.n.create_subscription(cls,topic,
+                lambda data,k=key:self.seen_image(k,data),qos,raw=True))
+
+    def seen_image(self,key,data):
+        if len(data)<12 or data[0]!=0 or data[1] not in (0,1):
+            return
+        sec,nanosec=struct.unpack_from("<iI" if data[1] else ">iI",data,4)
+        if sec>=0 and 0<=nanosec<10**9:
+            self.rates.setdefault(key,Rate()).seen(sec+nanosec*1e-9)
 
     def seen(self,key,m):
         self.rates.setdefault(key,Rate()).seen(ns(m.header.stamp)*1e-9)
@@ -215,7 +227,7 @@ def main():
         if w.max_wheel>12.000001 or w.max_actual<.69 or w.reverse_distance>.10:reasons.append("wheel/speed/sign")
         if w.cross_track>.60:reasons.append("left the intended physical corridor")
         for k,low,high in [("vio_visual",18,32),("vio_prediction",100,210),("imu",155,210),
-                           ("nav_left",22,32),("nav_right",22,32),("native_tracks",18,33),("control",46,51)]:
+                           ("nav_left",22,32),("nav_right",22,32),("native_tracks",4.1,6.5),("control",46,51)]:
             if not low<=q["rates_hz"].get(k,0.)<=high:reasons.append("rate:"+k)
         final=w.summary(args,not reasons)
         final["failures"]=reasons

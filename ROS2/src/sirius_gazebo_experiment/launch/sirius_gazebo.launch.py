@@ -102,7 +102,7 @@ def build(context):
         node("controller",{**params,"path_csv":path,"vio":vio,"stadium":stadium,"wheel_slew_rad_s2":24. if long or stadium else 0.},local_remaps),
         node("gazebo_drive",params),
         node("record_run",{"output":str(root),"vio":vio,"video":yes("rgb_video"),"track_video":(long or stadium) and yes("track_video"),
-                           "video_sample_period_s":4.8 if profile=="endurance" else .20 if stadium else 0.,
+                           "video_sample_period_s":4.8 if profile=="endurance" else .16 if stadium else 0.,
                            "csv_sample_period_s":.19 if profile=="endurance" else .04 if stadium else 0.},local_remaps),
     ]
     if vio:
@@ -114,7 +114,7 @@ def build(context):
             remaps=[(f"/{NS}/sensors/nav_right/image",f"/{NS}/fault/nav_right/image")]
         actions += [Node(package="ov_srvins",executable="run_subscribe_msckf",namespace="ov_srvins",
             parameters=[base,{"verbosity":"INFO","config_path":str(calib.absolute()),"use_stereo":True,
-                              "max_cameras":2,"save_total_state":False}],remappings=remaps,output="screen")]
+                              "max_cameras":2,"save_total_state":False,"sirius_review_track_period_sec":.19 if stadium else 0.}],remappings=remaps,output="screen")]
     if yes("record_bag"):
         topics=[r for _,r in maps if "camera_info" in r or "/sensors" in r or r=="/clock"]
         topics.extend(["/"+NS+"/"+q for q in ["nav/imu_filtered","diagnostic/ground_truth","control/wheels",

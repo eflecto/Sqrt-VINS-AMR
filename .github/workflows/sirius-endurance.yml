@@ -5,6 +5,7 @@ on:
     paths:
       - 'ROS2/src/sirius_gazebo_experiment/sirius_gazebo_experiment/loop_route.py'
       - 'ROS2/src/sirius_gazebo_experiment/test/endurance_witness.py'
+      - 'ROS2/src/sirius_gazebo_experiment/tools/prepare_sqrtvins_jazzy.py'
       - '.github/workflows/sirius-endurance.yml'
   workflow_dispatch:
 permissions:
