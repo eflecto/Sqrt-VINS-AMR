@@ -32,7 +32,7 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends git ffmpeg xvfb xauth ccache python3-colcon-common-extensions \
             libegl1-mesa-dev libgl1-mesa-dri mesa-utils \
-            ros-jazzy-ros-gz ros-jazzy-rosbag2-storage-default-plugins
+            ros-jazzy-ros-gz ros-jazzy-rosbag2-storage-default-plugins ros-jazzy-compressed-image-transport
       - uses: actions/cache/restore@v4
         if: matrix.source == 'sqrtvins'
         with:

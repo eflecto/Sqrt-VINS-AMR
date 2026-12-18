@@ -13,7 +13,7 @@ from rclpy.executors import ExternalShutdownException
 from rclpy.qos import qos_profile_sensor_data as SENSOR_QOS
 from geometry_msgs.msg import PoseWithCovarianceStamped, Twist, Vector3Stamped
 from nav_msgs.msg import Odometry
-from sensor_msgs.msg import Image, Imu, JointState
+from sensor_msgs.msg import CompressedImage, Image, Imu, JointState
 from std_msgs.msg import String
 
 from sirius_control_experiment.model import Command, Route, normalized
@@ -219,10 +219,11 @@ class GazeboDrive(ExpNode):
 
 class Video:
     """RGB MP4 + frame index/stamp sidecar. Does not block ROS callbacks on encoding."""
-    def __init__(self,root,prefix="RGBVideo",target_width=0):
+    def __init__(self,root,prefix="RGBVideo",target_width=0,compressed=False):
         self.root=root
         self.prefix=prefix
         self.target_width=target_width
+        self.compressed=compressed
         self.queue=queue.Queue(maxsize=40)
         self.proc=None
         self.shape=None
@@ -235,7 +236,8 @@ class Video:
 
     def add(self,m):
         try:
-            self.queue.put_nowait((stamp(m.header),m.width,m.height,m.step,m.encoding,bytes(m.data)))
+            packet=(stamp(m.header),0,0,0,m.format,bytes(m.data)) if self.compressed else (stamp(m.header),m.width,m.height,m.step,m.encoding,bytes(m.data))
+            self.queue.put_nowait(packet)
         except queue.Full:
             self.dropped+=1
         else:
@@ -251,11 +253,17 @@ class Video:
                     continue
                 t,w,h,step,kind,data=s
                 try:
-                    pix=image_rgb_rows(w,h,step,kind,data)
+                    if self.compressed:
+                        if "jpeg" not in kind.lower() or not data.startswith(b"\xff\xd8"):
+                            raise ValueError("expect JPEG from native trackhist compressed transport")
+                        pix=data
+                        in_args=["-f","image2pipe","-c:v","mjpeg","-r","30","-i","-"]
+                    else:
+                        pix=image_rgb_rows(w,h,step,kind,data)
+                        in_args=["-f","rawvideo","-pix_fmt","rgb24","-s",f"{w}x{h}","-r","30","-i","-"]
                     if self.proc is None:
                         self.shape=w,h
-                        self.proc=subprocess.Popen(["ffmpeg","-v","error","-f","rawvideo",
-                            "-pix_fmt","rgb24","-s",f"{w}x{h}","-r","30","-i","-","-an","-c:v","libx264",
+                        self.proc=subprocess.Popen(["ffmpeg","-v","error",*in_args,"-an","-c:v","libx264",
                             "-preset","ultrafast","-threads","2","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart",
                             *(["-vf",f"scale={self.target_width}:-2"] if self.target_width else []),
                             str(self.root/(self.prefix+"_log.mp4"))],stdin=subprocess.PIPE,start_new_session=True)
@@ -295,7 +303,7 @@ class Recorder(ExpNode):
         root=Path(self.p("output",""))
         self.files=[]
         self.video=Video(root) if self.p("video",True) else None
-        self.tracks=Video(root,"SQRTVINS_TrackHist",960) if self.p("track_video",False) else None
+        self.tracks=Video(root,"SQRTVINS_TrackHist",960,compressed=True) if self.p("track_video",False) else None
         self.status=""
         self.listen(String,"control/status",lambda m:setattr(self,"status",m.data))
         def out(filename,header):
@@ -325,7 +333,7 @@ class Recorder(ExpNode):
         if self.video:
             self.listen(Image,"sensors/rgb/image",self.video.add,SENSOR_QOS)
         if self.tracks:
-            self.listen(Image,"/ov_srvins/trackhist",self.tracks.add,SENSOR_QOS)
+            self.listen(CompressedImage,"/ov_srvins/trackhist/compressed",self.tracks.add,SENSOR_QOS)
 
     def destroy_node(self):
         for f in self.files: f.close()

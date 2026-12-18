@@ -8,7 +8,7 @@ import rclpy
 from rclpy.qos import qos_profile_sensor_data
 from geometry_msgs.msg import PoseWithCovarianceStamped, Vector3Stamped, Twist
 from nav_msgs.msg import Odometry
-from sensor_msgs.msg import Imu, Image, JointState
+from sensor_msgs.msg import CompressedImage, Imu, Image, JointState
 from std_msgs.msg import String
 from rosgraph_msgs.msg import Clock
 from sirius_gazebo_experiment.logic import stereo_pair_metrics
@@ -76,7 +76,7 @@ def main():
         ("left",Image,pre+"sensors/nav_left/image"),("right",Image,pre+"sensors/nav_right/image"),
         ("rgb",Image,pre+"sensors/rgb/image"),("ground",Odometry,pre+"diagnostic/ground_truth"),
         ("joints",JointState,pre+"diagnostic/joints"),("slip",Vector3Stamped,pre+"control/slip_stub"),
-        *([("trackhist",Image,"/ov_srvins/trackhist")] if a.profile=="long" else []),
+        *([("trackhist",CompressedImage,"/ov_srvins/trackhist/compressed")] if a.profile=="long" else []),
         ("control",JointState,pre+"control/wheels"),
         *[(f"uart{uart}",JointState,pre+f"motors/controller_{i}/uart{uart}_preview")
           for i,uart in enumerate((0,2,3),start=1)],
