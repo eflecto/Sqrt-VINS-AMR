@@ -19,7 +19,7 @@ Visualization Manager:
     - Class: rviz_default_plugins/MarkerArray
       Enabled: true
       Name: Planned / VIO / diagnostic truth
-      Marker Topic:
+      Topic:
         Depth: 10
         Durability Policy: Volatile
         History Policy: Keep Last
