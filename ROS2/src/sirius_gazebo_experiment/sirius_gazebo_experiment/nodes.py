@@ -1,6 +1,9 @@
 """Simulation-only driver, NAV preprocessing, control nodes and distinct logs."""
+import collections
 import csv
+import json
 import math
+import os
 from pathlib import Path
 import queue
 import subprocess
@@ -117,6 +120,7 @@ class Controller(ExpNode):
         super().__init__("Control_calc_and_send")
         self.stadium=self.p("stadium",False)
         self.corridor=self.p("corridor_network",False)
+        self.envelope_history=collections.deque(maxlen=10)
         route_file=self.p("path_csv","")
         ctl=control_settings(self.p("control_csv",""))
         if self.corridor:
@@ -188,7 +192,23 @@ class Controller(ExpNode):
             else:
                 x,y,z,heading=relative_to_start(xyz,yaw,*self.anchor)
                 path_error=self.route.nearest(x,y)[3] if (self.stadium or self.corridor) else route_distance(x,y,self.route.points)
+                if self.corridor:
+                    sim_ns=self.now()
+                    self.envelope_history.append(dict(sim_ns=sim_ns, propagated_pose_ns=self.pose[0],
+                        visual_ns=self.correction[0], x_m=x, y_m=y, z_relative_m=z,
+                        estimated_cross_track_m=path_error, tilt_rad=tilt,
+                        propagated_age_sim_ms=(sim_ns-self.pose[0])/1e6,
+                        visual_age_sim_ms=(sim_ns-self.correction[0])/1e6,
+                        propagated_age_wall_ms=(time.monotonic()-self.pose[1])*1e3,
+                        visual_age_wall_ms=(time.monotonic()-self.correction[1])*1e3))
                 if path_error>.65 or abs(z)>.20 or tilt>.35:
+                    if self.corridor:
+                        self.get_logger().warning("envelope_stop "+json.dumps(dict(
+                            limits=dict(max_cross_track_m=.65,max_abs_relative_z_m=.20,max_tilt_rad=.35,
+                                        max_freshness_seconds=self.age),
+                            crossed=[name for name,on in (("cross_track",path_error>.65),("relative_z",abs(z)>.20),
+                                        ("tilt",tilt>.35)) if on],
+                            actual_propagated_history=list(self.envelope_history))))
                     self.latched="estimate_outside_route_envelope"
                     c=Command(status=self.latched)
                 else:
@@ -322,6 +342,11 @@ class Recorder(ExpNode):
         root=Path(self.p("output",""))
         self.files=[]
         period=self.p("video_sample_period_s",0.)
+        media_override=os.environ.get("SIRIUS_CORRIDOR_MEDIA_PERIOD")
+        if media_override and (root/"profile.txt").read_text().strip()=="corridor_endurance":
+            period=float(media_override)
+            if not math.isfinite(period) or not .30<=period<=4.8:
+                raise ValueError("invalid long corridor recording interval")
         self.video=Video(root,period=period) if self.p("video",True) else None
         self.tracks=Video(root,"SQRTVINS_TrackHist",960,compressed=True,period=period) if self.p("track_video",False) else None
         log_period=round(self.p("csv_sample_period_s",0.)*1e9)

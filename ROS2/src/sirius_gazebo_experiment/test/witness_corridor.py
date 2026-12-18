@@ -24,7 +24,7 @@ class CorridorWitness(diag.DiagnosticWitness):
         prev=self.distance
         super().ground(msg)
         if not self.latest_truth:return
-        _,x,y=self.latest_truth
+        _,x,y,_=self.latest_truth
         advance=self.distance-prev
         s,h,k,cross,signed=self.route.nearest(x,y)
         if advance>0:
