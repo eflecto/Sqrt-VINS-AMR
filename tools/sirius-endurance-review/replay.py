@@ -66,7 +66,11 @@ class Replay(Node):
         self.rgb=self.create_publisher(Image,"/sirius_endurance_replay/rgb",10)
         self.shapes=self.create_publisher(MarkerArray,"/sirius_endurance_replay/model",10)
         self.wheels={}  # archive contains chassis poses, not per-wheel joint angles
-        self.plan=stadium()
+        plan_csv=args.archive/"corridor_plan.csv"
+        self.plan=[(float(r["x_m"]),float(r["y_m"]),.03) for r in read(plan_csv)] if plan_csv.exists() else stadium()
+        map_json=args.archive/"corridor_map.json"
+        self.walls=json.loads(map_json.read_text())["wall_rectangles"] if map_json.is_file() else []
+        self.frame_number=0
         self.want=args.result
         self.follow=None
         a,b=[read(args.archive/n) for n in ("SQRTVINS_pose.csv","Gazebo_ground_truth.csv")]
@@ -93,7 +97,7 @@ class Replay(Node):
         j=max(0,bisect.bisect_right(self.bt,stamp)-1)
         x,y,_,angle=self.a[i]
         if self.follow is None:self.follow=x,y
-        self.follow=tuple(old+.42*(value-old) for old,value in zip(self.follow,(x,y)))
+        self.follow=tuple(old+(.70 if self.walls else .42)*(value-old) for old,value in zip(self.follow,(x,y)))
         def tf(child,a,b,c,q):
             m=TransformStamped()
             m.header.frame_id,m.header.stamp,m.child_frame_id="route",ros,child
@@ -105,8 +109,14 @@ class Replay(Node):
         # Last part of each real track remains distinguishable after many laps.
         vp=[(x,y,.10) for x,y,_,_ in self.a[max(0,i-290):i+1:3]]+[(x,y,.10)]
         gp=[(x,y,.07) for x,y,_,_ in self.b[max(0,j-290):j+1:3]]
-        ms=[self.trail(1,self.plan,ros,(.43,.64,.99,1.),.04),self.trail(2,gp,ros,(.97,.66,.27,1.),.04),
-                 self.trail(3,vp,ros,(.33,.91,.76,1.),.04)]
+        ms=[self.trail(2,gp,ros,(.97,.66,.27,1.),.04),self.trail(3,vp,ros,(.33,.91,.76,1.),.04)]
+        if self.frame_number%37==0:
+            from visualization_msgs.msg import Marker
+            ms.append(self.trail(1,self.plan,ros,(.43,.64,.99,1.),.045))
+            for k,(a,b,c,d) in enumerate(self.walls):
+                shade=(.30,.44,.52,.38)
+                ms.append(self.marker(900+k,Marker.CUBE,ros,shade,(c-a,d-b,1.82),((a+c)*.5,(b+d)*.5,.91)))
+        self.frame_number+=1
         ms+=self.robot(x,y,angle,ros)
         ms.append(self.text(5,f"REPLAY/LOGS/{self.want}",ros,(x,y,1.05),.12,(.90,.96,1.,1.)))
         ms.append(self.text(6,f"~{self.cum[j]:.0f}m/{stamp/1e9:.1f}s",ros,(x,y,.84),.105,(.79,.93,.85,1.)))

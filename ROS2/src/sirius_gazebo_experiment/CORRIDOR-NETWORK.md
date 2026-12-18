@@ -9,3 +9,11 @@ source ROS2/install/setup.bash
 ros2 launch sirius_gazebo_experiment sirius_gazebo.launch.py pose_source:=sqrtvins profile:=corridor_probe
 ```
 Install scipy for this profile (on Ubuntu: python3-scipy). This changes only route search, not VIO. The CI also installs official Jazzy / Gazebo Harmonic packages and builds the pinned estimator from source.
+
+## Gazebo-only contact-stop profiles
+
+- `corridor_contact_fixture` adds a marked physical test wall and one wheel-contact probe to prove that floor contacts do not stop the test. The test fixture is absent from the main course.
+- `corridor_contact_probe` and `corridor_contact_endurance` react to actual Gazebo contact messages for a Sirius collision and one of the corridor wall collisions. Normal floor contacts are filtered. A valid geometric estimate outside the prior envelope is logged but is not a terminal event of these particular simulation profiles.
+- A stale, absent, or invalid propagation/correction never sends blind movement: the controller requests zero until the inputs are valid again. No mode here can address a physical UART or accepts ground-truth pose for control.
+- The 2-km acceptance witness checks 79 fixed ordered checkpoints at 25 m spacing covering all nine regions. Path integrated from physical Gazebo poses, projected progress, ordered checkpoints, and final collision state are independently recorded. Pose quality and video-debug throughputs are separate, not a navigation substitute.
+- RGB and native estimator tracking are archived as sampled original frames, with exact source timestamps. The optional third view is genuine RViz playback of this same archive, labelled REPLAY, with actual VIO body pose, camera record, and truth diagnostic trace only.

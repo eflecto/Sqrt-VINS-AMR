@@ -1,0 +1,116 @@
+name: Sirius continuous 2 km Gazebo physical-contact-only run
+on:
+  push:
+    branches: ['experiment/sirius-corridor-network']
+    paths:
+      - '.github/workflows/sirius-corridor-2km.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: sirius-continuous-two-kilometres-corridor
+  cancel-in-progress: false
+jobs:
+  endurance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      LP_NUM_THREADS: '2'
+      SIRIUS_CORRIDOR_MEDIA_PERIOD: '1.4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: '50345903530'
+          github-token: ${{ github.token }}
+          name: sirius-corridor-contact-and-probe-evidence
+          path: /tmp/qualified-corridor
+      - name: Verify the physical speed, three sectors, the turn and 2-km resource margin
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          path=next(Path("/tmp/qualified-corridor").rglob("sirius-corridor-probe.check.json"))
+          p=json.loads(path.read_text())
+          f=json.loads(next(Path("/tmp/qualified-corridor").rglob("sirius-contact-fixture.check.json")).read_text())
+          assert f["fixture_pass"] and f["floor_contacts_ignored"]>=2 and f["terminal_cause"]=="physical_wall_contact"
+          assert p["terminal_cause"]=="target_distance" and p["wall_event"] is None
+          minutes=p["estimated_7km_wall_h"]*2/7*60
+          print("Expected 2km minutes:", minutes)
+          assert p["medium_acceptance_or_7km_passed"] and not p["failures"]
+          assert p["cumulative_ground_truth_m"]>=185 and p["unique_route_bins_of_10m"]>=16
+          assert sum(v>=15 for v in p["ground_truth_sector_distance_m"].values())>=3
+          assert .83<=p["peak_straight_physics_m_s"]<=.92 and p["curvature_samples"]>=25
+          assert p["peak_curved_physics_m_s"]<=.73 and p["peak_command_wheel_rad_s"]<=12.000001
+          assert minutes<=127
+          PY
+      - name: Install the official Jazzy/Harmonic pairing
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-scipy git ffmpeg xvfb xauth ccache python3-colcon-common-extensions \
+            libegl1-mesa-dev libgl1-mesa-dri mesa-utils \
+            ros-jazzy-ros-gz ros-jazzy-rosbag2-storage-default-plugins ros-jazzy-compressed-image-transport
+      - uses: actions/cache/restore@v4
+        with:
+          path: /tmp/sirius-vins-ccache
+          key: sirius-jazzy-ccache-v1-${{ github.run_id }}
+          restore-keys: sirius-jazzy-ccache-v1-
+      - name: Build the sensor-driven estimator from pinned upstream
+        run: |
+          apt-get install -y --no-install-recommends libboost-all-dev libeigen3-dev libopencv-dev \
+            libatlas-base-dev libsuitesparse-dev ros-jazzy-cv-bridge ros-jazzy-image-transport \
+            ros-jazzy-tf2-geometry-msgs ros-jazzy-tf2-ros ros-jazzy-message-filters
+          mkdir -p /tmp/sqrtvins_ws/src/sqrtVINS
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS init
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS remote add origin https://github.com/rpng/sqrtVINS
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS fetch --depth 1 origin 30fafc89d89cfb896d06fdaa68fbda8545e02e9f
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS checkout --detach FETCH_HEAD
+          python3 ROS2/src/sirius_gazebo_experiment/tools/prepare_sqrtvins_jazzy.py /tmp/sqrtvins_ws/src/sqrtVINS
+          source /opt/ros/jazzy/setup.bash
+          cd /tmp/sqrtvins_ws
+          export CCACHE_DIR=/tmp/sirius-vins-ccache CCACHE_MAXSIZE=750M
+          colcon build --packages-up-to ov_srvins --executor sequential \
+            --cmake-args -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: /tmp/sirius-vins-ccache
+          key: sirius-jazzy-ccache-v1-${{ github.run_id }}
+      - name: Build the same ROS 2 Gazebo workspace
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source /tmp/sqrtvins_ws/install/setup.bash
+          (cd ROS2 && colcon build --symlink-install --packages-up-to sirius_gazebo_experiment)
+      - name: Drive the actual uncorrected ROS 2 and Gazebo robot 2 km in one process
+        run: bash ROS2/src/sirius_gazebo_experiment/test/run_contact_corridor.sh corridor_contact_endurance /tmp/sirius-corridor-2km 2000 8400
+      - name: Verify distance, true multi-sector coverage and summarize nonblocking yaw drift
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          p=json.load(open("/tmp/sirius-corridor-2km.check.json"))
+          print(json.dumps({k:p[k] for k in ("cumulative_ground_truth_m","ground_truth_sector_distance_m",
+            "unique_route_bins_of_10m","peak_straight_physics_m_s","peak_curved_physics_m_s",
+            "max_true_cross_track_m","yaw_rmse_deg","abort_condition","failures")},indent=2))
+          assert p["medium_acceptance_or_7km_passed"] and p["cumulative_ground_truth_m"]>=2000
+          assert p["terminal_cause"]=="target_distance" and p["wall_event"] is None
+          assert set(p["ground_truth_sector_distance_m"])=={"Entry","Mechanical","Panels","Warehouse",
+             "Assembly","Archive","Materials","Maintenance","Dock"}
+          assert min(p["ground_truth_sector_distance_m"].values())>=30
+          assert p["unique_route_bins_of_10m"]>=190 and p["ordered_map_pass"]
+          assert p["ordered_along_m"]>=1975 and p["ordered_checkpoints_total"]==79
+          print("Actual distance vs ordered route", p["cumulative_ground_truth_m"],p["ordered_along_m"])
+          print("Debug video publication, separate from navigation rates:",p["native_debug_hz"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sirius-broad-corridor-2km-contact-only-evidence
+          path: /tmp/sirius-corridor-2km*
