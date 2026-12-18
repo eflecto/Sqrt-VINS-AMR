@@ -1,0 +1,71 @@
+name: Sirius Pi 5 offline ROS and stop checks
+on:
+  push:
+    branches: ['experiment/sirius-pi5-deploy']
+    paths: ['ROS2/src/sirius_pi_deploy/**','.github/workflows/sirius-pi5-offline.yml']
+permissions:
+  contents: read
+jobs:
+  ros:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      ROS_AUTOMATIC_DISCOVERY_RANGE: LOCALHOST
+      ROS_DOMAIN_ID: '72'
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Jazzy packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-colcon-common-extensions python3-serial python3-pytest
+          uname -m
+      - name: Python and mock-network tests
+        run: |
+          p="$PWD/ROS2/src/sirius_pi_deploy"
+          cd "$p"
+          python3 -m unittest discover -s test -p 'test_*.py' -v
+          bash -n tools/sirius-hotspot.sh
+          python3 tools/test_hotspot.py -v
+      - name: Build as deployed
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          cd ROS2
+          colcon build --symlink-install --packages-up-to sirius_pi_deploy
+      - name: Real Jazzy preview with three decoded zero motion frames after stop
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source ROS2/install/setup.bash
+          export TOKEN='CI-only-test-token-000000000000000000000000000000'
+          umask 077
+          printf '%s\n' "$TOKEN" > /tmp/sirius-ci-token
+          ros2 launch sirius_pi_deploy pi.launch.py token_file:=/tmp/sirius-ci-token > /tmp/sirius-launch.log 2>&1 &
+          pid=$!
+          cleanup() { kill -INT "$pid" 2>/dev/null || true; wait "$pid" || true; cat /tmp/sirius-launch.log; }
+          trap cleanup EXIT
+          timeout 25 python3 ROS2/src/sirius_pi_deploy/test/ros_entry_smoke.py "$TOKEN"
+      - name: Physical launch without camera refuses before contacting a motor
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source ROS2/install/setup.bash
+          set +e
+          timeout 8 ros2 launch sirius_pi_deploy pi.launch.py mode:=lifted_bench > /tmp/sirius-blocked.log 2>&1
+          code=$?
+          set -e
+          test "$code" -ne 0
+          test "$code" -ne 124
+          grep 'lifted bench needs the real camera and VIO' /tmp/sirius-blocked.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sirius-pi-evidence-${{ matrix.runner }}
+          path: /tmp/sirius-*.log

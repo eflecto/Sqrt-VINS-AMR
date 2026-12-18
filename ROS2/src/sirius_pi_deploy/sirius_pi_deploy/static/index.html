@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Сириус · Пульт ровера</title><link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script></head>
+<body><main>
+<header><div><p class="kicker">СИРИУС / РОВЕР</p><h1>Пульт управления</h1></div><button id="estop" class="estop" type="button">СТОП</button></header>
+<div class="status" id="connection" role="status" data-tone="idle">Связь не проверена</div>
+<section class="telemetry" aria-label="Телеметрия">
+<div><span>Режим</span><strong id="mode">—</strong></div>
+<div><span>Навигация</span><strong id="nav">—</strong></div>
+<div><span>Команда Л / П</span><strong id="wheels">— / —</strong></div>
+</section>
+<p class="note" id="mode-note">Команды на экране не показывают фактическое движение.</p>
+<form id="token-form" autocomplete="off">
+<label for="token">Код оператора</label>
+<div class="token-row"><input type="password" id="token" maxlength="256" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit">Подключить</button></div>
+</form>
+<div class="actions"><button type="button" id="arm" class="accent" disabled>Разрешить</button><button type="button" id="reset" disabled>Снять блокировку</button></div>
+<p class="hint" id="feedback" role="status">Введите код и нажмите «Разрешить» при нейтральном стике.</p>
+<section class="drive" aria-labelledby="drive-label">
+<h2 id="drive-label">Джойстик</h2>
+<div class="pad" id="pad" tabindex="0" aria-label="Джойстик. Нажмите и держите палец. С клавиатуры удерживайте пробел и нажимайте стрелки." aria-describedby="drive-hint" aria-disabled="true">
+<span class="cross" aria-hidden="true"></span><span class="mark fwd" aria-hidden="true">▲</span><span class="mark rev" aria-hidden="true">▼</span><span class="mark left" aria-hidden="true">◀</span><span class="mark right" aria-hidden="true">▶</span><span class="knob" id="knob" aria-hidden="true"></span>
+</div>
+<p class="hint" id="drive-hint">Удерживайте палец для движения. Отпустите для остановки. Клавиатура: пробел + стрелки.</p>
+</section>
+<footer>«СТОП» на экране не заменяет физическую аварийную остановку. При потере связи отпускание стика проверяет контроллер.</footer>
+</main></body></html>

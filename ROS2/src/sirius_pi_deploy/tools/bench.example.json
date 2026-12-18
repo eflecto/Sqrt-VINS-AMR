@@ -1,0 +1,16 @@
+{
+  "firmware": "hoverboard4/VARIANT_USART/TANK_STEERING/FOC_CTRL/SPD_MODE",
+  "watchdog_ms": 0,
+  "checks": {
+    "wheels_clear": false,
+    "physical_cutoff_ready": false,
+    "firmware_timeout_measured": false,
+    "roles_signs_levels_verified": false,
+    "single_uart_owner": false
+  },
+  "wiring": [
+    {"channel":"uart0", "axle":"unknown", "port":"VERIFY", "left_sign":0, "right_sign":0},
+    {"channel":"uart2", "axle":"unknown", "port":"VERIFY", "left_sign":0, "right_sign":0},
+    {"channel":"uart3", "axle":"unknown", "port":"VERIFY", "left_sign":0, "right_sign":0}
+  ]
+}
