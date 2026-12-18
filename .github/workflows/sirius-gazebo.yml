@@ -69,9 +69,17 @@ jobs:
           source ROS2/install/setup.bash
           python3 -m unittest discover -s ROS2/src/sirius_gazebo_experiment/test -p 'test_config.py' -v
           bash ROS2/src/sirius_gazebo_experiment/test/run_gazebo_smoke.sh ${{ matrix.source }} /tmp/sirius-smoke
+      - name: Cut one stereo stream after the positive VIO pass
+        if: matrix.source == 'sqrtvins'
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source /tmp/sqrtvins_ws/install/setup.bash
+          source ROS2/install/setup.bash
+          bash ROS2/src/sirius_gazebo_experiment/test/run_stereo_fault.sh /tmp/sirius-stereo-fault
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: sirius-${{ matrix.source }}-evidence
           path: |
             /tmp/sirius-smoke*
+            /tmp/sirius-stereo-fault*

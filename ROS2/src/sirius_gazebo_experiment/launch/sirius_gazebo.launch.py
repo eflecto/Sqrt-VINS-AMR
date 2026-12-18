@@ -1,6 +1,7 @@
 """Sirius on Gazebo Harmonic. Production UART and robot bringup are not used."""
 from datetime import datetime, timezone
 from pathlib import Path
+import math
 from uuid import uuid4
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
@@ -36,6 +37,9 @@ def build(context):
     if mode not in ("sqrtvins","truth_smoke"):
         raise ValueError("choose sqrtvins or explicit truth_smoke")
     vio=mode=="sqrtvins"
+    cut=float(a("fault_drop_right_after_s"))
+    if not math.isfinite(cut) or cut<0 or (cut>0 and (not vio or cut<7)):
+        raise ValueError("fault injection is VIO-only and requires >=7 simulation seconds")
     share=Path(get_package_share_directory(PKG))
     config=share/"config"
     path=a("path_csv") or str(config/"path.csv")
@@ -79,9 +83,13 @@ def build(context):
     if vio:
         calib=Path(a("vio_config")).expanduser() if a("vio_config") else config/"vio"/"estimator_config.yaml"
         if not calib.is_file(): raise ValueError("vio_config does not exist")
+        remaps=[]
+        if cut:
+            actions += [node("stereo_fault_gate",{"until_s":cut})]
+            remaps=[(f"/{NS}/sensors/nav_right/image",f"/{NS}/fault/nav_right/image")]
         actions += [Node(package="ov_srvins",executable="run_subscribe_msckf",namespace="ov_srvins",
             parameters=[base,{"verbosity":"INFO","config_path":str(calib.absolute()),"use_stereo":True,
-                              "max_cameras":2,"save_total_state":False}],output="screen")]
+                              "max_cameras":2,"save_total_state":False}],remappings=remaps,output="screen")]
     if yes("record_bag"):
         topics=[r for _,r in maps if "camera_info" in r or "/sensors" in r or r=="/clock"]
         topics.extend(["/"+NS+"/"+q for q in ["nav/imu_filtered","diagnostic/ground_truth","control/wheels",
@@ -95,5 +103,5 @@ def build(context):
 
 def generate_launch_description():
     defaults={"pose_source":"sqrtvins","gui":"false","rgb_video":"true","record_bag":"false",
-              "output":"","path_csv":"","control_csv":"","observer_csv":"","vio_config":""}
+              "fault_drop_right_after_s":"0","output":"","path_csv":"","control_csv":"","observer_csv":"","vio_config":""}
     return LaunchDescription([*[Arg(k,default_value=v) for k,v in defaults.items()],OpaqueFunction(function=build)])

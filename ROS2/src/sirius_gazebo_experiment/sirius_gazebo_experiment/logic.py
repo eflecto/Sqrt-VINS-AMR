@@ -81,3 +81,21 @@ def stereo_pair_metrics(left, right, tolerance_ns=2_000_000):
     return {"pairs":n,"pair_hz":hz,"pair_fraction":n/max(1,len(a),len(b)),
             "max_skew_ms":max((p[1] for p in matches),default=0)/1e6 if n else None,
             "tolerance_ms":tolerance_ns/1e6}
+
+
+def relative_to_start(xyz,yaw,origin,heading):
+    """SE(2) alignment of VIO's arbitrary yaw/translation; preserve vertical delta."""
+    dx,dy,dz=(a-b for a,b in zip(xyz,origin))
+    c,s=math.cos(heading),math.sin(heading)
+    dyaw=yaw-heading
+    return (c*dx+s*dy,-s*dx+c*dy,dz,math.atan2(math.sin(dyaw),math.cos(dyaw)))
+
+
+def route_distance(x,y,points):
+    return min(segment_distance(x,y,*a[:2],*b[:2]) for a,b in zip(points,points[1:]))
+
+
+def segment_distance(x,y,ax,ay,bx,by):
+    dx,dy=bx-ax,by-ay
+    t=max(0.,min(1.,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)))
+    return math.hypot(x-ax-t*dx,y-ay-t*dy)

@@ -17,7 +17,8 @@ from sensor_msgs.msg import Image, Imu, JointState
 from std_msgs.msg import String
 
 from sirius_control_experiment.model import Command, Route, normalized
-from .logic import bridge_twist, control_settings, image_rgb_rows, observer_settings, sample_dt
+from .logic import (bridge_twist, control_settings, image_rgb_rows, observer_settings,
+                    relative_to_start, route_distance, sample_dt)
 
 
 def stamp(h):
@@ -119,7 +120,8 @@ class Controller(ExpNode):
         _,self.age,_=observer_settings(self.p("observer_csv",""))
         self.vio=self.p("vio",True)
         self.arm_after=self.p("arm_after_sim_s",5.)
-        self.pose=self.slip=self.correction=None
+        self.pose=self.slip=self.correction=self.anchor=None
+        self.latched=None
         self.frame,self.child=("global","imu") if self.vio else ("world","base_link")
         self.listen(Odometry,"nav/selected",self.read_pose,SENSOR_QOS)
         self.listen(Vector3Stamped,"control/slip_stub",self.read_slip)
@@ -136,7 +138,8 @@ class Controller(ExpNode):
             if (msg.header.frame_id,msg.child_frame_id)!=(self.frame,self.child) or not all(map(math.isfinite,vec(p))):
                 raise ValueError("unexpected pose")
             yaw=math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))
-            self.pose=self.cache(msg,(p.x,p.y,yaw))
+            tilt=math.acos(max(-1.,min(1.,1-2*(x*x+y*y))))
+            self.pose=self.cache(msg,(vec(p),yaw,tilt))
         except ValueError:
             self.pose=None
 
@@ -148,20 +151,34 @@ class Controller(ExpNode):
         pose=msg.pose.pose
         q=pose.orientation
         try:
-            normalized((q.x,q.y,q.z,q.w))
+            x,y,z,w=normalized((q.x,q.y,q.z,q.w))
             if msg.header.frame_id!="global" or not all(map(math.isfinite,vec(pose.position))):
                 raise ValueError("invalid camera correction")
             self.correction=self.cache(msg,True)
+            if self.anchor is None and self.fresh(self.correction,self.age):
+                heading=math.atan2(2*(w*z+x*y),1-2*(y*y+z*z))
+                self.anchor=(vec(pose.position),heading)
+                self.get_logger().info(f"VIO route start-frame anchored at estimated yaw {math.degrees(heading):.2f} deg")
         except ValueError:
             self.correction=None
 
     def tick(self):
         c=Command(status="waiting")
-        if self.now()>self.arm_after*1e9 and self.fresh(self.pose,self.age) and self.fresh(self.slip,self.age):
-            if not self.vio or self.fresh(self.correction,self.age):
-                c=self.route.command(self.pose[2],self.slip[2])
-            else:
+        if self.latched:
+            c=Command(status=self.latched)
+        elif self.now()>self.arm_after*1e9 and self.fresh(self.pose,self.age) and self.fresh(self.slip,self.age):
+            xyz,yaw,tilt=self.pose[2]
+            if not self.vio:
+                c=self.route.command((*xyz[:2],yaw),self.slip[2])
+            elif self.anchor is None or not self.fresh(self.correction,self.age):
                 c=Command(status="no_fresh_visual_correction")
+            else:
+                x,y,z,heading=relative_to_start(xyz,yaw,*self.anchor)
+                if route_distance(x,y,self.route.points)>.65 or abs(z)>.20 or tilt>.35:
+                    self.latched="estimate_outside_route_envelope"
+                    c=Command(status=self.latched)
+                else:
+                    c=self.route.command((x,y,heading),self.slip[2])
         self.out.publish(self.wheel_state((c.left,c.right)))
         self.note.publish(String(data=c.status))
 
@@ -301,6 +318,21 @@ class Recorder(ExpNode):
         return super().destroy_node()
 
 
+class StereoFaultGate(ExpNode):
+    """Deliberate test-only loss of right images at the estimator ingress."""
+    def __init__(self):
+        super().__init__("stereo_fault_gate")
+        self.until_ns=round(float(self.p("until_s",0.))*1e9)
+        if self.until_ns <= 0:
+            raise ValueError("positive fault trigger required")
+        self.out=self.create_publisher(Image,"fault/nav_right/image",10)
+        self.listen(Image,"sensors/nav_right/image",self.forward,SENSOR_QOS)
+
+    def forward(self,msg):
+        if stamp(msg.header)<self.until_ns:
+            self.out.publish(msg)
+
+
 def spin(cls):
     rclpy.init()
     node=None
@@ -319,3 +351,5 @@ def observer(): spin(Observer)
 def controller(): spin(Controller)
 def gazebo_drive(): spin(GazeboDrive)
 def record_run(): spin(Recorder)
+
+def stereo_fault_gate(): spin(StereoFaultGate)

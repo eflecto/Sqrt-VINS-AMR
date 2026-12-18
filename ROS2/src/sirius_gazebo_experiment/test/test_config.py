@@ -50,3 +50,10 @@ class Checks(unittest.TestCase):
         partial=stereo_pair_metrics([100*ms,133*ms,166*ms],[101*ms,137*ms,168*ms])
         self.assertEqual(partial['pairs'],2)
         self.assertAlmostEqual(partial["pair_fraction"],2/3)
+
+    def test_start_frame_arbitrary_yaw(self):
+        from sirius_gazebo_experiment.logic import relative_to_start, route_distance
+        a=relative_to_start((4.,9.,.02),math.pi-.1,(5.,9.,.02),-math.pi)
+        for x,y in zip(a,(1.,0.,0.,-.1)):
+            self.assertAlmostEqual(x,y)
+        self.assertAlmostEqual(route_distance(2.,.12,[(0.,0.),(3.,0.)]),.12)
