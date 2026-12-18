@@ -63,13 +63,15 @@ jobs:
           source /tmp/sqrtvins_ws/install/setup.bash
           (cd ROS2 && colcon build --symlink-install --packages-up-to sirius_gazebo_experiment)
       - name: Exercise actual wheel-floor contact without a stop and an actual fixture wall contact with zero wheels
-        run: bash ROS2/src/sirius_gazebo_experiment/test/run_contact_corridor.sh corridor_contact_fixture /tmp/sirius-contact-fixture 5 75
+        id: fixture
+        run: bash ROS2/src/sirius_gazebo_experiment/test/run_contact_corridor.sh corridor_contact_fixture /tmp/sirius-contact-fixture 12 95
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: sirius-gazebo-contact-fixture-first-evidence
           path: /tmp/sirius-contact-fixture*
       - name: Drive 185 actual metres in the textured broad corridor without latching estimator envelope flags
+        if: ${{ !cancelled() && steps.fixture.outcome != 'skipped' }}
         run: bash ROS2/src/sirius_gazebo_experiment/test/run_contact_corridor.sh corridor_contact_probe /tmp/sirius-corridor-probe 185 820
       - name: Verify three visited sectors, first physical turn, pace and independent camera/IMU checks
         run: |

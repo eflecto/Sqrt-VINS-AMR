@@ -45,10 +45,25 @@ def install(world_file,fixture=False):
     if fixture:
         w=ET.SubElement(world,"model",{"name":"wall_district_stop_fixture"})
         sub(w,"static","true")
-        sub(w,"pose","2.70 .06 0 0 0 0")
+        sub(w,"pose","9.50 .06 0 0 0 0")
         link=ET.SubElement(w,"link",{"name":"fixture"})
         shape(link,"visual","orange_smoke_wall",(0,0,.6,0,0,0),(.22,4.4,1.2),(.8,.32,.16))
         shape(link,"collision","wall_mass",(0,0,.6,0,0,0),(.22,4.4,1.2))
+        shades=[(.82,.83,.74),(.15,.20,.25),(.24,.55,.35),(.18,.42,.64)]
+        # Provide true geometric feature marks, including at camera height
+        # when the front of the rover is about to touch the fixture.
+        for i in range(14):
+            for j in range(4):
+                y=-1.95+.30*i+.031*((i+j)%3)
+                z=.12+.27*j
+                shade=shades[(i*7+j*3+i*j)%len(shades)]
+                shape(link,"visual",f"fixture_tile_{i}_{j}",(-.112,y,z,0,0,0),(.006,.19,.16),shade)
+        for i in range(14):
+            for j in range(12):
+                y=-.16+.026*i
+                z=.11+.027*j
+                shade=shades[(i*7+j*3+i*j)%len(shades)]
+                shape(link,"visual",f"fixture_near_{i}_{j}",(-.116,y,z,0,0,0),(.005,.017,.017),shade)
         # One wheel is monitored only in the fixture smoke to exercise the ignore
         # path against real contacts. It is not included in the main DDS traffic.
         wheel=world.find("./model[@name='sirius']/link[@name='left_middle_wheel']")
