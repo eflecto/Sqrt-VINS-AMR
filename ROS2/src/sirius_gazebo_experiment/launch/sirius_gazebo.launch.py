@@ -9,6 +9,7 @@ from launch.actions import DeclareLaunchArgument as Arg, ExecuteProcess, OpaqueF
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from sirius_gazebo_experiment.logic import control_settings, observer_settings
+from sirius_gazebo_experiment.long_demo import write_course, write_world
 
 PKG="sirius_gazebo_experiment"
 NS="sirius_gz"
@@ -42,10 +43,16 @@ def build(context):
         raise ValueError("fault injection is VIO-only and requires >=7 simulation seconds")
     share=Path(get_package_share_directory(PKG))
     config=share/"config"
-    path=a("path_csv") or str(config/"path.csv")
-    control=a("control_csv") or str(config/"ControlParams.csv")
+    profile=a("profile")
+    if profile not in ("short","long"):
+        raise ValueError("profile must be short or long")
+    long=profile=="long"
+    if long and not vio:
+        raise ValueError("long demo must use real Gazebo stereo/IMU-driven sqrtvins")
+    path=a("path_csv") or ("" if long else str(config/"path.csv"))
+    control=a("control_csv") or str(config/("LongControlParams.csv" if long else "ControlParams.csv"))
     observer=a("observer_csv") or str(config/"ObserverParams.csv")
-    if not Path(path).is_file():
+    if path and not Path(path).is_file():
         raise ValueError("path_csv does not exist")
     if vio:
         get_package_share_directory("ov_srvins")  # abort, no silent truth fallback
@@ -57,6 +64,15 @@ def build(context):
         "sirius-gz-"+datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")+"-"+uuid4().hex[:8])
     root.mkdir(parents=True,exist_ok=False)
     (root/"pose_source.txt").write_text(mode+"\n",encoding="utf-8")
+    (root/"profile.txt").write_text(profile+"\n",encoding="utf-8")
+    world=share/"worlds"/"sirius_lab.sdf"
+    if long:
+        if not path:
+            path=str(root/"path.csv")
+            write_course(Path(path))
+        generated=root/"sirius_long_lab.sdf"
+        write_world(world,generated)
+        world=generated
     base={"use_sim_time":True}
     selected="/ov_srvins/odomimu" if vio else f"/{NS}/diagnostic/ground_truth"
     local_remaps=[("nav/selected",selected),("nav/vio_correction","/ov_srvins/poseimu")]
@@ -71,14 +87,14 @@ def build(context):
         SetEnvironmentVariable("GZ_PARTITION","sirius_"+uuid4().hex),
         SetEnvironmentVariable("GZ_IP","127.0.0.1"),
         LogInfo(msg=f"POSE SOURCE: {mode}; log directory: {root}. No physical ports."),
-        ExecuteProcess(cmd=gz+[str(share/"worlds"/"sirius_lab.sdf")],output="screen"),
+        ExecuteProcess(cmd=gz+[str(world)],output="screen"),
         Node(package="ros_gz_bridge",executable="parameter_bridge",arguments=args,remappings=maps,
              parameters=[base],output="screen"),
         node("filter_imu",{"observer_csv":observer}),
         node("observer",params,local_remaps),
-        node("controller",{**params,"path_csv":path,"vio":vio},local_remaps),
+        node("controller",{**params,"path_csv":path,"vio":vio,"wheel_slew_rad_s2":24. if long else 0.},local_remaps),
         node("gazebo_drive",params),
-        node("record_run",{"output":str(root),"vio":vio,"video":yes("rgb_video")},local_remaps),
+        node("record_run",{"output":str(root),"vio":vio,"video":yes("rgb_video"),"track_video":long and yes("track_video")},local_remaps),
     ]
     if vio:
         calib=Path(a("vio_config")).expanduser() if a("vio_config") else config/"vio"/"estimator_config.yaml"
@@ -102,6 +118,6 @@ def build(context):
 
 
 def generate_launch_description():
-    defaults={"pose_source":"sqrtvins","gui":"false","rgb_video":"true","record_bag":"false",
+    defaults={"pose_source":"sqrtvins","profile":"short","gui":"false","rgb_video":"true","track_video":"true","record_bag":"false",
               "fault_drop_right_after_s":"0","output":"","path_csv":"","control_csv":"","observer_csv":"","vio_config":""}
     return LaunchDescription([*[Arg(k,default_value=v) for k,v in defaults.items()],OpaqueFunction(function=build)])

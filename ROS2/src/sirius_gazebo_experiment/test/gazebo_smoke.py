@@ -24,6 +24,7 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--source",choices=["sqrtvins","truth_smoke"],required=True)
     ap.add_argument("--timeout",type=float,default=210.)
+    ap.add_argument("--profile",choices=["short","long"],default="short")
     a=ap.parse_args()
     rclpy.init()
     n=rclpy.create_node("gazebo_acceptance")
@@ -37,6 +38,7 @@ def main():
     observed_clock=0
     first_clock=last_clock_wall=first_clock_wall=None
     stop_clock=None
+    wheel_journal=[]
     marker=0.
     pre="/sirius_gz/"
     def observe(key,m):
@@ -46,6 +48,7 @@ def main():
             if key!="slip":
                 assert list(m.name)==["left","right"] and all(abs(v)<=12.000001 for v in m.velocity)
                 if any(abs(v)>1e-5 for v in m.velocity): movement.add(key)
+                if key=="control": wheel_journal.append((stamps[key][-1]/1e9,*m.velocity))
             else:
                 assert (m.vector.x,m.vector.y,m.vector.z)==(0.,0.,0.)
                 assert m.header.frame_id=="zero_stub"
@@ -73,6 +76,7 @@ def main():
         ("left",Image,pre+"sensors/nav_left/image"),("right",Image,pre+"sensors/nav_right/image"),
         ("rgb",Image,pre+"sensors/rgb/image"),("ground",Odometry,pre+"diagnostic/ground_truth"),
         ("joints",JointState,pre+"diagnostic/joints"),("slip",Vector3Stamped,pre+"control/slip_stub"),
+        *([("trackhist",Image,"/ov_srvins/trackhist")] if a.profile=="long" else []),
         ("control",JointState,pre+"control/wheels"),
         *[(f"uart{uart}",JointState,pre+f"motors/controller_{i}/uart{uart}_preview")
           for i,uart in enumerate((0,2,3),start=1)],
@@ -98,7 +102,15 @@ def main():
         stereo=stereo_pair_metrics(stamps["left"],stamps["right"])
         wall_span=last_clock_wall-first_clock_wall if first_clock_wall is not None else 0.
         sim_span=(observed_clock-first_clock)/1e9 if first_clock is not None else 0.
-        result={"source":a.source,"clock_s":observed_clock/1e9,"displacement_m":marker,
+        goal=(9.,.08) if a.profile=="long" else (3.,0.)
+        err=math.dist(gt[-1][:2],goal) if gt else None
+        moving=[.04*(l+r) for _,l,r in wheel_journal if abs(l)+abs(r)>1e-8]
+        derivatives=[(b[i]-a[i])/(b[0]-a[0]) for a,b in zip(wheel_journal,wheel_journal[1:])
+            for i in (1,2) if b[0]>a[0] and abs(a[1])+abs(a[2])>1e-8 and abs(b[1])+abs(b[2])>1e-8]
+        result={"source":a.source,"profile":a.profile,"clock_s":observed_clock/1e9,"displacement_m":marker,
+                "world_goal_error_m":err, "moving_command_min_max_m_s":[min(moving),max(moving)] if moving else None,
+                "wheel_slew_rms_rad_s2":math.sqrt(sum(d*d for d in derivatives)/len(derivatives)) if derivatives else None,
+                "wheel_slew_peak_rad_s2":max(map(abs,derivatives),default=0.),
                 "rtf_sim_s_per_wall_s":round(sim_span/wall_span,4) if wall_span>0 else None,
                 "stereo_input_pairing":stereo,
                 "vio_visual_corrections":len(stamps["vio_pose"]),
@@ -108,7 +120,15 @@ def main():
         print(json.dumps(result),flush=True)
         assert good,"did not reach goal and settle for 1 s in Gazebo /clock"
         assert observed_clock>0 and gt and marker>2.5
-        assert abs(gt[-1][0]-3.)<.18 and abs(gt[-1][1])<.3
+        if a.profile=="long":
+            assert a.source=="sqrtvins"
+            assert marker>8.7 and err<.30 and gt[-1][2]>.05
+            assert max(y for _,y,_ in gt)>.55 and min(y for _,y,_ in gt)<-.48
+            assert len(stamps["trackhist"])>150 and rates["trackhist"]>=20.
+            assert len(derivatives)>300 and max(map(abs,derivatives))<25.
+            assert .36<max(moving)<.62 and min(moving)>-.02
+        else:
+            assert abs(gt[-1][0]-3.)<.18 and abs(gt[-1][1])<.3
         settled=[p for p in gt[-15:]]
         assert len(settled)==15 and max(math.dist(settled[0],p) for p in settled)<.04
         assert turned==EXPECTED,turned

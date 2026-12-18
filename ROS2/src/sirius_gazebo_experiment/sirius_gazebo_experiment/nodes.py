@@ -18,7 +18,7 @@ from std_msgs.msg import String
 
 from sirius_control_experiment.model import Command, Route, normalized
 from .logic import (bridge_twist, control_settings, image_rgb_rows, observer_settings,
-                    relative_to_start, route_distance, sample_dt)
+                    limit_wheel_slew, relative_to_start, route_distance, sample_dt)
 
 
 def stamp(h):
@@ -120,6 +120,9 @@ class Controller(ExpNode):
         _,self.age,_=observer_settings(self.p("observer_csv",""))
         self.vio=self.p("vio",True)
         self.arm_after=self.p("arm_after_sim_s",5.)
+        self.slew=self.p("wheel_slew_rad_s2",0.)
+        self.last_pair=(0.,0.)
+        self.last_tick=self.now()
         self.pose=self.slip=self.correction=self.anchor=None
         self.latched=None
         self.frame,self.child=("global","imu") if self.vio else ("world","base_link")
@@ -179,7 +182,13 @@ class Controller(ExpNode):
                     c=Command(status=self.latched)
                 else:
                     c=self.route.command((x,y,heading),self.slip[2])
-        self.out.publish(self.wheel_state((c.left,c.right)))
+        current=self.now()
+        desired=(c.left,c.right)
+        if c.status=="tracking":
+            desired=limit_wheel_slew(self.last_pair,desired,(current-self.last_tick)/1e9,self.slew)
+        self.last_tick=current
+        self.last_pair=desired
+        self.out.publish(self.wheel_state(desired))
         self.note.publish(String(data=c.status))
 
 
@@ -210,8 +219,10 @@ class GazeboDrive(ExpNode):
 
 class Video:
     """RGB MP4 + frame index/stamp sidecar. Does not block ROS callbacks on encoding."""
-    def __init__(self,root):
+    def __init__(self,root,prefix="RGBVideo",target_width=0):
         self.root=root
+        self.prefix=prefix
+        self.target_width=target_width
         self.queue=queue.Queue(maxsize=40)
         self.proc=None
         self.shape=None
@@ -231,7 +242,7 @@ class Video:
             self.accepted+=1
 
     def write(self):
-        with (self.root/"RGBVideo_timestamps.csv").open("w",newline="",encoding="utf-8") as stream:
+        with (self.root/(self.prefix+"_timestamps.csv")).open("w",newline="",encoding="utf-8") as stream:
             cw=csv.writer(stream)
             cw.writerow(("frame_index","ros_stamp_ns"))
             while (s:=self.queue.get()) is not None:
@@ -245,8 +256,9 @@ class Video:
                         self.shape=w,h
                         self.proc=subprocess.Popen(["ffmpeg","-v","error","-f","rawvideo",
                             "-pix_fmt","rgb24","-s",f"{w}x{h}","-r","30","-i","-","-an","-c:v","libx264",
-                            "-preset","ultrafast","-threads","2","-pix_fmt","yuv420p","-movflags","+faststart",
-                            str(self.root/"RGBVideo_log.mp4")],stdin=subprocess.PIPE,start_new_session=True)
+                            "-preset","ultrafast","-threads","2","-crf","23","-pix_fmt","yuv420p","-movflags","+faststart",
+                            *(["-vf",f"scale={self.target_width}:-2"] if self.target_width else []),
+                            str(self.root/(self.prefix+"_log.mp4"))],stdin=subprocess.PIPE,start_new_session=True)
                     if self.shape!=(w,h):
                         raise ValueError("RGB resolution changed during recording")
                     self.proc.stdin.write(pix)
@@ -272,7 +284,7 @@ class Video:
                 self.proc.kill()
                 self.proc.wait()
                 self.failed="ffmpeg close timed out"
-        (self.root/"RGBVideo_result.txt").write_text(
+        (self.root/(self.prefix+"_result.txt")).write_text(
             f"accepted={self.accepted} written={self.written} dropped={self.dropped} error={self.failed}\n",
             encoding="utf-8")
 
@@ -283,6 +295,7 @@ class Recorder(ExpNode):
         root=Path(self.p("output",""))
         self.files=[]
         self.video=Video(root) if self.p("video",True) else None
+        self.tracks=Video(root,"SQRTVINS_TrackHist",960) if self.p("track_video",False) else None
         self.status=""
         self.listen(String,"control/status",lambda m:setattr(self,"status",m.data))
         def out(filename,header):
@@ -311,10 +324,13 @@ class Recorder(ExpNode):
         self.listen(JointState,"control/wheels",lambda m:ctrl((stamp(m.header),*m.velocity,self.status)))
         if self.video:
             self.listen(Image,"sensors/rgb/image",self.video.add,SENSOR_QOS)
+        if self.tracks:
+            self.listen(Image,"/ov_srvins/trackhist",self.tracks.add,SENSOR_QOS)
 
     def destroy_node(self):
         for f in self.files: f.close()
         if self.video: self.video.close()
+        if self.tracks: self.tracks.close()
         return super().destroy_node()
 
 

@@ -99,3 +99,11 @@ def segment_distance(x,y,ax,ay,bx,by):
     dx,dy=bx-ax,by-ay
     t=max(0.,min(1.,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)))
     return math.hypot(x-ax-t*dx,y-ay-t*dy)
+
+
+def limit_wheel_slew(previous,desired,dt,rate):
+    """Bound intra-run wheel changes; safety/goal commands bypass this helper."""
+    if rate <= 0 or not 0 < dt <= .25:
+        return desired
+    limit=rate*dt
+    return tuple(a+max(-limit,min(limit,b-a)) for a,b in zip(previous,desired))

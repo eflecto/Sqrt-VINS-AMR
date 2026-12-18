@@ -1,0 +1,63 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.28
+      Cell Size: 0.5
+      Class: rviz_default_plugins/Grid
+      Color: 69; 89; 114
+      Enabled: true
+      Line Style:
+        Line Width: 0.014
+        Value: Lines
+      Name: Route grid
+      Plane Cell Count: 40
+      Reference Frame: route
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Planned / VIO / diagnostic truth
+      Marker Topic:
+        Depth: 10
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /sirius_review/markers
+      Namespaces: {}
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Marker Scale: 0.22
+      Name: Estimated rover frame
+      Show Arrows: false
+      Show Axes: true
+      Show Names: false
+      Frames:
+        All Enabled: true
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 13; 21; 33
+    Fixed Frame: route
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+  Views:
+    Current:
+      Angle: 0
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Route overhead
+      Scale: 78
+      Target Frame: route
+      X: 4.5
+      Y: 0
+Window Geometry:
+  Width: 1280
+  Height: 720
+  X: 0
+  Y: 0
+  Hide Left Dock: true
+  Hide Right Dock: true

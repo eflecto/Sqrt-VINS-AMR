@@ -30,7 +30,7 @@ jobs:
       - name: Install the official Jazzy/Harmonic pairing
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ffmpeg ccache python3-colcon-common-extensions \
+          apt-get install -y --no-install-recommends git ffmpeg xvfb xauth ccache python3-colcon-common-extensions \
             libegl1-mesa-dev libgl1-mesa-dri mesa-utils \
             ros-jazzy-ros-gz ros-jazzy-rosbag2-storage-default-plugins
       - uses: actions/cache/restore@v4
@@ -76,6 +76,22 @@ jobs:
           source /tmp/sqrtvins_ws/install/setup.bash
           source ROS2/install/setup.bash
           bash ROS2/src/sirius_gazebo_experiment/test/run_stereo_fault.sh /tmp/sirius-stereo-fault
+      - name: Drive the longer textured course using stereo and IMU only
+        id: long_run
+        if: matrix.source == 'sqrtvins'
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source /tmp/sqrtvins_ws/install/setup.bash
+          source ROS2/install/setup.bash
+          bash ROS2/src/sirius_gazebo_experiment/test/run_gazebo_smoke.sh sqrtvins /tmp/sirius-long long 250
+      - name: Capture the real RViz replay of the recorded long-run pose and truth
+        if: always() && matrix.source == 'sqrtvins' && (steps.long_run.outcome == 'success' || steps.long_run.outcome == 'failure')
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source ROS2/install/setup.bash
+          test -s /tmp/sirius-long/SQRTVINS_pose.csv
+          if [[ "${{ steps.long_run.outcome }}" == success ]]; then state=PASS; else state=PARTIAL; fi
+          xvfb-run -a -s "-screen 0 1280x720x24" bash ROS2/src/sirius_gazebo_experiment/test/capture_rviz.sh /tmp/sirius-long "$state"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -83,3 +99,4 @@ jobs:
           path: |
             /tmp/sirius-smoke*
             /tmp/sirius-stereo-fault*
+            /tmp/sirius-long*
