@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -eo pipefail
 source /opt/ros/jazzy/setup.bash
-source ROS2/install/setup.bash
+if [[ -f ROS2/install/setup.bash ]]; then source ROS2/install/setup.bash; fi
+export PYTHONPATH="$PWD/ROS2/src/sirius_gazebo_experiment${PYTHONPATH:+:$PYTHONPATH}"
 export ROS_DOMAIN_ID=153 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST LIBGL_ALWAYS_SOFTWARE=1 QT_X11_NO_MITSHM=1
 archive="$1"
 result="$2"

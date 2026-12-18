@@ -1,0 +1,78 @@
+name: Sirius actual archive RViz replay
+on:
+  push:
+    branches: ['experiment/sirius-ros2-control']
+    paths:
+      - '.github/workflows/sirius-endurance-review.yml'
+      - 'tools/sirius-endurance-review/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      LP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install RViz and software X11
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ffmpeg xvfb xauth libgl1-mesa-dri \
+            ros-jazzy-rviz2 ros-jazzy-tf2-ros-py ros-jazzy-visualization-msgs
+      - name: Validate repository archive request
+        id: source
+        run: |
+          python3 - <<'PY'
+          import json, os
+          d=json.load(open("tools/sirius-endurance-review/input.json"))
+          allowed={"sirius-medium":("sirius-stadium-medium-evidence","PARTIAL",125),
+                   "sirius-7km":("sirius-stadium-7km-continuous-evidence",None,0)}
+          name, mode, lower=allowed[d["archive_dir"]]
+          assert str(d["run_id"]).isdigit() and d["name"]==name
+          assert d["mode"]==mode or (mode is None and d["mode"] in {"PASS","PARTIAL"})
+          assert d["min_m"]>=lower and (d["mode"]!="PASS" or d["min_m"]>=7000)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              for k in ("run_id","name","archive_dir","mode","min_m"):
+                  f.write(k+"="+str(d[k])+"\n")
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.source.outputs.run_id }}
+          name: ${{ steps.source.outputs.name }}
+          path: /tmp/stadium-archive
+      - name: Replay recorded RGB and VIO in actual graphical RViz
+        env:
+          ARCHIVE_NAME: ${{ steps.source.outputs.archive_dir }}
+          ACCEPTED_MODE: ${{ steps.source.outputs.mode }}
+          MIN_DISTANCE: ${{ steps.source.outputs.min_m }}
+        run: |
+          check=$(find /tmp/stadium-archive -type f -name "$ARCHIVE_NAME.check.json" -print -quit)
+          test -n "$check"
+          data="$(dirname "$check")/$ARCHIVE_NAME"
+          export CHECK_FILE="$check"
+          python3 - <<'PY'
+          import json,os
+          p=json.load(open(os.environ["CHECK_FILE"]))
+          actual=p["cumulative_ground_truth_m"]
+          print("Archive diagnostic path metres",actual)
+          assert actual>=float(os.environ["MIN_DISTANCE"])
+          if os.environ["ACCEPTED_MODE"]=="PASS":
+              assert actual>=7000 and p["medium_acceptance_or_7km_passed"]
+          PY
+          mkdir -p /tmp/rviz-replay-evidence
+          xvfb-run -a -s '-screen 0 1440x900x24' bash tools/sirius-endurance-review/capture.sh "$data" "$ACCEPTED_MODE"
+          cp "$data"/RViz-Endurance-REPLAY.mp4 "$data"/RViz-endurance-replay-window.log "$check" /tmp/rviz-replay-evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sirius-endurance-authentic-rviz-replay
+          path: /tmp/rviz-replay-evidence/
