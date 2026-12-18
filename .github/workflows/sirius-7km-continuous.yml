@@ -1,0 +1,95 @@
+name: Sirius single continuous 7 km run
+on:
+  push:
+    branches: ['experiment/sirius-ros2-control']
+    paths:
+      - '.github/workflows/sirius-7km-continuous.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: sirius-continuous-seven-kilometres
+  cancel-in-progress: false
+jobs:
+  endurance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    container: ros:jazzy-ros-base
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      LP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: '50337237361'
+          github-token: ${{ github.token }}
+          name: sirius-stadium-medium-evidence
+          path: /tmp/qualified-medium
+      - name: Validate known 125 m resource and sensor evidence, report drift without using it as a gate
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          path=next(Path("/tmp/qualified-medium").rglob("sirius-medium.check.json"))
+          q=json.loads(path.read_text())
+          assert q["medium_acceptance_or_7km_passed"] and not q["failures"]
+          assert q["cumulative_ground_truth_m"]>=125 and q["laps"]>=3
+          assert q["estimated_7km_wall_h"] <= 5.48
+          assert q["max_true_cross_track_m"]<.40
+          v=q["rates_hz"]
+          assert all(lo<=v[k]<=hi for k,lo,hi in
+              [("vio_visual",18,32),("vio_prediction",100,210),("imu",155,210),
+               ("nav_left",22,32),("nav_right",22,32),("native_tracks",4.1,6.5),("control",46,51)])
+          print("Measured hours extrapolation:",q["estimated_7km_wall_h"])
+          print("Non-blocking loop-closure error metrics:",q["lap_log"])
+          PY
+      - name: Install the official Jazzy/Harmonic pairing
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ffmpeg xvfb xauth ccache python3-colcon-common-extensions \
+            libegl1-mesa-dev libgl1-mesa-dri mesa-utils \
+            ros-jazzy-ros-gz ros-jazzy-rosbag2-storage-default-plugins ros-jazzy-compressed-image-transport
+      - uses: actions/cache/restore@v4
+        with:
+          path: /tmp/sirius-vins-ccache
+          key: sirius-jazzy-ccache-v1-${{ github.run_id }}
+          restore-keys: sirius-jazzy-ccache-v1-
+      - name: Build the sensor-driven estimator from pinned upstream
+        run: |
+          apt-get install -y --no-install-recommends libboost-all-dev libeigen3-dev libopencv-dev \
+            libatlas-base-dev libsuitesparse-dev ros-jazzy-cv-bridge ros-jazzy-image-transport \
+            ros-jazzy-tf2-geometry-msgs ros-jazzy-tf2-ros ros-jazzy-message-filters
+          mkdir -p /tmp/sqrtvins_ws/src/sqrtVINS
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS init
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS remote add origin https://github.com/rpng/sqrtVINS
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS fetch --depth 1 origin 30fafc89d89cfb896d06fdaa68fbda8545e02e9f
+          git -C /tmp/sqrtvins_ws/src/sqrtVINS checkout --detach FETCH_HEAD
+          python3 ROS2/src/sirius_gazebo_experiment/tools/prepare_sqrtvins_jazzy.py /tmp/sqrtvins_ws/src/sqrtVINS
+          source /opt/ros/jazzy/setup.bash
+          cd /tmp/sqrtvins_ws
+          export CCACHE_DIR=/tmp/sirius-vins-ccache CCACHE_MAXSIZE=750M
+          colcon build --packages-up-to ov_srvins --executor sequential \
+            --cmake-args -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: /tmp/sirius-vins-ccache
+          key: sirius-jazzy-ccache-v1-${{ github.run_id }}
+      - name: Build the same ROS 2 Gazebo workspace
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source /tmp/sqrtvins_ws/install/setup.bash
+          (cd ROS2 && colcon build --symlink-install --packages-up-to sirius_gazebo_experiment)
+      - name: Drive the actual Gazebo robot 7 km continuously with uncorrected sensor-driven VIO
+        run: bash ROS2/src/sirius_gazebo_experiment/test/run_final_endurance.sh endurance /tmp/sirius-7km 7000 20100
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sirius-stadium-7km-continuous-evidence
+          path: /tmp/sirius-7km*

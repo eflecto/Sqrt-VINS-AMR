@@ -30,7 +30,7 @@ class DiagnosticWitness(baseline.Witness):
         if not self.truth_samples or t>self.truth_samples[-1][0]:
             self.truth_samples.append((t,point,heading))
         self.match()
-        if self.cross_track>.60:
+        if self.cross_track>.60 and os.environ.get("SIRIUS_DIAGNOSTIC_EARLY_STOP","1")=="1":
             self.stop_status=self.stop_status or "diagnostic_gt_corridor_limit_0p60m"
 
     def vio(self,msg):
