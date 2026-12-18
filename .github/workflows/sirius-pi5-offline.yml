@@ -50,9 +50,17 @@ jobs:
           printf '%s\n' "$TOKEN" > /tmp/sirius-ci-token
           ros2 launch sirius_pi_deploy pi.launch.py token_file:=/tmp/sirius-ci-token > /tmp/sirius-launch.log 2>&1 &
           pid=$!
-          cleanup() { kill -INT "$pid" 2>/dev/null || true; wait "$pid" || true; cat /tmp/sirius-launch.log; }
+          cleanup() {
+            kill -INT "$pid" 2>/dev/null || true
+            for _ in {1..12}; do kill -0 "$pid" 2>/dev/null || break; sleep .15; done
+            kill -TERM "$pid" 2>/dev/null || true
+            for _ in {1..6}; do kill -0 "$pid" 2>/dev/null || break; sleep .15; done
+            kill -KILL "$pid" 2>/dev/null || true
+            wait "$pid" 2>/dev/null || true
+            cat /tmp/sirius-launch.log
+          }
           trap cleanup EXIT
-          timeout 25 python3 ROS2/src/sirius_pi_deploy/test/ros_entry_smoke.py "$TOKEN"
+          timeout --kill-after=3s 22s python3 -u ROS2/src/sirius_pi_deploy/test/ros_entry_smoke.py "$TOKEN" | tee /tmp/sirius-witness.log
       - name: Physical launch without camera refuses before contacting a motor
         run: |
           source /opt/ros/jazzy/setup.bash
@@ -69,3 +77,25 @@ jobs:
         with:
           name: sirius-pi-evidence-${{ matrix.runner }}
           path: /tmp/sirius-*.log
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test phone viewport and background event in real headless Chromium
+        run: |
+          p=ROS2/src/sirius_pi_deploy
+          node "$p/test/check-ui.cjs" "$p/sirius_pi_deploy/static"
+          npm install --prefix /tmp/sirius-ui-ci --no-fund --no-audit playwright@1.56.1
+          export NODE_PATH=/tmp/sirius-ui-ci/node_modules
+          if command -v google-chrome >/dev/null; then
+            export CHROMIUM_EXECUTABLE="$(command -v google-chrome)"
+          else
+            /tmp/sirius-ui-ci/node_modules/.bin/playwright install chromium
+          fi
+          export SIRIUS_UI_SCREENSHOT=/tmp/Sirius-virtual-control-preview.png
+          node "$p/test/check-browser.cjs" "$p/sirius_pi_deploy/static"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sirius-pi-virtual-controller-browser-preview
+          path: /tmp/Sirius-virtual-control-preview.png

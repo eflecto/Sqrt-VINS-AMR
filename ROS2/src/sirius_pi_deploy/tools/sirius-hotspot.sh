@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Pi 5 / Ubuntu 24.04. Only this NetworkManager AP profile is managed.
-# No DHCP, DNS resolver, routing, forwarding, firewall edits or Internet sharing.
+# Optional DHCP is local-only; no DNS, forwarding, firewall edits or Internet sharing.
 set +x
 set -Eeuo pipefail
 export LC_ALL=C
@@ -11,6 +11,8 @@ trap 'if [[ -n $staged ]]; then rm -f -- "$staged"; fi' EXIT
 readonly ID='Sirius-Local'
 readonly UUID='ce162c31-9a2d-46f2-a100-fd0cb1c07ca3'
 readonly CIDR='10.42.71.1/24'
+readonly DHCP_UNIT='sirius-hotspot-dhcp-ce162c31.service'
+readonly DHCP_DESCRIPTION='Sirius-Local AP-only DHCP ce162c31'
 readonly PROFILE='/etc/NetworkManager/system-connections/Sirius-Local.nmconnection'
 readonly LOCK='/run/lock/sirius-hotspot.lock'
 readonly SYS4='/proc/sys/net/ipv4'
@@ -20,13 +22,13 @@ usage() {
   cat <<'HELP'
 Usage:
   sudo ./sirius-hotspot.sh provision wlan0 [SSID]
-  sudo ./sirius-hotspot.sh start
+  sudo ./sirius-hotspot.sh start [--dhcp|--static]
        ./sirius-hotspot.sh status
   sudo ./sirius-hotspot.sh stop
 
 Start/stop are local-console operations, not over SSH. Provision does not start.
-Phone: static IPv4 10.42.71.2/24, then http://10.42.71.1:8765/.
-No DHCP or Internet sharing. Existing network profiles are not modified.
+Phone: automatic IPv4 if dnsmasq-base is installed; --static uses 10.42.71.2/24.
+Open http://10.42.71.1:8765/. No DNS or Internet sharing. Existing network profiles are not modified.
 HELP
 }
 
@@ -167,36 +169,119 @@ for row in json.load(sys.stdin):
   [[ $state == 30' '* || $state == 30 ]] || die "$dev is not disconnected; refusing to replace its connection"
 }
 
+address_ok() {
+  ip -j -4 addr show dev "$1" | python3 -c 'import json,sys
+addresses=[a for i in json.load(sys.stdin) for a in i.get("addr_info",[])]
+sys.exit(0 if len(addresses)==1 and addresses[0].get("local")=="10.42.71.1" and addresses[0].get("prefixlen")==24 else 1)
+'
+}
+
+dhcp_unit_owned() {
+  local observed
+  observed=$(systemctl show --property=Description --property=Transient "$DHCP_UNIT" 2>/dev/null) || return 1
+  grep -Fxq "Description=$DHCP_DESCRIPTION" <<<"$observed" && grep -Fxq Transient=yes <<<"$observed"
+}
+
+dhcp_stop() {
+  if dhcp_unit_owned; then systemctl stop "$DHCP_UNIT"; fi
+}
+
+dhcp_preflight() {
+  local listeners loaded
+  command -v systemd-run >/dev/null && command -v systemctl >/dev/null &&
+    command -v systemd-notify >/dev/null && command -v ss >/dev/null ||
+    die 'DHCP needs systemd and ss; use start --static instead'
+  loaded=$(systemctl show -p LoadState --value "$DHCP_UNIT" 2>/dev/null || :)
+  [[ $loaded == not-found ]] || die 'DHCP unit name already exists; refusing to replace it'
+  listeners=$(ss -H -lun 'sport = :67') || die 'cannot check UDP port 67'
+  [[ -z $listeners ]] || die 'another DHCP listener already exists; use start --static instead'
+}
+
+dhcp_supervise() {
+  local dev=$1 expected=$2 child active
+  (( EUID == 0 )) && [[ -n ${NOTIFY_SOCKET-} && $expected == "$DHCP_UNIT" ]] ||
+    die 'DHCP supervisor is only for the Sirius systemd service'
+  valid_device "$dev"
+  active=$(reported) || return 1
+  grep -Fxq "$UUID:$dev" <<<"$active" && forwarding_off "$dev" && address_ok "$dev" || return 1
+  # Do not load system dnsmasq configuration, hosts or resolv.conf. The empty
+  # router/DNS options suppress dnsmasq's usual default DHCP advertisements.
+  dnsmasq --keep-in-foreground --conf-file=/dev/null --port=0 --no-hosts --no-resolv \
+    "--interface=$dev" --except-interface=lo --listen-address=10.42.71.1 --bind-interfaces \
+    --dhcp-range=10.42.71.20,10.42.71.80,255.255.255.0,2h --dhcp-option=3 --dhcp-option=6 \
+    --leasefile-ro --pid-file= &
+  child=$!
+  sleep .45
+  kill -0 "$child" 2>/dev/null || return 1
+  systemd-notify --ready || return 1
+  # Leaving the service causes systemd to clean up the entire cgroup. No
+  # pidfile, no signals to arbitrary PIDs and no persistent service installed.
+  while kill -0 "$child" 2>/dev/null; do
+    active=$(reported) || return 1
+    grep -Fxq "$UUID:$dev" <<<"$active" || return 0
+    if ! forwarding_off "$dev" || ! address_ok "$dev"; then
+      nmcli -w 6 connection down uuid "$UUID" >/dev/null 2>&1 || :
+      return 1
+    fi
+    sleep 1
+  done
+  wait "$child"
+}
+
+dhcp_start() {
+  local self
+  self=$(realpath -- "$0")
+  systemd-run --unit="$DHCP_UNIT" --collect --property="Description=$DHCP_DESCRIPTION" \
+    --property=Type=notify --property=NotifyAccess=all --property=TimeoutStartSec=8s \
+    --property=TimeoutStopSec=4s --property=KillMode=control-group --property=Restart=no \
+    --property=NoNewPrivileges=yes --property=ProtectSystem=strict --property=ProtectHome=read-only \
+    --property=PrivateTmp=yes /bin/bash "$self" _dhcp-supervise "$1" "$DHCP_UNIT" &&
+    dhcp_unit_owned && systemctl is-active --quiet "$DHCP_UNIT"
+}
+
 start_ap() {
-  local dev active
+  local dev active mode=$1
   require_profile
   dev=$(configured_device)
   active=$(reported) || die 'cannot verify active connections'
   if grep -Fxq "$UUID:$dev" <<<"$active"; then die 'already active; use status or stop'; fi
+  if [[ $mode == auto ]]; then
+    if command -v dnsmasq >/dev/null; then mode=dhcp; else mode=static; fi
+  fi
+  if [[ $mode == dhcp ]]; then
+    command -v dnsmasq >/dev/null || die 'install dnsmasq-base or use start --static'
+    dhcp_preflight
+  fi
   validate_start "$dev"
   if ! nmcli -w 20 connection up uuid "$UUID" ifname "$dev"; then
     nmcli -w 6 connection down uuid "$UUID" >/dev/null 2>&1 || :
     die 'activation failed; only the Sirius profile was stopped'
   fi
-  if ! forwarding_off "$dev" ||
-     ! ip -j -4 addr show dev "$dev" | python3 -c 'import json,sys
-addresses=[a for i in json.load(sys.stdin) for a in i.get("addr_info",[])]
-sys.exit(0 if len(addresses)==1 and addresses[0].get("local")=="10.42.71.1" and addresses[0].get("prefixlen")==24 else 1)
-'; then
+  if ! forwarding_off "$dev" || ! address_ok "$dev"; then
     nmcli -w 6 connection down uuid "$UUID" >/dev/null 2>&1 || :
     die 'local-only post-activation check failed; only the Sirius profile was stopped'
   fi
-  printf '%s\n' 'Sirius AP active. Phone IP 10.42.71.2/24; http://10.42.71.1:8765/'
+  if [[ $mode == dhcp ]]; then
+    if ! dhcp_start "$dev"; then
+      dhcp_stop || :
+      nmcli -w 6 connection down uuid "$UUID" >/dev/null 2>&1 || :
+      die 'isolated DHCP failed; only the Sirius AP was rolled back (retry with --static)'
+    fi
+    printf '%s\n' 'Sirius AP active; phone IPv4 automatically (DHCP), no Internet. http://10.42.71.1:8765/'
+  else
+    printf '%s\n' 'Sirius AP active without DHCP. Phone static IPv4 10.42.71.2/24; http://10.42.71.1:8765/'
+  fi
 }
 
 stop_ap() {
-  local active dev
+  local active dev dhcp_failure=0
   require_profile
   dev=$(configured_device)
   active=$(reported) || die 'cannot verify active connections'
-  if ! grep -Fxq "$UUID:$dev" <<<"$active"; then printf '%s\n' 'Sirius AP is not active.'; return; fi
-  nmcli -w 12 connection down uuid "$UUID"
-  printf '%s\n' 'Stopped only the Sirius AP. Saved Wi-Fi and Ethernet profiles were left intact.'
+  dhcp_stop || dhcp_failure=1
+  if grep -Fxq "$UUID:$dev" <<<"$active"; then nmcli -w 12 connection down uuid "$UUID"; fi
+  (( dhcp_failure == 0 )) || die 'Sirius DHCP service could not be stopped; check only the named Sirius unit'
+  printf '%s\n' 'Sirius AP stopped/inactive. Saved Wi-Fi and Ethernet profiles were left intact.'
 }
 
 status_ap() {
@@ -207,7 +292,11 @@ status_ap() {
   active=$(reported) || die 'cannot verify active connections'
   rows=$(grep -F "$UUID:" <<<"$active" || :)
   if [[ -n $rows ]]; then
-    printf '%s\n' "Sirius AP active on ${rows#*:}; expected URL http://10.42.71.1:8765/"
+    if dhcp_unit_owned && systemctl is-active --quiet "$DHCP_UNIT"; then
+      printf '%s\n' "Sirius AP active on ${rows#*:}, isolated DHCP active; http://10.42.71.1:8765/"
+    else
+      printf '%s\n' "Sirius AP active on ${rows#*:}, DHCP inactive; use static IPv4 10.42.71.2/24; http://10.42.71.1:8765/"
+    fi
   else
     printf '%s\n' 'Sirius AP provisioned, inactive.'
   fi
@@ -217,7 +306,11 @@ case "${1:-help}" in
   help|-h|--help) usage ;;
   status) (( $# == 1 )) || die 'usage: status'; status_ap ;;
   provision) (( $# >= 2 && $# <= 3 )) || die 'usage: provision wlan0 [SSID]'; require_local_root; lock; provision "$2" "${3:-Sirius-Local}" ;;
-  start) (( $# == 1 )) || die 'usage: start'; require_local_root; lock; start_ap ;;
+  start)
+    (( $# <= 2 )) || die 'usage: start [--dhcp|--static]'
+    case "${2:-auto}" in auto) mode=auto ;; --dhcp) mode=dhcp ;; --static) mode=static ;; *) die 'usage: start [--dhcp|--static]' ;; esac
+    require_local_root; lock; start_ap "$mode" ;;
+  _dhcp-supervise) (( $# == 3 )) || die 'invalid DHCP invocation'; dhcp_supervise "$2" "$3" ;;
   stop) (( $# == 1 )) || die 'usage: stop'; require_local_root; lock; stop_ap ;;
   *) usage >&2; exit 2 ;;
 esac

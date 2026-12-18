@@ -1,4 +1,4 @@
-"""Exercises the real CLI entrypoint against isolated nmcli/ip/fs fixtures."""
+"""Exercises the actual CLI entrypoint against isolated nmcli/ip/fs fixtures."""
 import configparser
 import hashlib
 import json
@@ -45,8 +45,8 @@ class Hotspot(unittest.TestCase):
         # Test command logic in containers without root or a real VT, but keep
         # the SSH guard and profile safety checks. No production override exists.
         src = "\n".join(line for line in src.split("\n") if not any(
-            marker in line for marker in ("(( EUID == 0 ))", "[[ -t 0", "$(tty) =~")
-        )).replace("== 0:600", f"== {os.getuid()}:600")
+            marker in line for marker in ("(( EUID == 0 )) ||", "[[ -t 0", "$(tty) =~")
+        )).replace("== 0:600", f"== {os.getuid()}:600").replace("(( EUID == 0 )) &&", "true &&")
         self.script.write_text(src)
         self.script.chmod(0o755)
         self.make_tool("nmcli", r'''import configparser,json,sys
@@ -95,10 +95,12 @@ print((p/("routes" if "route" in a else "address")).read_text())
         p.write_text("#!/usr/bin/python3\n" + source)
         p.chmod(0o755)
 
-    def run_cli(self, *args, input=None, remoting=False):
+    def run_cli(self, *args, input=None, remoting=False, notify=False):
         env = {name: value for name,value in os.environ.items() if not name.startswith("SSH_")}
         if remoting:
             env["SSH_CONNECTION"] = "192.0.2.1 49152 192.0.2.2 22"
+        if notify:
+            env["NOTIFY_SOCKET"] = "/mock"
         p = subprocess.run([self.script,*args], input=input, capture_output=True, text=True, env=env)
         self.assertNotIn(PWD,p.stdout+p.stderr)
         if self.log.exists():
@@ -186,6 +188,100 @@ print((p/("routes" if "route" in a else "address")).read_text())
         (self.fs / "enable-forwarding-on-up").touch()
         self.assertIn("post-activation",self.run_cli("start").stderr)
         self.assertNotIn(UUID,self.active.read_text())
+
+    def mock_dhcp(self):
+        self.make_tool("systemctl", r"""import json,sys
+from pathlib import Path
+p=Path(__file__).resolve().parent.parent
+args=sys.argv[1:]
+log=p/"calls"
+with log.open("a") as f: f.write(json.dumps(["systemctl"]+args)+"\n")
+assert args[-1]=="sirius-hotspot-dhcp-ce162c31.service",args
+unit=p/"dhcp-active"
+if args[0]=="show" and "LoadState" in args:
+    print("loaded" if unit.exists() else "not-found")
+elif args[0]=="show":
+    if not unit.exists(): sys.exit(1)
+    print("Transient=yes\nDescription="+unit.read_text())
+elif args[0]=="is-active":
+    sys.exit(0 if unit.exists() else 1)
+elif args[0]=="stop":
+    unit.unlink(missing_ok=True)
+else: sys.exit(2)
+""")
+        self.make_tool("systemd-run", r"""import json,sys
+from pathlib import Path
+p=Path(__file__).resolve().parent.parent
+args=sys.argv[1:]
+with (p/"calls").open("a") as f: f.write(json.dumps(["systemd-run"]+args)+"\n")
+assert "--unit=sirius-hotspot-dhcp-ce162c31.service" in args
+assert "--property=KillMode=control-group" in args
+assert args[-3:] == ["_dhcp-supervise","wlan0","sirius-hotspot-dhcp-ce162c31.service"]
+(p/"dhcp-active").write_text("Sirius-Local AP-only DHCP ce162c31")
+sys.exit(1 if (p/"reject-service").exists() else 0)
+""")
+        self.make_tool("ss", r"""from pathlib import Path
+p=Path(__file__).resolve().parent.parent/"busy67"
+if p.exists(): print("UDP67 already in use")
+""")
+        self.make_tool("dnsmasq", r"""import json,sys
+from pathlib import Path
+p=Path(__file__).resolve().parent.parent
+(p/"dnsmasq-args").write_text(json.dumps(sys.argv[1:]))
+sys.exit(1)
+""")
+        self.make_tool("systemd-notify", "raise SystemExit(0)\n")
+
+    def test_dhcp_default_lifecycle_and_static_override(self):
+        self.mock_dhcp()
+        self.provision()
+        self.assertIn("automatically",self.run_cli("start").stdout)
+        self.assertIn("DHCP active",self.run_cli("status").stdout)
+        self.assertTrue((self.fs/"dhcp-active").exists())
+        self.assertEqual(self.run_cli("stop").returncode,0)
+        self.assertFalse((self.fs/"dhcp-active").exists())
+        self.assertIn("without DHCP",self.run_cli("start","--static").stdout)
+        self.assertFalse((self.fs/"dhcp-active").exists())
+
+    def test_dhcp_service_failure_rolls_back_wifi_and_unit(self):
+        self.mock_dhcp()
+        self.provision()
+        (self.fs/"reject-service").touch()
+        self.assertIn("rolled back",self.run_cli("start","--dhcp").stderr)
+        self.assertNotIn(UUID,self.active.read_text())
+        self.assertFalse((self.fs/"dhcp-active").exists())
+        self.assertIn("eth0",self.active.read_text())
+
+    def test_dhcp_does_not_replace_any_other_listener_or_unit(self):
+        self.mock_dhcp()
+        self.provision()
+        conflict=self.fs/"dhcp-active"; conflict.write_text("Unrelated service")
+        self.assertIn("already exists",self.run_cli("start").stderr)
+        self.assertEqual(self.run_cli("stop").returncode,0)
+        self.assertEqual(conflict.read_text(),"Unrelated service")
+        conflict.unlink()
+        (self.fs/"busy67").touch()
+        self.assertIn("another DHCP listener",self.run_cli("start").stderr)
+        self.assertNotIn(UUID,self.active.read_text())
+        self.assertNotIn('"systemd-run"',self.log.read_text())
+
+    def test_dhcp_supervisor_uses_only_our_interface_options_and_profile(self):
+        self.mock_dhcp()
+        self.provision()
+        unit="sirius-hotspot-dhcp-ce162c31.service"
+        p=self.run_cli("_dhcp-supervise","wlan0",unit,notify=True)
+        self.assertNotEqual(p.returncode,0)
+        self.assertFalse((self.fs/"dnsmasq-args").exists())
+        self.assertEqual(self.run_cli("start","--static").returncode,0)
+        p=self.run_cli("_dhcp-supervise","wlan0",unit,notify=True)
+        self.assertNotEqual(p.returncode,0)  # stub exits before it can be Ready
+        args=json.loads((self.fs/"dnsmasq-args").read_text())
+        self.assertEqual(set(args), {
+          "--conf-file=/dev/null","--port=0","--no-hosts","--no-resolv",
+          "--keep-in-foreground","--interface=wlan0","--except-interface=lo",
+          "--listen-address=10.42.71.1","--bind-interfaces","--dhcp-option=3",
+          "--dhcp-option=6","--dhcp-range=10.42.71.20,10.42.71.80,255.255.255.0,2h",
+          "--leasefile-ro","--pid-file="})
 
     def test_actual_production_entrypoint_rejects_nonconsole(self):
         p=subprocess.run(["bash",str(SOURCE),"start"],text=True,capture_output=True,input="")
