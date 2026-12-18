@@ -17,16 +17,23 @@ def prepare(root):
     status=subprocess.check_output(["git","-C",str(root),"status","--porcelain","-uno"],text=True)
     if status.strip():
         raise ValueError("Use a clean, separate checkout of the pinned source.")
-    path=root/"ov_srvins/src/ros/ROS2Visualizer.h"
-    src=path.read_text(encoding="utf-8")
-    for relative in ("image_transport/image_transport","message_filters/subscriber",
+    common=("tf2_geometry_msgs/tf2_geometry_msgs","tf2/transform_datatypes")
+    wrappers={
+        "ROS2Visualizer.h":(*common,"tf2/LinearMath/Quaternion",
+             "image_transport/image_transport","message_filters/subscriber",
              "message_filters/sync_policies/approximate_time","message_filters/time_synchronizer",
-             "tf2_geometry_msgs/tf2_geometry_msgs","tf2_ros/transform_broadcaster","cv_bridge/cv_bridge"):
-        old=f"#include <{relative}.h>"
-        if src.count(old)!=1: raise ValueError("upstream changed: "+relative)
-        new=f"#if __has_include(<{relative}.hpp>)\n#include <{relative}.hpp>\n#else\n{old}\n#endif"
-        src=src.replace(old,new)
-    path.write_text(src,encoding="utf-8")
+             "tf2_ros/transform_broadcaster","cv_bridge/cv_bridge"),
+        "ROSVisualizerHelper.h":common,
+    }
+    for filename,headers in wrappers.items():
+        path=root/"ov_srvins/src/ros"/filename
+        src=path.read_text(encoding="utf-8")
+        for relative in headers:
+            old=f"#include <{relative}.h>"
+            if src.count(old)!=1: raise ValueError("upstream changed: "+relative)
+            new=f"#if __has_include(<{relative}.hpp>)\n#include <{relative}.hpp>\n#else\n{old}\n#endif"
+            src=src.replace(old,new)
+        path.write_text(src,encoding="utf-8")
     path=root/"ov_srvins/src/initializer/dynamic/DynamicInitializer.cpp"
     src=path.read_text(encoding="utf-8")
     if "std::ofstream outfile;" not in src: raise ValueError("upstream initializer changed")

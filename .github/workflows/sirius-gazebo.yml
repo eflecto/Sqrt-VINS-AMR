@@ -30,9 +30,15 @@ jobs:
       - name: Install the official Jazzy/Harmonic pairing
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends git ffmpeg python3-colcon-common-extensions \
+          apt-get install -y --no-install-recommends git ffmpeg ccache python3-colcon-common-extensions \
             libegl1-mesa-dev libgl1-mesa-dri mesa-utils \
             ros-jazzy-ros-gz ros-jazzy-rosbag2-storage-default-plugins
+      - uses: actions/cache/restore@v4
+        if: matrix.source == 'sqrtvins'
+        with:
+          path: /tmp/sirius-vins-ccache
+          key: sirius-jazzy-ccache-v1-${{ github.run_id }}
+          restore-keys: sirius-jazzy-ccache-v1-
       - name: Build the sensor-driven estimator from pinned upstream
         if: matrix.source == 'sqrtvins'
         run: |
@@ -47,8 +53,14 @@ jobs:
           python3 ROS2/src/sirius_gazebo_experiment/tools/prepare_sqrtvins_jazzy.py /tmp/sqrtvins_ws/src/sqrtVINS
           source /opt/ros/jazzy/setup.bash
           cd /tmp/sqrtvins_ws
+          export CCACHE_DIR=/tmp/sirius-vins-ccache CCACHE_MAXSIZE=750M
           colcon build --packages-up-to ov_srvins --executor sequential \
-            --cmake-args -DCMAKE_BUILD_TYPE=Release
+            --cmake-args -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+      - uses: actions/cache/save@v4
+        if: always() && matrix.source == 'sqrtvins'
+        with:
+          path: /tmp/sirius-vins-ccache
+          key: sirius-jazzy-ccache-v1-${{ github.run_id }}
       - name: Build and run the Gazebo graph
         run: |
           source /opt/ros/jazzy/setup.bash
