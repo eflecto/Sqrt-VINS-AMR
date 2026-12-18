@@ -1,4 +1,5 @@
 """Read-only ROS visualization sidecar for the live, certified Gazebo long-profile launch."""
+import json
 import math
 import sys
 
@@ -39,6 +40,7 @@ class Viewer(Node):
         self.status="waiting"
         self.lr=(0.,0.)
         self.received=0
+        self.graph_reported=False
         self.rgb_marker = self.create_publisher(MarkerArray,"/sirius_live_review/markers",10)
         self.tf=TransformBroadcaster(self)
         self.create_subscription(PoseWithCovarianceStamped,"/ov_srvins/poseimu",self.first,qos_profile_sensor_data)
@@ -171,10 +173,19 @@ class Viewer(Node):
         m.append(goal)
         m+=self.robot(x,y,angle,t)
         # This label is a real 3D text marker in RViz; pose and time come from ROS.
-        m.append(self.text(5,"LIVE  |  SIRIUS / GAZEBO + sqrtVINS",t,(x,y,1.05),.133,(.84,.95,.99,1.)))
-        m.append(self.text(6,f"{now.nanoseconds/1e9:05.2f} s  ·  {self.status}  ·  cmd {(.04*sum(self.lr)):.2f} m/s",t,(x,y,.82),.102,(.74,.92,.85,1.)))
-        m.append(self.text(7,"Blue: plan   Green: VIO   Amber: truth (diagnostic)",t,(x,y,1.27),.088,(.89,.94,.99,1.)))
+        m.append(self.text(5,"LIVE/SIRIUS",t,(x,y,1.05),.133,(.84,.95,.99,1.)))
+        m.append(self.text(6,f"{now.nanoseconds/1e9:05.2f}s/{self.status}/{(.04*sum(self.lr)):.2f}m/s",t,(x,y,.82),.102,(.74,.92,.85,1.)))
+        m.append(self.text(7,"PLAN/VIO/TRUTH",t,(x,y,1.27),.085,(.89,.94,.99,1.)))
         self.rgb_marker.publish(MarkerArray(markers=m))
+        if not self.graph_reported and self.received>=80:
+            cn=[v.node_name for v in self.get_publishers_info_by_topic("/clock")]
+            on=[v.node_name for v in self.get_publishers_info_by_topic("/ov_srvins/odomimu")]
+            rn=[v.node_name for v in self.get_publishers_info_by_topic("/sirius_gz/sensors/rgb/image")]
+            receivers=[v.node_name for v in self.get_subscriptions_info_by_topic("/sirius_gz/sensors/rgb/image")]
+            if any("bridge" in n for n in cn) and "run_subscribe_msckf" in on and any("rviz" in n for n in receivers) and rn:
+                self.graph_reported=True
+                self.get_logger().info("LIVE_GRAPH "+json.dumps(dict(clock_publishers=cn,estimator_publishers=on,
+                   rgb_publishers=rn,rgb_receivers=receivers,clock_s=now.nanoseconds/1e9)))
         if self.status=="goal" and self.received:
             self.get_logger().info(f"Live sidecar saw goal and {self.received} estimator odometry messages",once=True)
 

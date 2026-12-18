@@ -46,8 +46,6 @@ ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames -show_en
 ffmpeg -v error -i "$base/RViz-X11-live-source.mp4" -f null -
 if (( result == 0 )); then
   grep -q 'Live sidecar saw goal' "$base/live-markers.log"
-  grep -q '/ov_srvins/odomimu' "$base/live-diagnostic.txt"
-  grep -q '/sirius_gz/sensors/rgb/image' "$base/live-diagnostic.txt"
-  grep -Eq 'parameter_bridge|ros_gz_bridge' "$base/live-diagnostic.txt"
+  grep -q 'LIVE_GRAPH' "$base/live-markers.log"
 fi
 exit "$result"
