@@ -61,6 +61,7 @@ jobs:
           source /tmp/sqrtvins_ws/install/setup.bash
           (cd ROS2 && colcon build --symlink-install --packages-up-to sirius_gazebo_experiment)
       - name: Record real RViz during the actual running long Gazebo VIO witness
+        timeout-minutes: 12
         run: xvfb-run -a -s '-screen 0 1440x900x24' bash tools/sirius-live-review/capture_live.sh /tmp/sirius-live-review
       - uses: actions/upload-artifact@v4
         if: always()

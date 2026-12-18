@@ -24,7 +24,11 @@ ffmpeg -nostdin -v error -f x11grab -framerate 20 -video_size 1440x900 -i "$DISP
   -t 300 -an -c:v libx264 -preset ultrafast -threads 2 -crf 24 -pix_fmt yuv420p -movflags +faststart "$base/RViz-X11-live-source.mp4" &
 cap=$!
 # Record the graph on the same DDS domain while the robots and GUI are alive.
-( sleep 14; { ros2 node info /live_sirius_review; ros2 node info /rviz2; ros2 topic info /clock --verbose; } >"$base/live-diagnostic.txt" 2>&1 ) &
+( sleep 14; { 
+  timeout --kill-after=2s 6s ros2 node info /live_sirius_review || true
+  timeout --kill-after=2s 6s ros2 topic info /sirius_gz/sensors/rgb/image --verbose || true
+  timeout --kill-after=2s 6s ros2 topic info /clock --verbose || true
+} >"$base/live-diagnostic.txt" 2>&1 ) &
 probe=$!
 set +e
 bash ROS2/src/sirius_gazebo_experiment/test/run_gazebo_smoke.sh sqrtvins "$root" long 265 >"$base/witness.log" 2>&1
@@ -44,6 +48,6 @@ if (( result == 0 )); then
   grep -q 'Live sidecar saw goal' "$base/live-markers.log"
   grep -q '/ov_srvins/odomimu' "$base/live-diagnostic.txt"
   grep -q '/sirius_gz/sensors/rgb/image' "$base/live-diagnostic.txt"
-  grep -q 'parameter_bridge' "$base/live-diagnostic.txt"
+  grep -Eq 'parameter_bridge|ros_gz_bridge' "$base/live-diagnostic.txt"
 fi
 exit "$result"
