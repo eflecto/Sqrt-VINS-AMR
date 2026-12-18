@@ -45,8 +45,16 @@ jobs:
           gz_pid=$!
           ros2 run ros_gz_bridge parameter_bridge '/sirius/rgb/image@sensor_msgs/msg/Image[gz.msgs.Image' > /tmp/sirius-texture-bridge.log 2>&1 &
           ros_pid=$!
-          trap 'kill -INT "$ros_pid" "$gz_pid" 2>/dev/null || true; wait || true' EXIT
-          python3 tools/sirius-corridor-textures/camera_capture.py
+          cleanup() {
+            kill -INT "$ros_pid" "$gz_pid" 2>/dev/null || true
+            sleep 1
+            kill -TERM "$ros_pid" "$gz_pid" 2>/dev/null || true
+            sleep 1
+            kill -KILL "$ros_pid" "$gz_pid" 2>/dev/null || true
+            wait "$ros_pid" "$gz_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          timeout --kill-after=3s 50s python3 tools/sirius-corridor-textures/camera_capture.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
