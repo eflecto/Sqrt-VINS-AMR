@@ -38,12 +38,13 @@ jobs:
         run: |
           apt-get install -y --no-install-recommends libboost-all-dev libeigen3-dev libopencv-dev \
             libatlas-base-dev libsuitesparse-dev ros-jazzy-cv-bridge ros-jazzy-image-transport \
-            ros-jazzy-tf2-geometry-msgs ros-jazzy-tf2-ros
+            ros-jazzy-tf2-geometry-msgs ros-jazzy-tf2-ros ros-jazzy-message-filters
           mkdir -p /tmp/sqrtvins_ws/src/sqrtVINS
           git -C /tmp/sqrtvins_ws/src/sqrtVINS init
           git -C /tmp/sqrtvins_ws/src/sqrtVINS remote add origin https://github.com/rpng/sqrtVINS
           git -C /tmp/sqrtvins_ws/src/sqrtVINS fetch --depth 1 origin 30fafc89d89cfb896d06fdaa68fbda8545e02e9f
           git -C /tmp/sqrtvins_ws/src/sqrtVINS checkout --detach FETCH_HEAD
+          python3 ROS2/src/sirius_gazebo_experiment/tools/prepare_sqrtvins_jazzy.py /tmp/sqrtvins_ws/src/sqrtVINS
           source /opt/ros/jazzy/setup.bash
           cd /tmp/sqrtvins_ws
           colcon build --packages-up-to ov_srvins --executor sequential \

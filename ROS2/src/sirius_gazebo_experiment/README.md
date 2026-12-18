@@ -41,7 +41,7 @@ ros2 launch sirius_gazebo_experiment sirius_gazebo.launch.py pose_source:=truth_
 
 Это проверяет физику модели с **явно выбранной истинной позой Gazebo**, а не VIO. Для окна Gazebo добавьте `gui:=true`. По умолчанию работает headless OGRE2, для некоторых машин нужны Mesa EGL и `LIBGL_ALWAYS_SOFTWARE=1`. Симуляция камеры требует работающего графического backend даже без окна.
 
-Для режима с VIO потребуется ROS 2 overlay с `ov_core` и `ov_srvins` (проверить upstream `30fafc89` и наличие `run_subscribe_msckf` для своей Jazzy-сборки). Не подменяйте этот пакет узлом со «случайной» одометрией для демонстрации. Локальная калибровка VIO устанавливается вместе с пакетом. При внешнем overlay сначала подключите его:
+Для режима с VIO потребуется ROS 2 overlay с `ov_core` и `ov_srvins` (проверить upstream `30fafc89` и наличие `run_subscribe_msckf` для своей Jazzy-сборки). Jazzy требует новые заголовки ROS и явный `<fstream>` для штатного snapshot. На чистой отдельной копии upstream запустите `python3 ROS2/src/sirius_gazebo_experiment/tools/prepare_sqrtvins_jazzy.py /путь/к/sqrtVINS` **из корня этого репозитория** перед сборкой. Скрипт проверяет hash и не меняет фильтр, предположения о статическом старте и синхронизацию. Не подменяйте этот пакет узлом со «случайной» одометрией для демонстрации. Локальная калибровка VIO устанавливается вместе с пакетом. При внешнем overlay сначала подключите его:
 
 ```bash
 source /путь/к/sqrtvins_ws/install/setup.bash
